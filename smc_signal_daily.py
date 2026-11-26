@@ -1,14 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-smc_signal_daily.py — S2×ROE>10% SSL 流动性扫荡每日信号扫描（阶段1 正式信号源）
+smc_signal_daily.py — S2×ROE>10% SSL 流动性扫荡每日信号扫描（已退役：仅供监控，不可作选股依据）
+
+⚠ 已退役（2026-08-29，主人终确认 A 方案）：信号源 smc_s2_roe 在 _common.py 属退役集合
+  （前视污染：smartmoneyconcepts swing_highs_lows shift(-8)，
+  档案 reports/SMC_LOOKAHEAD_BIAS_DISCOVERY_20260829.md）。
+  本脚本由数据链照跑、CSV 仅供监控；白名单不收录、admit 闸门拒绝、禁复活。
+  下述「策略定位」为退役前的历史记录，不代表当前状态。
 
 用途：用 smartmoneyconcepts 严格定义（流动性池 + 扫荡 + displacement 确认），
       叠加 PIT ROE>10% 基本面过滤，扫描全市场最新交易日的做多信号。
 
-策略定位（阶段0全部过闸，见 reports/SMC_LAB_20260823.md 四之七节）：
+策略定位（退役前记录，见 reports/SMC_LAB_20260823.md 四之七节）：
   - S2×ROE>10% 叠加策略：Sharpe 1.56 / 年化 53.9% / PBO 0.1143 / DSR 0.990 / 与bp_ep相关 0.137
   - 逻辑：高 ROE 好公司被 SSL 扫荡（超跌洗盘）+ displacement 确认后修复快
-  - admit 实验源：smc_s2_roe（G12 降半仓 ×0.5，灰度 3 个月）
 
 用法:
   python smc_signal_daily.py               # 扫描最新交易日

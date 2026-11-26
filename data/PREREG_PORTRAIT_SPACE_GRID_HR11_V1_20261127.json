@@ -1,0 +1,65 @@
+{
+ "name": "PREREG_PORTRAIT_SPACE_GRID_HR11_V1",
+ "date": "20261127",
+ "owner_cmd": "主人 2026-11-27『继续』令(批准两个候选格预注册验证; 全格子画像三百八十发现 25 格中两个『既稳空间又大』候选; H-R9 家族内筛选 FAIL 后按边界转向家族外)",
+ "experiment": "H-R11 家族外候选格预注册验证(低位低波格 + 创新高低波格)",
+ "hypothesis": "在 H-R6 同口径分桶(pos60 5桶×vola20 5桶, 精确边冻结)下, 两个候选格的 OOS 超额显著为正且触及+10%概率比家族(中高位置×极低波)高至少 5 个百分点, 且 IS 独立窗口方向一致——即『确定性+空间』可以兼得的家族外格子",
+ "grids": [
+  {
+   "g": "G_low_lowvol",
+   "def": "pos60∈第1桶(最低, <0.108414) ∧ vola20∈第2桶(低, [0.015339,0.020613))",
+   "cn": "低位低波格"
+  },
+  {
+   "g": "G_high_lowvol",
+   "def": "pos60∈第5桶(最高, >=0.769076) ∧ vola20∈第2桶(低)",
+   "cn": "创新高低波格"
+  }
+ ],
+ "metrics": {
+  "primary": "fwd20超额(同日全市场中位基准)的日度等权均值与 NW(20)t",
+  "secondary": [
+   "m10=触及+10%概率(MFE20>=10%)",
+   "m20=触及+20%概率",
+   "胜率(fwd20>0)"
+  ]
+ },
+ "windows": {
+  "IS": "20160101-20221231",
+  "OOS": "20230101-20261022",
+  "fwd_cap": "20261119"
+ },
+ "baseline_family_oos": {
+  "rows": 207674,
+  "excess_mean_row": 0.02302,
+  "nw_t_daily": 3.8697,
+  "p_mfe10": 0.226,
+  "p_mfe20": 0.08
+ },
+ "descriptive_oos_from_grid_picture": {
+  "G_low_lowvol": {
+   "n": 215910,
+   "excess_row_mean_pct": 1.97,
+   "nw_t": 5.46,
+   "m10_pct": 33.9,
+   "m20_pct": 13.4
+  },
+  "G_high_lowvol": {
+   "n": 169257,
+   "excess_row_mean_pct": 2.41,
+   "nw_t": 2.99,
+   "m10_pct": 35.4,
+   "m20_pct": 14.8
+  },
+  "selection_bias_disclosure": "两格来自 25 格描述性画像中挑优(多重比较偏差: 描述性最大 t 天然偏大); 缓解=IS 独立窗口确认+判据门槛严于 BOUNDARY 线; 诚实披露不回避"
+ },
+ "verdict_rule": {
+  "G1_main": "每格独立: OOS 日度超额 NW(20)t>=3.0 且 m10-家族0.226>=+0.05 且 m10 差值按交易日聚类 bootstrap(1000次,seed 20261127)95%CI 不跨0 且 IS 日度超额 NW(20)t>=3.0",
+  "BOUNDARY": "OOS NWt∈[2.5,3.0) 或 (m10 差>=+5pp 但 CI 跨0) 且 IS 方向一致",
+  "FAIL": "其余",
+  "bonferroni": "2 个格假设, alpha=0.05/2=0.025",
+  "anchor_check": "家族 OOS 4 项锚点+两格描述性 OOS 锚点(行数/超额/t/m10; 容差 n=±100/超额±0.0003/t±0.15/m10±0.5pp; n 容差理由=描述性画像件载入20220901起而 runner 为覆盖 IS 预热载入20150101起, 边缘行翻桶实测差41~46行, 统计量不受影响; 判据一字未动, 重新冻结新指纹并记录于台账)不符 exit 4"
+ },
+ "boundary": "零交易权; PASS 不自动接线(候选格纳入每日清单协议须主人批准并另立新前提); FAIL 则该格归档, 空间来源继续转向事件链; trial_budget=1",
+ "fingerprint": "5c2d8fc0e21a5bd3"
+}

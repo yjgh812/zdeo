@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-r"""universe_portrait_daily.py — 宇宙画像日更编排器（六步, 2026-11-19 增状态层）
+r"""universe_portrait_daily.py — 宇宙画像日更编排器（八步, 2026-11-25 时序修复+增家族影子层）
 ================================================================================
 步骤(顺序执行, 单步失败不中断后续):
   1. universe_portrait_stats.py --snapshot   全宇宙画像快照 + 横截面分布
   2. universe_portrait_fullseries.py         D层全史库重建(幂等~78s; 2026-11-17 补调度缺位, D1动态=qfq最新)
   3. analysis/portrait_ts2vec_daily.py       TS2Vec形态检索日更面板(鲜度闸/GPU闸 fail-N/A)
-  4. universe_portrait_brief.py              三池简报+形态检索面板(机读json)
-  5. portrait_gate_shadow.py                 双门影子记账(幂等)
-  6. analysis/portrait_regime_build.py       状态层·全市场涨/跌/震荡时间线(~15s, 2026-11-19)
+  4. analysis/portrait_regime_build.py       状态层·全市场涨/跌/震荡时间线(~15s, 2026-11-19)
+  5. analysis/portrait_family_shadow_20261125.py 家族影子跟踪日更(2026-11-25 主人批准Stage1)
+  6. universe_portrait_brief.py              三池简报+状态面板+家族面板(机读json)
+  7. portrait_gate_shadow.py                 双门影子记账(幂等)
+  8. universe_mover7_portrait.py             ±7%异动股画像层(全宇宙|涨跌幅|≥7%逐票: D层20维特征+板类连板
+                                             +v3形态36标签; 回填20200102起; 主人令2026-11-24)
+
+时序合同(2026-11-25 修复): regime/family_shadow 必须在 brief 之前——brief 的状态面板与
+家族面板按 asof==截面日 判定新鲜度, 旧顺序(brief在regime前)会读到昨日快照致面板N/A
+(实证: 20261123 简报状态面板 stale N/A)。此前 mover7 在 brief 后不受影响, 维持原位。
 
 挂载: PortraitDailyPipeline_2300 step4(23:00 夜链 qfq 更新后, 数据已新)。
 侦察级零交易权; 手动入口: python universe_portrait_daily.py
@@ -25,9 +32,11 @@ STEPS = [
     ("snapshot", [sys.executable, os.path.join(ROOT, "universe_portrait_stats.py"), "--snapshot"]),
     ("fullseries", [sys.executable, "-I", os.path.join(ROOT, "universe_portrait_fullseries.py")]),
     ("ts2vec", [sys.executable, "-I", os.path.join(ROOT, "analysis", "portrait_ts2vec_daily.py")]),
+    ("regime", [sys.executable, "-I", os.path.join(ROOT, "analysis", "portrait_regime_build.py")]),
+    ("family_shadow", [sys.executable, "-I", os.path.join(ROOT, "analysis", "portrait_family_shadow_20261125.py")]),
     ("brief", [sys.executable, os.path.join(ROOT, "universe_portrait_brief.py")]),
     ("gate_shadow", [sys.executable, os.path.join(ROOT, "portrait_gate_shadow.py")]),
-    ("regime", [sys.executable, "-I", os.path.join(ROOT, "analysis", "portrait_regime_build.py")]),
+    ("mover7", [sys.executable, "-I", os.path.join(ROOT, "universe_mover7_portrait.py")]),
 ]
 
 try:

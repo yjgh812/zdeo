@@ -211,6 +211,11 @@ def detect_landing(df: pd.DataFrame, pa: int, use_guard: bool) -> tuple:
     return int(d0), dec
 
 
+ROE_PCT_TOL = 5.0   # ROE 量纲自校正: roe÷(EPS/BPS) 落在 100±5 内判为百分数口径
+ROE_UNIT_MIN_ROWS = 200      # 分区级口径推断的最少可判定行数
+ROE_UNIT_PCT_SHARE = 0.90    # 可判定行中百分数口径占比达到此值 -> 整个分区按百分数口径处理
+
+
 def extract_partition_v2(main_conn: sqlite3.Connection, rd: int,
                          src_pa: int | None, use_guard: bool = True
                          ) -> tuple[pd.DataFrame, dict]:
@@ -253,6 +258,26 @@ def extract_partition_v2(main_conn: sqlite3.Connection, rd: int,
                                snap["bp"] * snap["ref_close"], np.nan)
         snap["sps"] = np.where((snap["sp"] > 0) & (snap["ref_close"] > 0),
                                snap["sp"] * snap["ref_close"], np.nan)
+    # 2026-11-26 ROE 量纲自校正归一(SOP 三百六十九/三百七十一): Phase4 自 2026-07-03 起把 roe 原样
+    # (百分数)落库, 2026-08-24 口径回归未覆盖该列。按定义 ROE=EPS/BPS(EPS=eps列(E/P)×ref_close, BPS=bps)。
+    # 行级规则: 比值落在 100±ROE_PCT_TOL 内才除以 100, 其余原样保留(历史约三成行该比值偏离 1,
+    # 不可用公式重定义 roe); 上游一旦改正为小数口径, 本步自动不再触发。
+    # 分区级规则(2026-11-26 补全): eps/bps/ref_close 缺失的行算不出比值, 行级规则覆盖不到(实证: 受损
+    # 两分区 468 行不可判定, 其中 367 行仍为百分数口径)。口径是整个报告期的属性: 可判定行中百分数口径
+    # 占比>=ROE_UNIT_PCT_SHARE 且可判定行数>=ROE_UNIT_MIN_ROWS 时, 整个分区(除明显为小数口径的行)一并归一。
+    with np.errstate(divide="ignore", invalid="ignore"):
+        _ident = snap["eps"] * snap["ref_close"] / snap["bps"]
+        _ratio = snap["roe"] / _ident
+        _comp = np.isfinite(_ratio) & (_ident > 0)
+        _is_pct = _comp & ((_ratio - 100.0).abs() <= ROE_PCT_TOL)
+        _is_dec = _comp & ((_ratio - 1.0).abs() <= 0.05)
+    _n_comp, _n_pct = int(_comp.sum()), int(_is_pct.sum())
+    _part = _n_comp >= ROE_UNIT_MIN_ROWS and _n_pct >= ROE_UNIT_PCT_SHARE * _n_comp
+    _norm = ((~_is_dec) & snap["roe"].notna()) if _part else _is_pct   # 分区级整体归一 / 行级只认逐行证据
+    dec["roe_unit_rule"] = "partition" if _part else "row"
+    dec["roe_unit_computable"] = _n_comp
+    dec["roe_pct_normalized"] = int(_norm.sum())
+    snap["roe"] = np.where(_norm, snap["roe"] / 100.0, snap["roe"])
     snap["report_date"] = rd
     snap["pit_avail_date"] = pa
     ndays = df.groupby("code")["d"].count()
@@ -567,6 +592,7 @@ def build_v2(rebuild: bool = False, use_guard: bool = True) -> None:
     pit_conn = sqlite3.connect(PIT_DB)
     pit_conn.executescript(CREATE_SQL_V2)
     pit_conn.executescript(META_SQL)
+    migrate_roe_units(pit_conn)   # 2026-11-26: 每次常规构建前先归一已落库行(幂等)
 
     if rebuild:
         pit_conn.execute("DROP TABLE IF EXISTS %s" % TBL_PIT_V2)
@@ -658,6 +684,86 @@ def build_v2(rebuild: bool = False, use_guard: bool = True) -> None:
         % (format(n, ","), codes, rd_min, rd_max, rules, time.time() - t0))
 
 
+def migrate_roe_units(pit_conn: sqlite3.Connection) -> int:
+    """ROE 量纲归一迁移(2026-11-26, SOP 三百六十九; 幂等, 就地, 只改 roe 列)。
+
+    对已落库的 v2 行, 凡 roe/(eps×ref_close/bps) 落在 100±ROE_PCT_TOL 内者除以 100。
+    不重新派生其他列: 被新报告期取代的旧分区, 落地守卫的参考截面(分区最后 5 个交易日)只剩个别
+    股票而失真, 重建会使快照日漂移并改动 ep/bp 等在产因子(2026-11-26 副本演练实证)。
+    """
+    cur = pit_conn.execute(
+        "UPDATE %s SET roe = roe / 100.0 "
+        "WHERE bps > 0 AND ref_close > 0 AND eps IS NOT NULL AND roe IS NOT NULL "
+        "AND ABS(roe / (eps * ref_close / bps) - 100.0) <= %s" % (TBL_PIT_V2, ROE_PCT_TOL))
+    pit_conn.commit()
+    n = cur.rowcount if cur.rowcount is not None else -1
+    log("[v2] ROE 量纲归一迁移: 本次改写 %s 行(幂等, 重复运行应为 0)" % format(n, ","))
+    return n
+
+
+def migrate_roe_residue(pit_conn: sqlite3.Connection, partitions, expect: int | None = None) -> int:
+    """ROE 量纲遗留行补全迁移(2026-11-26, SOP 三百七十一; 一次性, 幂等, 只改 roe 列 + build_meta 一行标记)。
+
+    对已确认为百分数口径的报告期(显式传入; 依据=修复前备份中该分区可判定行 100% 为百分数口径), 把行级
+    规则无法判定的行(eps/bps/ref_close 缺失或非正)除以 100。行级规则对这些行没有判别力, 无法靠取值识别
+    "是否已迁移", 故以 build_meta 的 v2_roe_residue_migrated_partitions 记录已完成报告期来保证幂等。
+    expect 给定时, 待改写行数与预期不符则不写并 exit 5。
+    """
+    key = "v2_roe_residue_migrated_partitions"
+    row = pit_conn.execute("SELECT value FROM build_meta WHERE key=?", (key,)).fetchone()
+    done = set((row[0] if row else "").split(",")) - {""}
+    todo = sorted({str(int(p)) for p in partitions} - done)
+    if not todo:
+        log("[v2] ROE 遗留行补全: 指定报告期均已迁移过, 跳过(幂等)")
+        return 0
+    # COALESCE 不可省: eps 非空而 bps 为空时括号内为 NULL(既非真也非假), NOT(NULL) 仍是 NULL, 该行会被
+    # 静默漏选(2026-11-26 首次演练被 --expect 闸拦下: 354 行 vs 367 行)。
+    where = ("report_date IN (%s) AND roe IS NOT NULL "
+             "AND NOT COALESCE(eps IS NOT NULL AND bps > 0 AND ref_close > 0, 0)" % ",".join(todo))
+    n = pit_conn.execute("SELECT COUNT(*) FROM %s WHERE %s" % (TBL_PIT_V2, where)).fetchone()[0]
+    if expect is not None and n != expect:
+        log("[v2] ROE 遗留行补全: 待改写 %d 行与预期 %d 行不符, 不做改动(exit 5)" % (n, expect))
+        raise SystemExit(5)
+    cur = pit_conn.execute("UPDATE %s SET roe = roe / 100.0 WHERE %s" % (TBL_PIT_V2, where))
+    pit_conn.execute("INSERT OR REPLACE INTO build_meta VALUES (?, ?)",
+                     (key, ",".join(sorted(done | set(todo)))))
+    pit_conn.commit()
+    log("[v2] ROE 遗留行补全迁移: 本次改写 %d 行(报告期 %s; 幂等, 重复运行应跳过)"
+        % (cur.rowcount, ",".join(todo)))
+    return cur.rowcount
+
+
+def migrate_roe_rows(pit_conn: sqlite3.Connection, rows, expect: int | None = None) -> int:
+    """ROE 量纲零散遗留行补全(2026-11-26, SOP 三百七十三; 一次性, 幂等, 只改 roe 列 + build_meta 一行标记)。
+
+    用于"报告期整体口径正确、仅个别行是百分数口径"的情形(实证: 688121/001393/300069 三只股票的财务因子行
+    2026-08 下旬才补录进主库, 沿用百分数口径, 行内比值算不出)。rows=可迭代的 (code, report_date)。
+    指定行的依据必须是独立标尺(与主库 stock_financial.roe 百分数口径逐行相等), 不靠行内比值。
+    expect 给定时, 待改写行数与预期不符则不写并 exit 5。
+    """
+    key = "v2_roe_rows_migrated"
+    row = pit_conn.execute("SELECT value FROM build_meta WHERE key=?", (key,)).fetchone()
+    done = set((row[0] if row else "").split(",")) - {""}
+    todo = sorted({"%s:%d" % (str(c).zfill(6), int(rd)) for c, rd in rows} - done)
+    if not todo:
+        log("[v2] ROE 零散行补全: 指定行均已迁移过, 跳过(幂等)")
+        return 0
+    pairs = [tuple(x.split(":")) for x in todo]
+    params = [v for pair in pairs for v in (pair[0], int(pair[1]))]
+    where = "(%s) AND roe IS NOT NULL" % " OR ".join(["(code=? AND report_date=?)"] * len(pairs))
+    n = pit_conn.execute("SELECT COUNT(*) FROM %s WHERE %s" % (TBL_PIT_V2, where), params).fetchone()[0]
+    if expect is not None and n != expect:
+        log("[v2] ROE 零散行补全: 待改写 %d 行与预期 %d 行不符, 不做改动(exit 5)" % (n, expect))
+        raise SystemExit(5)
+    cur = pit_conn.execute("UPDATE %s SET roe = roe / 100.0 WHERE %s" % (TBL_PIT_V2, where), params)
+    pit_conn.execute("INSERT OR REPLACE INTO build_meta VALUES (?, ?)",
+                     (key, ",".join(sorted(done | set(todo)))))
+    pit_conn.commit()
+    log("[v2] ROE 零散行补全迁移: 本次改写 %d 行(%s; 幂等, 重复运行应跳过)"
+        % (cur.rowcount, ",".join(todo)))
+    return cur.rowcount
+
+
 def selftest_v2() -> int:
     """V2自测: PIT语义 + 2026Q1占位值回归断言(W1报告⑤.2⑥的落地)"""
     import json as _json
@@ -705,8 +811,16 @@ def selftest_v2() -> int:
                FROM %s""" % TBL_PIT_V2).fetchone()
         log("  [v2断言B] ref_date>pit_avail_date: %d/%d (%.1f%%), tail回退%d行"
             % (after, tot, after / tot * 100, tail))
+        # 断言C(2026-11-26 ROE 量纲回归): 全表不得残留百分数口径的 roe
+        pct, = conn.execute(
+            "SELECT COUNT(*) FROM %s WHERE bps > 0 AND ref_close > 0 "
+            "AND eps IS NOT NULL AND roe IS NOT NULL "
+            "AND ABS(roe / (eps * ref_close / bps) - 100.0) <= %s" % (TBL_PIT_V2, ROE_PCT_TOL)).fetchone()
+        ok_c = (pct == 0)
+        log("  [v2断言C] 百分数口径 roe 残留行数: %d [%s]"
+            % (pct, "PASS" if ok_c else "FAIL"))
         log("[v2自测] 完成")
-        return 0 if ok else 1
+        return 0 if (ok and ok_c) else 1
     finally:
         conn.close()
 
@@ -721,13 +835,44 @@ def main() -> int:
                     help="v2构建时关闭落地守卫(纯字面口径, A/B对照用)")
     ap.add_argument("--selftest-v2", action="store_true",
                     help="仅运行v2表自测(含2026Q1占位值回归断言)")
+    ap.add_argument("--roe-only", action="store_true",
+                    help="v2: 仅执行 ROE 量纲归一迁移并自测, 不重建任何分区")
+    ap.add_argument("--roe-residue", default=None, metavar="RD1,RD2",
+                    help="v2: 对已确认为百分数口径的报告期(逗号分隔)补全行级规则无法判定的行, 不重建任何分区")
+    ap.add_argument("--expect", type=int, default=None,
+                    help="--roe-residue/--roe-rows 必填: 预期改写行数, 不符则不写并 exit 5")
+    ap.add_argument("--roe-rows", default=None, metavar="CODE:RD,...",
+                    help="v2: 对已用独立标尺确认为百分数口径的零散行(逗号分隔 代码:报告期)除以 100, 不重建任何分区")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
     if a.selftest_v2:
         return selftest_v2()
     if a.v2:
-        build_v2(rebuild=a.rebuild, use_guard=not a.no_guard)
+        if a.roe_rows:
+            if a.expect is None:
+                ap.error("--roe-rows 必须同时给出 --expect(预期改写行数)")
+            _c = sqlite3.connect(PIT_DB)
+            _c.executescript(CREATE_SQL_V2)
+            _c.executescript(META_SQL)
+            migrate_roe_rows(_c, [tuple(x.split(":")) for x in a.roe_rows.split(",")], expect=a.expect)
+            _c.close()
+        elif a.roe_residue:
+            if a.expect is None:
+                ap.error("--roe-residue 必须同时给出 --expect(预期改写行数)")
+            _c = sqlite3.connect(PIT_DB)
+            _c.executescript(CREATE_SQL_V2)
+            _c.executescript(META_SQL)
+            migrate_roe_residue(_c, a.roe_residue.split(","), expect=a.expect)
+            _c.close()
+        elif a.roe_only:
+            _c = sqlite3.connect(PIT_DB)
+            _c.executescript(CREATE_SQL_V2)
+            _c.executescript(META_SQL)
+            migrate_roe_units(_c)
+            _c.close()
+        else:
+            build_v2(rebuild=a.rebuild, use_guard=not a.no_guard)
         return selftest_v2()
     build(rebuild=a.rebuild)
     return selftest()

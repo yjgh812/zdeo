@@ -1,0 +1,96 @@
+{
+ "name": "PREREG_PORTRAIT_ATTR_V4_BLUEPRINT",
+ "date": "20261125",
+ "owner_cmd": "主人提供第四份专业规范(全量个股行为画像与上涨选股规律挖掘)+『继续』令按推荐方案执行(维持现役三阶段/缺失数据如实标注/先描述后验证)",
+ "nature": "描述性归因统计蓝图(非验证性实验, 不产生信号结论); 跑前冻结挖掘程序与特征清单防数据窥视; 任何信号化用途须另行预注册验证",
+ "stage_label": "现役画像状态层 zigzag 段(regime_segments, 反向15%确认转折/段幅度20%计趋势)——主人规范的三阶段新标准(20日均线斜率)不替换, 理由=2026-11-19首版实测该族方法段内违例率38-52%已弃用; 作对照口径另算一列仅呈现",
+ "snapshot_design": {
+  "unit": "regime_segments 中每个段(UP/DOWN/RANGE 三类, is_confirmed=任意)的启动前快照",
+  "start_day": "段 start_date 当日或之后首个该股有效交易日 s0",
+  "k": 20,
+  "snapshot_day": "s0 前第 20 个该股有效交易日(历史不足跳过)",
+  "no_lookahead": "所有特征只用快照日及以前数据; 财务用 PIT(pit_avail_date<=快照日); 龙虎榜/涨停/预告用 trade_date/ann_date<=快照日"
+ },
+ "comparison": "UP启动前 vs DOWN启动前 为主对比; RANGE启动前全量呈现作第三参照",
+ "stat": "数值特征: Cohen's d=(mean_UP-mean_DOWN)/sigma_pooled + 两均值 + n; 0/1特征: P(UP前)-P(DOWN前) 频率差(pp) + 两频率 + n; 区分度表按|d|或|频差|降序; 每特征附 95% 置信区间(bootstrap按段聚类1000次, 种子20261125)",
+ "feature_groups_frozen": {
+  "G1_量价基线(对照, 与v2同式)": [
+   "pos60",
+   "pos250",
+   "vola20",
+   "turn_pctl60",
+   "ma_align_dn",
+   "bias20",
+   "ret20",
+   "amt20"
+  ],
+  "G2_龙虎榜(2010起, 16年)": [
+   "lhb_on_20: 快照日前20交易日内该股上过龙虎榜(0/1)",
+   "lhb_inst_netbuy_20: 前20日内机构专用席位净买合计(万元)",
+   "lhb_north_netbuy_20: 前20日内沪深股通专用席位净买合计(万元)",
+   "lhb_retail_netbuy_20: 前20日内东财拉萨系营业部净买合计(万元, 散户/游资代理)",
+   "lhb_inst_buyonly_20: 前20日内机构席位只出现在买方(0/1)",
+   "lhb_days_60: 前60日内上榜次数"
+  ],
+  "G3_涨停与封单(2020起, 7年)": [
+   "zt_cnt_20: 前20日内涨停次数",
+   "zt_cnt_60: 前60日内涨停次数",
+   "zt_zha_cnt_20: 前20日内炸板次数",
+   "zt_seal_ratio_last: 最近一次涨停的封成比(封单额/成交额, 无则NaN)",
+   "zt_turnover_last: 最近一次涨停日换手率(%, 无则NaN)"
+  ],
+  "G4_估值与市值(2020起, 7年)": [
+   "pe_ttm: 快照日PE_TTM(负值置NaN)",
+   "pe_pct_250: PE在自身过去250日的分位",
+   "pb: 快照日PB",
+   "pb_pct_250: PB自身250日分位",
+   "log_circ_mv: log(流通市值万元)",
+   "mv_pct_x: 流通市值在当日全市场的分位(0~1, 市值风格)"
+  ],
+  "G5_基本面PIT(1995起)": [
+   "roe_pit: 最新可得ROE",
+   "droe_pit: ROE同比变化(最新期-去年同期)",
+   "lev_pit: 资产负债率",
+   "pm_pit: 利润率",
+   "ato_pit: 周转率",
+   "eps_yoy_pit: EPS同比",
+   "bp_pit: 最新BP(1/PB财务口径)"
+  ],
+  "G6_事件(2016起)": [
+   "forecast_pos_60: 前60日内有正向业绩预告(预增/略增/扭亏/续盈)(0/1)",
+   "forecast_neg_60: 前60日内有负向预告(预减/略减/首亏/续亏)(0/1)",
+   "unlock_30: 快照日后30日内有解禁(0/1, 用已公告解禁日, 注意=前瞻事件仅作描述)",
+   "unlock_pct_30: 该解禁占流通股比例(%, 无则0)"
+  ],
+  "G7_市场情绪环境(1990起)": [
+   "mkt_limitup_20: 快照日前20日日均涨停家数",
+   "mkt_zt_ratio_20: 前20日(涨停-跌停)/涨停 比的均值(赚钱效应)",
+   "mkt_bull: 大盘环境=牛(0/1)——全市场等权20日动量>0且60日动量>0",
+   "mkt_bear: 环境熊(0/1)——两项均<0",
+   "mkt_range: 环境震荡(其余)"
+  ]
+ },
+ "cross_tabs": [
+  "CT1 市值分层: G2/G3/G5/G6 中|区分度|前8特征 × 市值四档(mv_pct_x 20/40/60/80)",
+  "CT2 环境分层: 同前8 × 牛/熊/震荡",
+  "CT3 行业分层: 同前8 × 申万一级行业(样本量Top10行业)",
+  "CT4 段类型细分: UP段按段幅度分位(前20%大涨段 vs 其余)启动前特征差(弹性)"
+ ],
+ "failure_analysis": {
+  "definition": "假信号=快照满足'历史上涨启动前典型特征'(v2 R1 Top5 方向: pos60低/turn_pctl60低/ma_align_dn=1/ll20=1/vol_z20低, 满足>=3条) 但该快照所属段是 DOWN 或 RANGE 而非 UP",
+  "output": "假信号组 vs 真信号组(同条件但属UP段) 的全特征对比差值表 Top15 + 假信号组内环境/市值/行业分布",
+  "caveat": "这是条件共现描述, 非预测准确率"
+ },
+ "standalone_stage_compare": "按主人规范三阶段标准(MA20斜率+涨跌幅+回撤)另算一套段, 仅报告: 段数/平均段长/与现役 zigzag 段的状态一致率(按股票日重合), 不做归因",
+ "missing_data_declared": [
+  "主力/大单资金流(无历史表)",
+  "融资融券(无)",
+  "股东增减持(无)",
+  "十年分时(仅2026-01起)",
+  "北向个股持股表薄(仅3990行, 用龙虎榜沪深股通席位代理)",
+  "连板高度(需从涨停池自行推算, 本轮未纳入)"
+ ],
+ "known_falsified_refs": "L2-LHB-SEAT-INST-STAGE1/LHB-YOUZI-FOLLOW-T1OPEN(龙虎榜族)/MANTOU-CHASE-LIMITUP/ZT-NEXTOPEN-SHORT-HOLD-NO-EDGE(涨停追入族)/PEAD-PREG/PEAD-YJYG(业绩预告族)/WINNER-MOMENTUM-Q10/INDUSTRY-MOMENTUM-M-FAIL(动量族)/DROE-EARNINGS-IMPROVE-NO-EDGE(盈利改善)/M2-UNLOCK-FILTER(解禁)——本蓝图只做描述, 不重验这些路线",
+ "boundary": "零交易权; 产出=描述性归因报告(区分度排名/分层/反例/数据缺口), 不输出仓位/目标价/止损指令; 选股规则须另行预注册验证且标注历史统计非投资建议",
+ "fingerprint": "634dd8e31c9cb41e"
+}

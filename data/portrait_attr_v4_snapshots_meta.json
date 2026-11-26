@@ -1,0 +1,1174 @@
+{
+ "built_at": "2026-11-25 23:17:40",
+ "script": "analysis/portrait_attr_v4_features_20261125.py",
+ "purpose": "画像归因 v4：状态段启动前第20个交易日快照 × 41 特征底表（预注册蓝图 634dd8e31c9cb41e 的描述性统计输入）；纯描述、非信号、零交易权",
+ "fingerprint": "634dd8e31c9cb41e",
+ "blueprint": "D:/zcodesj/data/PREREG_PORTRAIT_ATTR_V4_BLUEPRINT_20261125.json",
+ "shape": {
+  "rows": 268988,
+  "feature_cols": 41
+ },
+ "feature_columns": [
+  "pos60",
+  "pos250",
+  "vola20",
+  "turn_pctl60",
+  "ma_align_dn",
+  "bias20",
+  "ret20",
+  "amt20",
+  "lhb_on_20",
+  "lhb_inst_netbuy_20",
+  "lhb_north_netbuy_20",
+  "lhb_retail_netbuy_20",
+  "lhb_inst_buyonly_20",
+  "lhb_days_60",
+  "zt_cnt_20",
+  "zt_cnt_60",
+  "zt_zha_cnt_20",
+  "zt_seal_ratio_last",
+  "zt_turnover_last",
+  "pe_ttm",
+  "pe_pct_250",
+  "pb",
+  "pb_pct_250",
+  "log_circ_mv",
+  "mv_pct_x",
+  "roe_pit",
+  "droe_pit",
+  "lev_pit",
+  "pm_pit",
+  "ato_pit",
+  "eps_yoy_pit",
+  "bp_pit",
+  "forecast_pos_60",
+  "forecast_neg_60",
+  "unlock_30",
+  "unlock_pct_30",
+  "mkt_limitup_20",
+  "mkt_zt_ratio_20",
+  "mkt_bull",
+  "mkt_bear",
+  "mkt_range"
+ ],
+ "feature_groups": {
+  "G1_量价基线(对照, 与v2同式)": [
+   "pos60",
+   "pos250",
+   "vola20",
+   "turn_pctl60",
+   "ma_align_dn",
+   "bias20",
+   "ret20",
+   "amt20"
+  ],
+  "G2_龙虎榜(2010起, 16年)": [
+   "lhb_on_20",
+   "lhb_inst_netbuy_20",
+   "lhb_north_netbuy_20",
+   "lhb_retail_netbuy_20",
+   "lhb_inst_buyonly_20",
+   "lhb_days_60"
+  ],
+  "G3_涨停与封单(2020起, 7年)": [
+   "zt_cnt_20",
+   "zt_cnt_60",
+   "zt_zha_cnt_20",
+   "zt_seal_ratio_last",
+   "zt_turnover_last"
+  ],
+  "G4_估值与市值(2020起, 7年)": [
+   "pe_ttm",
+   "pe_pct_250",
+   "pb",
+   "pb_pct_250",
+   "log_circ_mv",
+   "mv_pct_x"
+  ],
+  "G5_基本面PIT(1995起)": [
+   "roe_pit",
+   "droe_pit",
+   "lev_pit",
+   "pm_pit",
+   "ato_pit",
+   "eps_yoy_pit",
+   "bp_pit"
+  ],
+  "G6_事件(2016起)": [
+   "forecast_pos_60",
+   "forecast_neg_60",
+   "unlock_30",
+   "unlock_pct_30"
+  ],
+  "G7_市场情绪环境(1990起)": [
+   "mkt_limitup_20",
+   "mkt_zt_ratio_20",
+   "mkt_bull",
+   "mkt_bear",
+   "mkt_range"
+  ]
+ },
+ "layout": "parquet/npz 中前 41 列 = 特征矩阵（float32，列序=蓝图 7 组罗列顺序）；其后为辅助列 ['code', 'name', 'snap_date', 'state', 'seg_id', 's0_date', 'seg_start', 'seg_end', 'is_confirmed', 'industry']",
+ "output": {
+  "format": "parquet",
+  "path": "D:/zcodesj/data/portrait_attr_v4_snapshots.parquet",
+  "readback_ok": true,
+  "file_sha256": "ae9138bfca67697b62c543f6704aa95aac396df81dbf681d89e7a946639657b3",
+  "parquet_version": "23.0.1"
+ },
+ "matrix_sha256": "42ab6ac16e8c6ac374b18218b829201bb6185c1575786bd05ee7f3cbafadc51f",
+ "table_sha256": "abfcda6c80059e83ffc361be2d3b3cb3ef36f37e4417f05a27de080846e3ed97",
+ "sha256_rule": "matrix_sha256 = 特征矩阵(N×41 float32, C 连续) 字节的 sha256；table_sha256 = 矩阵 + code/snap_date/state/seg_id 字节的 sha256（不含 built_at）",
+ "n_by_state": {
+  "UP": 114671,
+  "DOWN": 106216,
+  "RANGE": 48101
+ },
+ "n_by_state_is_confirmed_1": {
+  "UP": 114330,
+  "DOWN": 101803,
+  "RANGE": 46998
+ },
+ "n_rows_by_snapshot_year": {
+  "1991": 2,
+  "1992": 58,
+  "1993": 189,
+  "1994": 477,
+  "1995": 332,
+  "1996": 627,
+  "1997": 775,
+  "1998": 597,
+  "1999": 853,
+  "2000": 657,
+  "2001": 761,
+  "2002": 602,
+  "2003": 583,
+  "2004": 805,
+  "2005": 931,
+  "2006": 776,
+  "2007": 1140,
+  "2008": 1571,
+  "2009": 1053,
+  "2010": 844,
+  "2011": 909,
+  "2012": 919,
+  "2013": 1038,
+  "2014": 834,
+  "2015": 1999,
+  "2016": 12876,
+  "2017": 10374,
+  "2018": 17171,
+  "2019": 20156,
+  "2020": 20872,
+  "2021": 25136,
+  "2022": 26811,
+  "2023": 20904,
+  "2024": 41585,
+  "2025": 26268,
+  "2026": 27503
+ },
+ "snapshot_date_range": [
+  19910711,
+  20261028
+ ],
+ "skipped_segments": {
+  "total_segments": 281834,
+  "short_history_lt_20": 12846,
+  "no_trading_day_after_last_bar": 0,
+  "used": 268988,
+  "by_state": {
+   "UP": {
+    "no_trading_day": 0,
+    "short_history_lt_20": 4473,
+    "used": 114671
+   },
+   "DOWN": {
+    "no_trading_day": 0,
+    "short_history_lt_20": 5141,
+    "used": 106216
+   },
+   "RANGE": {
+    "no_trading_day": 0,
+    "short_history_lt_20": 3232,
+    "used": 48101
+   }
+  }
+ },
+ "nan_rate": {
+  "pos60": 0.042120838104302054,
+  "pos250": 0.12893883742025666,
+  "vola20": 0.01833539042633872,
+  "turn_pctl60": 0.4175465076508989,
+  "ma_align_dn": 0.0,
+  "bias20": 0.01833539042633872,
+  "ret20": 0.0,
+  "amt20": 0.01833539042633872,
+  "lhb_on_20": 0.04776049489196544,
+  "lhb_inst_netbuy_20": 0.04776049489196544,
+  "lhb_north_netbuy_20": 0.04776049489196544,
+  "lhb_retail_netbuy_20": 0.04776049489196544,
+  "lhb_inst_buyonly_20": 0.04776049489196544,
+  "lhb_days_60": 0.04821776436123545,
+  "zt_cnt_20": 0.4121931089862745,
+  "zt_cnt_60": 0.4283611164810326,
+  "zt_zha_cnt_20": 0.4121931089862745,
+  "zt_seal_ratio_last": 1.0,
+  "zt_turnover_last": 0.4911185629098696,
+  "pe_ttm": 0.5344736568174044,
+  "pe_pct_250": 0.6411066664683926,
+  "pb": 0.36913542611566313,
+  "pb_pct_250": 0.5031376864395438,
+  "log_circ_mv": 0.3697785774830104,
+  "mv_pct_x": 0.3697785774830104,
+  "roe_pit": 0.20516156854580875,
+  "droe_pit": 0.23813329962674915,
+  "lev_pit": 0.219719838803218,
+  "pm_pit": 0.21540737876782606,
+  "ato_pit": 0.2148534507115559,
+  "eps_yoy_pit": 0.404218775558761,
+  "bp_pit": 0.20014647493568485,
+  "forecast_pos_60": 0.16832349398486177,
+  "forecast_neg_60": 0.16832349398486177,
+  "unlock_30": 0.09428301634273648,
+  "unlock_pct_30": 0.09428301634273648,
+  "mkt_limitup_20": 1.4870551846179012e-05,
+  "mkt_zt_ratio_20": 1.4870551846179012e-05,
+  "mkt_bull": 0.0,
+  "mkt_bear": 0.0,
+  "mkt_range": 0.0
+ },
+ "nan_rate_by_board": {
+  "main_00_60": {
+   "rows": 169567,
+   "nan_rate": {
+    "pos60": 0.03857472267599238,
+    "pos250": 0.10682503081377863,
+    "vola20": 0.01803416938437314,
+    "turn_pctl60": 0.40877057446319154,
+    "ma_align_dn": 0.0,
+    "bias20": 0.01803416938437314,
+    "ret20": 0.0,
+    "amt20": 0.01803416938437314,
+    "lhb_on_20": 0.07573407561612813,
+    "lhb_inst_netbuy_20": 0.07573407561612813,
+    "lhb_north_netbuy_20": 0.07573407561612813,
+    "lhb_retail_netbuy_20": 0.07573407561612813,
+    "lhb_inst_buyonly_20": 0.07573407561612813,
+    "lhb_days_60": 0.07643586311015704,
+    "zt_cnt_20": 0.3831287927485891,
+    "zt_cnt_60": 0.4023070526694463,
+    "zt_zha_cnt_20": 0.3831287927485891,
+    "zt_seal_ratio_last": 1.0,
+    "zt_turnover_last": 0.4211727517736352,
+    "pe_ttm": 0.5436847971598248,
+    "pe_pct_250": 0.628913644753991,
+    "pb": 0.3831995612353819,
+    "pb_pct_250": 0.49145765390671536,
+    "log_circ_mv": 0.3842787806589726,
+    "mv_pct_x": 0.3842787806589726,
+    "roe_pit": 0.14909740692469645,
+    "droe_pit": 0.17364227709401003,
+    "lev_pit": 0.15953575872663903,
+    "pm_pit": 0.15421632746937788,
+    "ato_pit": 0.15342607936685793,
+    "eps_yoy_pit": 0.34129871968012643,
+    "bp_pit": 0.14275772998283864,
+    "forecast_pos_60": 0.19303873984914519,
+    "forecast_neg_60": 0.19303873984914519,
+    "unlock_30": 0.12416920745192166,
+    "unlock_pct_30": 0.12416920745192166,
+    "mkt_limitup_20": 2.3589495597610386e-05,
+    "mkt_zt_ratio_20": 2.3589495597610386e-05,
+    "mkt_bull": 0.0,
+    "mkt_bear": 0.0,
+    "mkt_range": 0.0
+   }
+  },
+  "gem_30": {
+   "rows": 70044,
+   "nan_rate": {
+    "pos60": 0.044957455313802755,
+    "pos250": 0.1415967106390269,
+    "vola20": 0.019016618125749528,
+    "turn_pctl60": 0.27497001884529726,
+    "ma_align_dn": 0.0,
+    "bias20": 0.019016618125749528,
+    "ret20": 0.0,
+    "amt20": 0.019016618125749528,
+    "lhb_on_20": 7.138370167323397e-05,
+    "lhb_inst_netbuy_20": 7.138370167323397e-05,
+    "lhb_north_netbuy_20": 7.138370167323397e-05,
+    "lhb_retail_netbuy_20": 7.138370167323397e-05,
+    "lhb_inst_buyonly_20": 7.138370167323397e-05,
+    "lhb_days_60": 0.00012849066301182113,
+    "zt_cnt_20": 0.23602307121238078,
+    "zt_cnt_60": 0.2516846553594883,
+    "zt_zha_cnt_20": 0.23602307121238078,
+    "zt_seal_ratio_last": 1.0,
+    "zt_turnover_last": 0.44701901661812576,
+    "pe_ttm": 0.43566900805208153,
+    "pe_pct_250": 0.5627891039917766,
+    "pb": 0.23545200159899493,
+    "pb_pct_250": 0.3869282165495974,
+    "log_circ_mv": 0.23546627833932957,
+    "mv_pct_x": 0.23546627833932957,
+    "roe_pit": 0.053494946033921534,
+    "droe_pit": 0.11925361201530467,
+    "lev_pit": 0.07106961338587174,
+    "pm_pit": 0.06744332134087146,
+    "ato_pit": 0.06731483067785964,
+    "eps_yoy_pit": 0.30706413111758324,
+    "bp_pit": 0.049668779624236194,
+    "forecast_pos_60": 0.12129518588315916,
+    "forecast_neg_60": 0.12129518588315916,
+    "unlock_30": 0.04180229569984581,
+    "unlock_pct_30": 0.04180229569984581,
+    "mkt_limitup_20": 0.0,
+    "mkt_zt_ratio_20": 0.0,
+    "mkt_bull": 0.0,
+    "mkt_bear": 0.0,
+    "mkt_range": 0.0
+   }
+  },
+  "star_68": {
+   "rows": 21507,
+   "nan_rate": {
+    "pos60": 0.05100664899800065,
+    "pos250": 0.20718835727902543,
+    "vola20": 0.016599246756869857,
+    "turn_pctl60": 0.8143395173664388,
+    "ma_align_dn": 0.0,
+    "bias20": 0.016599246756869857,
+    "ret20": 0.0,
+    "amt20": 0.016599246756869857,
+    "lhb_on_20": 0.0,
+    "lhb_inst_netbuy_20": 0.0,
+    "lhb_north_netbuy_20": 0.0,
+    "lhb_retail_netbuy_20": 0.0,
+    "lhb_inst_buyonly_20": 0.0,
+    "lhb_days_60": 0.0,
+    "zt_cnt_20": 1.0,
+    "zt_cnt_60": 1.0,
+    "zt_zha_cnt_20": 1.0,
+    "zt_seal_ratio_last": 1.0,
+    "zt_turnover_last": 1.0,
+    "pe_ttm": 0.7574278142000279,
+    "pe_pct_250": 0.8965918073185475,
+    "pb": 0.6314688241037801,
+    "pb_pct_250": 0.8348909657320872,
+    "log_circ_mv": 0.6309573627191147,
+    "mv_pct_x": 0.6309573627191147,
+    "roe_pit": 0.8586506718742735,
+    "droe_pit": 0.8630213418886874,
+    "lev_pit": 0.892825591667829,
+    "pm_pit": 0.8926396057097689,
+    "ato_pit": 0.8923606267726787,
+    "eps_yoy_pit": 0.9986980982935788,
+    "bp_pit": 0.8584181894266982,
+    "forecast_pos_60": 0.1602269028688334,
+    "forecast_neg_60": 0.1602269028688334,
+    "unlock_30": 0.051099641977030735,
+    "unlock_pct_30": 0.051099641977030735,
+    "mkt_limitup_20": 0.0,
+    "mkt_zt_ratio_20": 0.0,
+    "mkt_bull": 0.0,
+    "mkt_bear": 0.0,
+    "mkt_range": 0.0
+   }
+  },
+  "bj_92": {
+   "rows": 7870,
+   "nan_rate": {
+    "pos60": 0.06899618805590851,
+    "pos250": 0.2789072426937738,
+    "vola20": 0.023506988564167726,
+    "turn_pctl60": 0.7912325285895807,
+    "ma_align_dn": 0.0,
+    "bias20": 0.023506988564167726,
+    "ret20": 0.0,
+    "amt20": 0.023506988564167726,
+    "lhb_on_20": 0.0,
+    "lhb_inst_netbuy_20": 0.0,
+    "lhb_north_netbuy_20": 0.0,
+    "lhb_retail_netbuy_20": 0.0,
+    "lhb_inst_buyonly_20": 0.0,
+    "lhb_days_60": 0.0,
+    "zt_cnt_20": 1.0,
+    "zt_cnt_60": 1.0,
+    "zt_zha_cnt_20": 1.0,
+    "zt_seal_ratio_last": 1.0,
+    "zt_turnover_last": 1.0,
+    "pe_ttm": 0.6060991105463787,
+    "pe_pct_250": 0.9026683608640407,
+    "pb": 0.5390088945362135,
+    "pb_pct_250": 0.8824650571791613,
+    "log_circ_mv": 0.5390088945362135,
+    "mv_pct_x": 0.5390088945362135,
+    "roe_pit": 0.97712833545108,
+    "droe_pit": 0.978017789072427,
+    "lev_pit": 1.0,
+    "pm_pit": 1.0,
+    "ato_pit": 1.0,
+    "eps_yoy_pit": 1.0,
+    "bp_pit": 0.9770012706480306,
+    "forecast_pos_60": 0.07649301143583227,
+    "forecast_neg_60": 0.07649301143583227,
+    "unlock_30": 0.03545108005082592,
+    "unlock_pct_30": 0.03545108005082592,
+    "mkt_limitup_20": 0.0,
+    "mkt_zt_ratio_20": 0.0,
+    "mkt_bull": 0.0,
+    "mkt_bear": 0.0,
+    "mkt_range": 0.0
+   }
+  }
+ },
+ "all_nan_columns": [
+  "zt_seal_ratio_last"
+ ],
+ "lhb_amount_unit": {
+  "raw_unit": "元",
+  "stored_unit": "万元",
+  "conversion": "净买合计 / 10000",
+  "evidence": {
+   "n": 2000,
+   "median_accum_amount_over_qfq_amount": 1.0,
+   "share_within_1pct": 1.0
+  },
+  "evidence_rule": "单日口径榜单的 accum_amount 应等于当日全市场成交额(元)；比值中位数≈1 说明原始金额为元"
+ },
+ "caliber_notes": [
+  "快照日 = 段 start_date 当日或之后首个该股有效交易日 s0 之前的第 20 个该股有效交易日；s0 之前不足 20 根有效 K 线的段跳过并计数",
+  "事件窗口（龙虎榜/涨停/业绩预告）建在全市场交易日历上：W20 = 快照日及之前共 20 个全市场交易日、W60 = 共 60 个，均含快照日当日， 事件按日期是否落在 [窗口首日, 快照日] 判定；G1 量价特征仍取该股自身 K 线序列（与 v2 同式）",
+  "覆盖率规则：特征的回看窗口必须完整落在数据源覆盖区间内，否则记 NaN；只有源覆盖完整且窗口内确实无事件才记 0",
+  "G1 量价基线 8 特征与 analysis/feature_attr_v2_20261120.py 完全同式：amt20 单位=百万元；换手率源=daily_basic.turnover_rate（2020-01-02 起）；turn_pctl60 要求 60 根窗口内换手率无缺失；ma_align_dn 在均线未成形时比较为 False 记 0（沿用 v2 行为）",
+  "龙虎榜金额：lhb_seat_detail 原始 buy/sell/net 单位=元，底表换算为万元（/10000）",
+  "龙虎榜去重：同一席位同一上榜日会同时出现在买榜与卖榜、或多条上榜原因中（金额相同的重复行）；本表每个上榜日对同一席位只计一次净买",
+  "龙虎榜榜单口径：上榜原因分「单日口径」（日涨幅偏离/日换手率/日振幅等）与「多日累计口径」（连续三个交易日…/严重异常期间…）；同一上榜日两种都有时只取单日口径榜单；当日只有多日口径榜单时按交易所当日公布口径原样计入（其席位金额为多日累计，量级偏大）——占比见 data_anomalies.lhb",
+  "lhb_on_20 / lhb_days_60 的上榜日取自 dragon_tiger_new（去重个股上榜日）；三个净买合计与机构买卖榜标记取自 lhb_seat_detail 的日聚合",
+  "席位分类按名称包含匹配：机构专用=含「机构专用」；北向=含「股通专用」；散户/游资代理=含「拉萨」；严重异常波动类榜的投资者类别汇总行（自然人/中小投资者/机构投资者/深股通投资者等）不属于任何一类，不计入",
+  "lhb_inst_buyonly_20 = 窗口内至少一日出现机构席位，且窗口内没有任何一日机构席位出现在卖方榜（严格「只出现在买方」语义）",
+  "涨停池 zt_pool 为 qfq 派生表（2020-01-03 起，仅覆盖 00/30/60 开头板块；科创板与北交所不在表内，其涨停类特征记 NaN；ST 5% 涨跌停上游声明不可识别）；涨停次数只数收盘封板(zt)，炸板(zha)单列",
+  "zt_seal_ratio_last：zt_pool.seal_amount 全表为 NULL（上游声明封单为开盘啦专属字段置空），无封单额来源 → 该列全 NaN（41 列中唯一无源特征）",
+  "zt_turnover_last：zt_pool.turnover 同样全表 NULL，改用 daily_basic.turnover_rate（涨停当日换手率 %，与 G1 换手率同源）；取快照日及之前最近一次封板日",
+  "pe_ttm = 快照日当日 PE_TTM（空、<=0、或被上游存成空串的记 NaN）；pb = 快照日当日 PB（真实负值保留；空值与恰好为 0 的上游占位值记 NaN）；log_circ_mv = ln(流通市值万元)（circ_mv<=0 记 NaN）",
+  "pe_pct_250 / pb_pct_250 = 该股 daily_basic 截至快照日（须有当日行）最近 250 行窗口内、正值样本中 <= 当日值的占比；窗口不足 250 行或当日值非正记 NaN",
+  "mv_pct_x = 快照日当日全市场（daily_basic 中 circ_mv>0 的全部股票）流通市值严格小于该股的只数 /(当日只数-1)，0=最小 1=最大",
+  "PIT 取用：pit_avail_date<=快照日 的最新一期（report_date 最新的那一行）；该行某列为空则对应特征 NaN（不回退到更早报告期）",
+  "roe_pit：PIT 表 roe 列在 2026H1/2026Q3 两个报告期为百分数量纲、其余报告期为小数；本表按行内恒等式 ROE=EPS/BPS 逐报告期识别后统一归一为小数（见 data_anomalies.pit.roe_pct_scale_partitions）",
+  "lev_pit：PIT 表 lev 列实为杜邦权益乘数（总资产/净资产，ROE=pm×ato×lev 恒等成立），按蓝图定义换算为资产负债率 = 1 - 1/lev；lev<1（净资产>总资产）记 NaN",
+  "eps_yoy_pit：PIT 表 eps 列实为 E/P（全部行等于 ep 列），先用同表 ref_close 还原每股收益 EPS=eps×ref_close，再算 (EPS_t − EPS_{同季度上年})/|EPS_{上年}|；上年 EPS<=0 或缺上年同季报记 NaN；EPS 为报告期累计口径的原始每股收益，未对送转股复权（高送转年份会被机械摊薄）",
+  "droe_pit = droe 列原值（上游定义：净利润累计/期末净资产 − 4 季前同季，小数口径）；pm_pit / ato_pit / bp_pit 直接取列",
+  "forecast_pos_60 / forecast_neg_60：按公告日 ann_date 是否落入窗口判定；正向=预增/略增/扭亏/续盈，负向=预减/略减/首亏/续亏，「不确定/其他」不计；源覆盖区间外记 NaN",
+  "unlock_30 / unlock_pct_30（唯一前瞻特征，仅作描述）：float_date 落在 (快照日, 快照日+30 自然日]；用的是 hist_em 表的实际解禁日（非快照日时点的已公告日，事后变更无法回溯）；窗口超出源覆盖右端记 NaN；窗口内多条解禁记录的 ratio(占流通股 %) 求和，无解禁为 0",
+  "ret_mkt = 当日全部有效行（各股首根 K 线除外）日收益的等权均值；m20/m60 = ret_mkt 在全市场交易日历上的 20/60 日累计和（截至快照日含）；mkt_bull = m20>0 且 m60>0；mkt_bear = m20<0 且 m60<0；mkt_range = 其余；窗口不满或窗口内有缺数据日记 NaN",
+  "mkt_limitup_20 = 快照日及之前共 20 个全市场交易日的日均涨停家数；mkt_zt_ratio_20 = 同窗口 (limit_up − limit_down)/max(limit_up,1) 的日均值",
+  "情绪表 feature_market_sentiment.trade_date 实际格式为 YYYY-MM-DD（任务书写作 YYYYMMDD），已去横线转整数；同一交易日有重复行时取 rowid 最小的一行",
+  "幸存者/覆盖声明：qfq 库 2010~2015 年每年仅覆盖 199~220 只、2016 年起 3151+ 只（见 data_anomalies.qfq），早期快照与早期 ret_mkt 样本薄",
+  "科创板(68x)与北交所(92x)：factor_pit.db 对其只回填了 2026 年个别报告期、daily_basic 对其覆盖稀疏（北交所止于 2026-04-03）、zt_pool 不含 → 这些行的 G3/G4/G5 多为 NaN，属数据源覆盖缺口而非计算问题；分组 NaN 率见 nan_rate_by_board，下游按特征做对比时实际样本会自动偏向主板+创业板",
+  "daily_basic 在 2026 年个别日期（如 2026-05-29、06-01、08-10）整批出现 pe_ttm/pb/turnover_rate 恰为 0 的占位值，2026-04-02/03 的 pe_ttm 为空串：本表估值类按无效值记 NaN；G1 的 turn_pctl60 沿用 v2 同式未做清洗（与 v2 口径一致），占位 0 会被当作一个极低换手样本"
+ ],
+ "data_anomalies": {
+  "lhb": {
+   "rows_raw": 2421209,
+   "date_min": 20100104,
+   "date_max": 20261125,
+   "stock_days": 209293,
+   "stock_days_single_day_list": 168797,
+   "stock_days_multi_day_fallback": 40496,
+   "inst_name_containing_other_broker": 16,
+   "two_table_consistency": {
+    "seat_detail_stock_days": 209293,
+    "dragon_tiger_new_stock_days": 207945,
+    "only_in_dragon_tiger_new(A股代码段)": 0,
+    "only_in_seat_detail(A股代码段)": 1
+   }
+  },
+  "dragon_tiger_new": {
+   "stock_days": 207945,
+   "date_min": 20100104,
+   "date_max": 20261125
+  },
+  "zt_pool": {
+   "rows": 149770,
+   "codes": 4804,
+   "date_min": 20200103,
+   "date_max": 20261125,
+   "zt_rows": 98547,
+   "zha_rows": 51223,
+   "seal_amount_null_rows": 149770,
+   "turnover_null_rows": 149770,
+   "amount_null_rows": 0,
+   "first_time_null_rows": 149770,
+   "break_cnt_null_rows": 149770,
+   "code_prefix3_covered": [
+    "000",
+    "001",
+    "002",
+    "003",
+    "300",
+    "301",
+    "302",
+    "600",
+    "601",
+    "603",
+    "605"
+   ],
+   "build_note": "qfq派生重建2020起: 真涨停=pct∈[阈值,阈值+0.35](10cm=9.85/20cm=19.85,复权收益不变口径,含高=收盘复核); 炸板=high触阈未封住; boards=连续涨停串(交易日位置连续性); ST五厘板不可识别(声明); 封单/首末涨停时间/开板次数=kpl专属字段置NULL; 覆盖00/60/30,剔688/8xx/4xx; 涨停98547行+炸板51223行,共1行; 脚本zt_pool_derived_build.py(迁自tmp/build_zt_pool_derived_20261007.py); 20261010名称/行业回填(industry_map_ths真源,修复重建段name=None)"
+  },
+  "forecast": {
+   "rows": 52342,
+   "date_min": 20160104,
+   "date_max": 20260401,
+   "type_dist": {
+    "不确定": 697,
+    "其他": 26,
+    "扭亏": 5219,
+    "略减": 3190,
+    "略增": 7283,
+    "续亏": 6326,
+    "续盈": 1819,
+    "预减": 6058,
+    "预增": 15711,
+    "首亏": 6013
+   },
+   "note": "forecast 表 ann_date 止于 20260401；之后的快照窗口超出源覆盖 → forecast_* 记 NaN（n=20671）"
+  },
+  "unlock": {
+   "rows": 22519,
+   "codes": 5126,
+   "date_min": 20160104,
+   "date_max": 20260908,
+   "fetch_date_min": "2026-09-09",
+   "fetch_date_max": "2026-09-09",
+   "ratio_null": 0,
+   "ratio_nonpos": 147,
+   "ratio_max": 1.650617360368,
+   "note": "restricted_release_hist_em 为 2026-09-09 一次性抓取的历史表，float_date 止于 20260908；快照日+30自然日超出该日的窗口 → unlock_* 记 NaN（n=6029）"
+  },
+  "daily_basic": {
+   "rows": 7653651,
+   "codes": 5751,
+   "dates": 1671,
+   "date_min": 20200102,
+   "date_max": 20261125,
+   "rows_pe_null": 488549,
+   "rows_pe_nonpos": 1258819,
+   "rows_pb_null": 19712,
+   "rows_pb_nonpos": 65218,
+   "rows_circ_mv_nonpos": 79013,
+   "text_cells_in_numeric_columns": {
+    "pe_ttm": 2983,
+    "pb": 71,
+    "circ_mv": 0,
+    "turnover_rate": 0
+   },
+   "placeholder_zero_cells": {
+    "pb_eq_0": 13908,
+    "pe_ttm_eq_0": 100939,
+    "turnover_rate_eq_0": 37493,
+    "circ_mv_eq_0": 79013
+   },
+   "codes_by_prefix2": {
+    "00": {
+     "codes": 1595,
+     "date_min": 20200102,
+     "date_max": 20261125,
+     "rows": 2470955
+    },
+    "30": {
+     "codes": 1452,
+     "date_min": 20200102,
+     "date_max": 20261125,
+     "rows": 1995895
+    },
+    "60": {
+     "codes": 1792,
+     "date_min": 20200102,
+     "date_max": 20261125,
+     "rows": 2761121
+    },
+    "68": {
+     "codes": 608,
+     "date_min": 20200115,
+     "date_max": 20261125,
+     "rows": 296033
+    },
+    "92": {
+     "codes": 304,
+     "date_min": 20211115,
+     "date_max": 20260403,
+     "rows": 129647
+    }
+   }
+  },
+  "pit": {
+   "rows": 268983,
+   "codes": 5597,
+   "report_date_min": 19941231,
+   "report_date_max": 20260930,
+   "pit_avail_min": 19950430,
+   "pit_avail_max": 20261031,
+   "roe_pct_scale_partitions": {
+    "20260630": {
+     "rows": 5553,
+     "identity_checked": 5497,
+     "identity_pct_scale": 5497,
+     "roe_null": 47,
+     "lev_null": 5549,
+     "pm_null": 5549,
+     "ato_null": 5549,
+     "droe_null": 54,
+     "eps_null": 49
+    },
+    "20260930": {
+     "rows": 5573,
+     "identity_checked": 5161,
+     "identity_pct_scale": 5161,
+     "roe_null": 54,
+     "lev_null": 5573,
+     "pm_null": 5573,
+     "ato_null": 5573,
+     "droe_null": 5573,
+     "eps_null": 406
+    }
+   },
+   "roe_rows_rescaled": 11126,
+   "dupont_identity_roe_eq_pm_x_ato_x_lev": {
+    "checked": 255246,
+    "hold": 255242
+   },
+   "eps_equals_ep": {
+    "checked": 268525,
+    "equal": 268525
+   },
+   "eps_null": 458,
+   "bp_null": 358,
+   "lev_null": 13535,
+   "lev_lt_1": 18,
+   "lev_min": 2.4576696487534513e-05,
+   "lev_max": 17752.650696401095,
+   "codes_by_prefix2": {
+    "00": {
+     "codes": 1500,
+     "rows": 103978,
+     "report_date_min": 19941231,
+     "report_date_max": 20260930
+    },
+    "30": {
+     "codes": 1413,
+     "rows": 50402,
+     "report_date_min": 20090930,
+     "report_date_max": 20260930
+    },
+    "60": {
+     "codes": 1709,
+     "rows": 112047,
+     "report_date_min": 19941231,
+     "report_date_max": 20260930
+    },
+    "68": {
+     "codes": 620,
+     "rows": 1863,
+     "report_date_min": 20200930,
+     "report_date_max": 20260930
+    },
+    "92": {
+     "codes": 355,
+     "rows": 693,
+     "report_date_min": 20260630,
+     "report_date_max": 20260930
+    }
+   }
+  },
+  "sentiment": {
+   "rows": 9115,
+   "dates": 8820,
+   "duplicate_rows_dropped": 295,
+   "date_min": 19901220,
+   "date_max": 20261125,
+   "date_format_raw": "1990-12-20"
+  },
+  "qfq": {
+   "valid_rows": 12325595,
+   "stocks": 6039,
+   "market_dates": 8747,
+   "mkt_stocks_per_day_by_year": {
+    "1990": 0.9,
+    "1991": 1.6,
+    "1992": 5.7,
+    "1993": 19.9,
+    "1994": 47.7,
+    "1995": 52.3,
+    "1996": 70.7,
+    "1997": 115.5,
+    "1998": 134.7,
+    "1999": 146.0,
+    "2000": 155.5,
+    "2001": 165.4,
+    "2002": 167.7,
+    "2003": 173.3,
+    "2004": 170.8,
+    "2005": 162.1,
+    "2006": 131.8,
+    "2007": 134.5,
+    "2008": 139.9,
+    "2009": 142.9,
+    "2010": 157.2,
+    "2011": 178.3,
+    "2012": 194.0,
+    "2013": 193.8,
+    "2014": 183.8,
+    "2015": 167.9,
+    "2016": 2723.5,
+    "2017": 3149.1,
+    "2018": 3466.6,
+    "2019": 3727.7,
+    "2020": 4006.6,
+    "2021": 4506.2,
+    "2022": 4931.2,
+    "2023": 5293.0,
+    "2024": 5439.2,
+    "2025": 5435.8,
+    "2026": 5441.5
+   }
+  },
+  "snapshots_by_code_prefix2": {
+   "00": 83887,
+   "30": 70044,
+   "60": 85680,
+   "68": 21507,
+   "92": 7870
+  },
+  "snapshots_zt_uncovered_board": 29377
+ },
+ "sources": [
+  {
+   "path": "D:/zcodesj/data/PREREG_PORTRAIT_ATTR_V4_BLUEPRINT_20261125.json",
+   "size": 5936,
+   "mtime": "2026-11-25 21:59:38"
+  },
+  {
+   "path": "D:/workbuddyspace/factor_engine/data/dragon_quant_qfq.db",
+   "size": 1561186304,
+   "mtime": "2026-11-25 18:48:05"
+  },
+  {
+   "path": "D:/workbuddyspace/databases/fundamental_data.db",
+   "size": 4643975168,
+   "mtime": "2026-11-25 22:18:31"
+  },
+  {
+   "path": "D:/zcodesj/data/universe_portrait_regime.db",
+   "size": 17195008,
+   "mtime": "2026-11-25 21:52:20"
+  },
+  {
+   "path": "D:/zcodesj/data/zt_pool_history.db",
+   "size": 20324352,
+   "mtime": "2026-11-25 22:12:40"
+  },
+  {
+   "path": "D:/zcodesj/factor_pit.db",
+   "size": 115855360,
+   "mtime": "2026-11-12 23:22:54"
+  },
+  {
+   "path": "D:/zcodesj/event_calendar.db",
+   "size": 26210304,
+   "mtime": "2026-11-24 09:03:47"
+  },
+  {
+   "path": "D:/zcodesj/data/universe_portrait_fullseries.db",
+   "size": 1259802624,
+   "mtime": "2026-11-25 23:09:14"
+  }
+ ],
+ "sources_changed_during_run": [],
+ "names": "stock_name_lookup.get_name 逐只查询；未命中 0 只（name 列留空）",
+ "self_check": {
+  "configured": true,
+  "sample_rule": "3 只样本股（600519 贵州茅台 / 000001 平安银行 / 300750 宁德时代）各 2 个段，以 (code, 段 start_date) 指定：每只一段让四项复算都取到有信息量的确定值（含 lhb_on_20=1 或 forecast_pos_60=1、PE 分位有值），另一段兼顾不同段类型与边界情形（roe 百分数量纲归一、预告超出源覆盖记 NaN、PE 占位 0 记 NaN、PE 分位窗口不足记 NaN）",
+  "compare_rule": "独立路径（另开只读连接 + 直接 SQL，不复用底表构建时的内存数组）复算快照日与四个特征；双侧 NaN 记一致，否则转 float32 后逐位相等",
+  "n_checks": 30,
+  "n_match": 30,
+  "all_match": true,
+  "samples": [
+   {
+    "code": "600519",
+    "label": "600519 贵州茅台",
+    "seg_start": 20210218,
+    "features": {
+     "lhb_on_20": {
+      "table_value": 0.0,
+      "recomputed_value": 0.0,
+      "process": [
+       "窗口 = 快照日及之前共 20 个全市场交易日：[20201217, 20210114]（含快照日）",
+       "SQL: dragon_tiger_new 去重 trade_date ∈ 窗口 → 无命中",
+       "源覆盖区间 [20100104, 20261125]，窗口在覆盖内 → 值 = 0.0"
+      ],
+      "match": true
+     },
+     "forecast_pos_60": {
+      "table_value": 0.0,
+      "recomputed_value": 0.0,
+      "process": [
+       "窗口 = 快照日及之前共 60 个全市场交易日：[20201022, 20210114]（按公告日 ann_date 判定）",
+       "SQL: forecast 表窗口内全部公告（ann_date, end_date, type）→ 无",
+       "其中正向(预增/略增/扭亏/续盈) → 无",
+       "源覆盖区间 [20160104, 20260401]，窗口在覆盖内 → 值 = 0.0"
+      ],
+      "match": true
+     },
+     "roe_pit": {
+      "table_value": 0.22786520421504974,
+      "recomputed_value": 0.2278652028456185,
+      "process": [
+       "SQL: pit_avail_date<=20210114 的最新一期 → report_date=20200930, pit_avail_date=20201031, roe(原始)=0.2278652028456185",
+       "量纲核对：行内恒等式 roe×bp/eps = 0.9999（≈1 为小数口径，≈100 为百分数口径）；该报告期按逐期识别结果=小数口径→原值",
+       "值 = 0.2278652028456185"
+      ],
+      "match": true
+     },
+     "pe_pct_250": {
+      "table_value": 0.9879999756813049,
+      "recomputed_value": 0.988,
+      "process": [
+       "SQL: daily_basic 截至快照日(含)最近 250 行，首行日期=20210114（=快照日），窗口行数=250",
+       "当日 PE_TTM = 60.134659；窗口内 PE>0 的样本 250 个（其余 0 个为空或非正，不参与排名）",
+       "窗口内 <= 当日值的个数 = 247 → 分位 = 247/250 = 0.988"
+      ],
+      "match": true
+     }
+    },
+    "state": "DOWN",
+    "snapshot_date": {
+     "table_s0": 20210218,
+     "table_snap": 20210114,
+     "recomputed_s0": 20210218,
+     "recomputed_snap": 20210114,
+     "process": "s0 = qfq 中 date>=段启动日的首个有效交易日；快照日 = date<段启动日 的有效K线按日期倒序第 20 根（OFFSET 19）",
+     "match": true
+    },
+    "event_window": {
+     "w20_start": 20201217,
+     "w60_start": 20201022,
+     "snap": 20210114,
+     "process": "SQL: qfq 有效行日期去重、date<=快照日、倒序取第 20 / 60 个 → 窗口首日"
+    }
+   },
+   {
+    "code": "600519",
+    "label": "600519 贵州茅台",
+    "seg_start": 20260629,
+    "features": {
+     "lhb_on_20": {
+      "table_value": 0.0,
+      "recomputed_value": 0.0,
+      "process": [
+       "窗口 = 快照日及之前共 20 个全市场交易日：[20260429, 20260529]（含快照日）",
+       "SQL: dragon_tiger_new 去重 trade_date ∈ 窗口 → 无命中",
+       "源覆盖区间 [20100104, 20261125]，窗口在覆盖内 → 值 = 0.0"
+      ],
+      "match": true
+     },
+     "forecast_pos_60": {
+      "table_value": null,
+      "recomputed_value": null,
+      "process": [
+       "窗口 = 快照日及之前共 60 个全市场交易日：[20260303, 20260529]（按公告日 ann_date 判定）",
+       "SQL: forecast 表窗口内全部公告（ann_date, end_date, type）→ 无",
+       "其中正向(预增/略增/扭亏/续盈) → 无",
+       "源覆盖区间 [20160104, 20260401]，窗口超出覆盖 → 值 = nan"
+      ],
+      "match": true
+     },
+     "roe_pit": {
+      "table_value": 0.10056519508361816,
+      "recomputed_value": 0.10056519693287674,
+      "process": [
+       "SQL: pit_avail_date<=20260529 的最新一期 → report_date=20260331, pit_avail_date=20260430, roe(原始)=0.10056519693287674",
+       "量纲核对：行内恒等式 roe×bp/eps = 0.9997（≈1 为小数口径，≈100 为百分数口径）；该报告期按逐期识别结果=小数口径→原值",
+       "值 = 0.10056519693287674"
+      ],
+      "match": true
+     },
+     "pe_pct_250": {
+      "table_value": null,
+      "recomputed_value": null,
+      "process": [
+       "窗口首行（快照日）PE=0.0，非正或为空 → 值 = NaN"
+      ],
+      "match": true
+     }
+    },
+    "state": "UP",
+    "snapshot_date": {
+     "table_s0": 20260629,
+     "table_snap": 20260529,
+     "recomputed_s0": 20260629,
+     "recomputed_snap": 20260529,
+     "process": "s0 = qfq 中 date>=段启动日的首个有效交易日；快照日 = date<段启动日 的有效K线按日期倒序第 20 根（OFFSET 19）",
+     "match": true
+    },
+    "event_window": {
+     "w20_start": 20260429,
+     "w60_start": 20260303,
+     "snap": 20260529,
+     "process": "SQL: qfq 有效行日期去重、date<=快照日、倒序取第 20 / 60 个 → 窗口首日"
+    }
+   },
+   {
+    "code": "000001",
+    "label": "000001 平安银行",
+    "seg_start": 20230131,
+    "features": {
+     "lhb_on_20": {
+      "table_value": 1.0,
+      "recomputed_value": 1.0,
+      "process": [
+       "窗口 = 快照日及之前共 20 个全市场交易日：[20221129, 20221226]（含快照日）",
+       "SQL: dragon_tiger_new 去重 trade_date ∈ 窗口 → [20221129]",
+       "源覆盖区间 [20100104, 20261125]，窗口在覆盖内 → 值 = 1.0"
+      ],
+      "match": true
+     },
+     "forecast_pos_60": {
+      "table_value": 0.0,
+      "recomputed_value": 0.0,
+      "process": [
+       "窗口 = 快照日及之前共 60 个全市场交易日：[20220927, 20221226]（按公告日 ann_date 判定）",
+       "SQL: forecast 表窗口内全部公告（ann_date, end_date, type）→ 无",
+       "其中正向(预增/略增/扭亏/续盈) → 无",
+       "源覆盖区间 [20160104, 20260401]，窗口在覆盖内 → 值 = 0.0"
+      ],
+      "match": true
+     },
+     "roe_pit": {
+      "table_value": 0.08617860823869705,
+      "recomputed_value": 0.08617860703641876,
+      "process": [
+       "SQL: pit_avail_date<=20221226 的最新一期 → report_date=20220930, pit_avail_date=20221031, roe(原始)=0.08617860703641876",
+       "量纲核对：行内恒等式 roe×bp/eps = 0.8870（≈1 为小数口径，≈100 为百分数口径）；该报告期按逐期识别结果=小数口径→原值",
+       "值 = 0.08617860703641876"
+      ],
+      "match": true
+     },
+     "pe_pct_250": {
+      "table_value": 0.1599999964237213,
+      "recomputed_value": 0.16,
+      "process": [
+       "SQL: daily_basic 截至快照日(含)最近 250 行，首行日期=20221226（=快照日），窗口行数=250",
+       "当日 PE_TTM = 5.650104；窗口内 PE>0 的样本 250 个（其余 0 个为空或非正，不参与排名）",
+       "窗口内 <= 当日值的个数 = 40 → 分位 = 40/250 = 0.16"
+      ],
+      "match": true
+     }
+    },
+    "state": "DOWN",
+    "snapshot_date": {
+     "table_s0": 20230131,
+     "table_snap": 20221226,
+     "recomputed_s0": 20230131,
+     "recomputed_snap": 20221226,
+     "process": "s0 = qfq 中 date>=段启动日的首个有效交易日；快照日 = date<段启动日 的有效K线按日期倒序第 20 根（OFFSET 19）",
+     "match": true
+    },
+    "event_window": {
+     "w20_start": 20221129,
+     "w60_start": 20220927,
+     "snap": 20221226,
+     "process": "SQL: qfq 有效行日期去重、date<=快照日、倒序取第 20 / 60 个 → 窗口首日"
+    }
+   },
+   {
+    "code": "000001",
+    "label": "000001 平安银行",
+    "seg_start": 20210419,
+    "features": {
+     "lhb_on_20": {
+      "table_value": 0.0,
+      "recomputed_value": 0.0,
+      "process": [
+       "窗口 = 快照日及之前共 20 个全市场交易日：[20210222, 20210319]（含快照日）",
+       "SQL: dragon_tiger_new 去重 trade_date ∈ 窗口 → 无命中",
+       "源覆盖区间 [20100104, 20261125]，窗口在覆盖内 → 值 = 0.0"
+      ],
+      "match": true
+     },
+     "forecast_pos_60": {
+      "table_value": 0.0,
+      "recomputed_value": 0.0,
+      "process": [
+       "窗口 = 快照日及之前共 60 个全市场交易日：[20201218, 20210319]（按公告日 ann_date 判定）",
+       "SQL: forecast 表窗口内全部公告（ann_date, end_date, type）→ 无",
+       "其中正向(预增/略增/扭亏/续盈) → 无",
+       "源覆盖区间 [20160104, 20260401]，窗口在覆盖内 → 值 = 0.0"
+      ],
+      "match": true
+     },
+     "roe_pit": {
+      "table_value": 0.06242979317903519,
+      "recomputed_value": 0.06242979267541293,
+      "process": [
+       "SQL: pit_avail_date<=20210319 的最新一期 → report_date=20200930, pit_avail_date=20201031, roe(原始)=0.06242979267541293",
+       "量纲核对：行内恒等式 roe×bp/eps = 0.8369（≈1 为小数口径，≈100 为百分数口径）；该报告期按逐期识别结果=小数口径→原值",
+       "值 = 0.06242979267541293"
+      ],
+      "match": true
+     },
+     "pe_pct_250": {
+      "table_value": 0.7680000066757202,
+      "recomputed_value": 0.768,
+      "process": [
+       "SQL: daily_basic 截至快照日(含)最近 250 行，首行日期=20210319（=快照日），窗口行数=250",
+       "当日 PE_TTM = 13.731995；窗口内 PE>0 的样本 250 个（其余 0 个为空或非正，不参与排名）",
+       "窗口内 <= 当日值的个数 = 192 → 分位 = 192/250 = 0.768"
+      ],
+      "match": true
+     }
+    },
+    "state": "UP",
+    "snapshot_date": {
+     "table_s0": 20210419,
+     "table_snap": 20210319,
+     "recomputed_s0": 20210419,
+     "recomputed_snap": 20210319,
+     "process": "s0 = qfq 中 date>=段启动日的首个有效交易日；快照日 = date<段启动日 的有效K线按日期倒序第 20 根（OFFSET 19）",
+     "match": true
+    },
+    "event_window": {
+     "w20_start": 20210222,
+     "w60_start": 20201218,
+     "snap": 20210319,
+     "process": "SQL: qfq 有效行日期去重、date<=快照日、倒序取第 20 / 60 个 → 窗口首日"
+    }
+   },
+   {
+    "code": "300750",
+    "label": "300750 宁德时代",
+    "seg_start": 20200324,
+    "features": {
+     "lhb_on_20": {
+      "table_value": 1.0,
+      "recomputed_value": 1.0,
+      "process": [
+       "窗口 = 快照日及之前共 20 个全市场交易日：[20200121, 20200225]（含快照日）",
+       "SQL: dragon_tiger_new 去重 trade_date ∈ 窗口 → [20200122, 20200203, 20200204]",
+       "源覆盖区间 [20100104, 20261125]，窗口在覆盖内 → 值 = 1.0"
+      ],
+      "match": true
+     },
+     "forecast_pos_60": {
+      "table_value": 1.0,
+      "recomputed_value": 1.0,
+      "process": [
+       "窗口 = 快照日及之前共 60 个全市场交易日：[20191125, 20200225]（按公告日 ann_date 判定）",
+       "SQL: forecast 表窗口内全部公告（ann_date, end_date, type）→ [['20200122', '20191231', '略增']]",
+       "其中正向(预增/略增/扭亏/续盈) → [['20200122', '20191231', '略增']]",
+       "源覆盖区间 [20160104, 20260401]，窗口在覆盖内 → 值 = 1.0"
+      ],
+      "match": true
+     },
+     "roe_pit": {
+      "table_value": 0.09377201646566391,
+      "recomputed_value": 0.09377201477685596,
+      "process": [
+       "SQL: pit_avail_date<=20200225 的最新一期 → report_date=20190930, pit_avail_date=20191031, roe(原始)=0.09377201477685596",
+       "量纲核对：行内恒等式 roe×bp/eps = 0.9803（≈1 为小数口径，≈100 为百分数口径）；该报告期按逐期识别结果=小数口径→原值",
+       "值 = 0.09377201477685596"
+      ],
+      "match": true
+     },
+     "pe_pct_250": {
+      "table_value": null,
+      "recomputed_value": null,
+      "process": [
+       "SQL: daily_basic 截至快照日最近 250 行 → 实得 33 行，首行日期=20200225（快照日=20200225）",
+       "窗口不足 250 行或快照日当日无行 → 值 = NaN"
+      ],
+      "match": true
+     }
+    },
+    "state": "UP",
+    "snapshot_date": {
+     "table_s0": 20200324,
+     "table_snap": 20200225,
+     "recomputed_s0": 20200324,
+     "recomputed_snap": 20200225,
+     "process": "s0 = qfq 中 date>=段启动日的首个有效交易日；快照日 = date<段启动日 的有效K线按日期倒序第 20 根（OFFSET 19）",
+     "match": true
+    },
+    "event_window": {
+     "w20_start": 20200121,
+     "w60_start": 20191125,
+     "snap": 20200225,
+     "process": "SQL: qfq 有效行日期去重、date<=快照日、倒序取第 20 / 60 个 → 窗口首日"
+    }
+   },
+   {
+    "code": "300750",
+    "label": "300750 宁德时代",
+    "seg_start": 20261106,
+    "features": {
+     "lhb_on_20": {
+      "table_value": 0.0,
+      "recomputed_value": 0.0,
+      "process": [
+       "窗口 = 快照日及之前共 20 个全市场交易日：[20260904, 20261009]（含快照日）",
+       "SQL: dragon_tiger_new 去重 trade_date ∈ 窗口 → 无命中",
+       "源覆盖区间 [20100104, 20261125]，窗口在覆盖内 → 值 = 0.0"
+      ],
+      "match": true
+     },
+     "forecast_pos_60": {
+      "table_value": null,
+      "recomputed_value": null,
+      "process": [
+       "窗口 = 快照日及之前共 60 个全市场交易日：[20260710, 20261009]（按公告日 ann_date 判定）",
+       "SQL: forecast 表窗口内全部公告（ann_date, end_date, type）→ 无",
+       "其中正向(预增/略增/扭亏/续盈) → 无",
+       "源覆盖区间 [20160104, 20260401]，窗口超出覆盖 → 值 = nan"
+      ],
+      "match": true
+     },
+     "roe_pit": {
+      "table_value": 0.11410000175237656,
+      "recomputed_value": 0.11410000000000001,
+      "process": [
+       "SQL: pit_avail_date<=20261009 的最新一期 → report_date=20260630, pit_avail_date=20260831, roe(原始)=11.41",
+       "量纲核对：行内恒等式 roe×bp/eps = 100.0000（≈1 为小数口径，≈100 为百分数口径）；该报告期按逐期识别结果=百分数口径→除以100",
+       "值 = 0.11410000000000001"
+      ],
+      "match": true
+     },
+     "pe_pct_250": {
+      "table_value": 0.028340080752968788,
+      "recomputed_value": 0.02834008097165992,
+      "process": [
+       "SQL: daily_basic 截至快照日(含)最近 250 行，首行日期=20261009（=快照日），窗口行数=250",
+       "当日 PE_TTM = 16.208956；窗口内 PE>0 的样本 247 个（其余 3 个为空或非正，不参与排名）",
+       "窗口内 <= 当日值的个数 = 7 → 分位 = 7/247 = 0.02834008097165992"
+      ],
+      "match": true
+     }
+    },
+    "state": "DOWN",
+    "snapshot_date": {
+     "table_s0": 20261106,
+     "table_snap": 20261009,
+     "recomputed_s0": 20261106,
+     "recomputed_snap": 20261009,
+     "process": "s0 = qfq 中 date>=段启动日的首个有效交易日；快照日 = date<段启动日 的有效K线按日期倒序第 20 根（OFFSET 19）",
+     "match": true
+    },
+    "event_window": {
+     "w20_start": 20260904,
+     "w60_start": 20260710,
+     "snap": 20261009,
+     "process": "SQL: qfq 有效行日期去重、date<=快照日、倒序取第 20 / 60 个 → 窗口首日"
+    }
+   }
+  ]
+ }
+}

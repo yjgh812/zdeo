@@ -218,8 +218,31 @@ N/A（结构化不可用: {reason}）——历史形状相似片段的后续分�
     if reg_ok:
         cd, ds = reg["cur_dist"], reg["days_share"]
         cur_tot = cd["UP"] + cd["DOWN"] + cd["RANGE"]
-        top_up = reg.get("top_cur_up", [])[:8]
-        top_dn = reg.get("top_cur_down", [])[:8]
+        top_up = reg.get("top_cur_up", [])[:15]
+        top_dn = reg.get("top_cur_down", [])[:15]
+        # 行业状态分布(当日截面, 详化 2026-11-25): 普跌/普涨行业 Top5
+        ind_line = ""
+        try:
+            con_r = sqlite3.connect(f"file:{os.path.join(ROOT, 'data', 'universe_portrait_regime.db')}?mode=ro", uri=True)
+            _ir = con_r.execute(
+                "SELECT m.industry, s.state, COUNT(*) FROM regime_segments s "
+                "JOIN regime_summary m ON m.code=s.code "
+                "WHERE s.start_date<=? AND s.end_date>=? AND m.industry IS NOT NULL "
+                "GROUP BY m.industry, s.state", (d8, d8)).fetchall()
+            con_r.close()
+            _ind = {}
+            for iname, ist, icnt in _ir:
+                _d = _ind.setdefault(iname, {"UP": 0, "DOWN": 0, "RANGE": 0})
+                _d[ist] = icnt
+            _ok_ind = [(k, v) for k, v in _ind.items() if sum(v.values()) >= 10]
+            _dn = sorted(_ok_ind, key=lambda kv: -(kv[1]["DOWN"] / sum(kv[1].values())))[:5]
+            _up = sorted(_ok_ind, key=lambda kv: -(kv[1]["UP"] / sum(kv[1].values())))[:5]
+            _fmt = lambda lst: ", ".join(
+                f"{k}({v['UP']}/{v['DOWN']}/{v['RANGE']})" for k, v in lst) if lst else "N/A"
+            ind_line = (f"行业状态分布（涨/跌/震荡家数, ≥10只行业）——普跌行业 Top5: {_fmt(_dn)}；"
+                        f"普涨行业 Top5: {_fmt(_up)}。")
+        except Exception:
+            ind_line = "行业状态分布：N/A（状态库查询不可用）。"
         pm = reg.get("panic_monitor")
         if pm:
             state_txt = ("**处于普跌事件中**（%s 下跌段占比 %.1f%%）" % (pm["month"], pm["down_share"] * 100)
@@ -237,13 +260,14 @@ N/A（结构化不可用: {reason}）——历史形状相似片段的后续分�
 当前（{d8}）全市场 {cur_tot} 只：**下跌 {cd['DOWN']}（{cd['DOWN']/cur_tot:.1%}） | 震荡 {cd['RANGE']}（{cd['RANGE']/cur_tot:.1%}） | 上涨 {cd['UP']}（{cd['UP']/cur_tot:.1%}）**
 个股全历史平均时间占比：上涨 {ds['UP']}% / 下跌 {ds['DOWN']}% / 震荡 {ds['RANGE']}%（判据: 反转≥15%确认转折, 段幅度≥20%计趋势）。
 {panic_line}
-当前持续上涨 ≥8 日例（按持续天数）:
+{ind_line}
+当前持续上涨 ≥8 日例（按持续天数, Top15）:
 
 | 股票 | 行业 | 自 | 已持续 | 段内幅度 |
 |---|---|---|---|---|
 {_rows(top_up)}
 
-当前持续下跌 ≥8 日例（按持续天数）:
+当前持续下跌 ≥8 日例（按持续天数, Top15）:
 
 | 股票 | 行业 | 自 | 已持续 | 段内幅度 |
 |---|---|---|---|---|
@@ -260,6 +284,66 @@ N/A（结构化不可用: {reason}）——历史形状相似片段的后续分�
 N/A（结构化不可用: {reason}）——全市场状态分布今日未产出，不编造。
 """
         reg_json = dict(availability=False, reason=reason)
+    # 家族影子面板(2026-11-25 主人批准Stage1, 立项书 WIRING_PROPOSAL_PORTRAIT_FAMILY_20261125):
+    # 已验证选股家族每日命中·纯记录非信号; 缺失/过期=N/A禁伪健康
+    fam_ledger_path = os.path.join(ROOT, "data", "portrait_family_ledger.jsonl")
+    fam_stats_path = os.path.join(ROOT, "data", "portrait_family_shadow_stats.json")
+    fam_line = None
+    try:
+        with open(fam_ledger_path, "r", encoding="utf-8") as f:
+            for _l in f:
+                _l = _l.strip()
+                if _l:
+                    fam_line = json.loads(_l)  # 最后一行=最新
+    except FileNotFoundError:
+        fam_line = None
+    fam_ok = bool(fam_line) and int(fam_line.get("date") or 0) == int(d8)
+    fam_stats = None
+    try:
+        with open(fam_stats_path, "r", encoding="utf-8") as f:
+            fam_stats = json.load(f)
+    except FileNotFoundError:
+        fam_stats = None
+    if fam_ok:
+        mem = fam_line.get("members_prod", [])
+
+        def _fam_rows(items):
+            return "\n".join(
+                f"| {m['code']} {m['name']} | {m.get('industry') or '-'} | {m['close']} | "
+                f"{m['ret1_pct']:+.2f}% | {m['pos60']:.2f} | {m['vola20']:.4f} | "
+                f"{'✓' if m.get('small_yang') else ''} |"
+                for m in items) if items else "(空)"
+
+        def _fam_stats_line(st):
+            if not st or not st.get("n_days_done"):
+                return "影子累计统计：尚无已回填样本（fwd20 需 20 交易日后回填, 积累中）。"
+            return (f"影子累计统计（截至 {st.get('asof')}）：已回填 {st.get('n_days_done')} 日 / "
+                    f"成员 {st.get('n_members_total')} 次 / fwd20 均值 {st.get('fwd20_mean_pct')}% / "
+                    f"NW(20) t={st.get('nw_t')}（判据 t≥2.0, 达标须满 60 交易日）")
+        fam_panel = f"""## 家族影子面板（已验证选股家族·Stage1 影子记录·非信号非指令）
+
+> 家族判据（H-R6 预注册 PASS, OOS t=3.870）：60日位置∈[0.51,0.769) ∧ 20日波动率<0.015339；
+> 生产宇宙过滤（剔科创/北交/ST/退/>30元/次新<60交易日）。**影子记录不构成任何买卖依据**；
+> 买入准入仍由信号源清单+R闸判定（接线须影子达标+排序验证+主人终批）。
+
+当日（{d8}）命中：原始 {fam_line.get('hits_raw')} 只 / 生产宇宙 **{fam_line.get('hits_prod')} 只** / 精化域（∧小阳）{fam_line.get('hits_refined')} 只
+
+| 代码 | 名称 | 行业 | 现价 | 当日涨跌 | pos60 | vola20 | 小阳 |
+|---|---|---|---|---|---|---|---|
+{_fam_rows(mem)}
+
+{_fam_stats_line(fam_stats)}
+"""
+        fam_json = dict(availability=True, date=int(fam_line["date"]),
+                        hits_prod=fam_line.get("hits_prod"),
+                        hits_refined=fam_line.get("hits_refined"))
+    else:
+        reason = "no_data" if not fam_line else "stale:asof=%s!=brief=%s" % (fam_line.get("date"), d8)
+        fam_panel = f"""## 家族影子面板（已验证选股家族·Stage1 影子记录·非信号非指令）
+
+N/A（结构化不可用: {reason}）——家族名单今日未产出，不编造。
+"""
+        fam_json = dict(availability=False, reason=reason)
     md = f"""# A股宇宙画像驱动实战简报（侦察级·零交易权）{d8}
 
 > 生成 {datetime.now().strftime('%Y-%m-%d %H:%M')} | 引擎 universe_portrait_brief.py | 截面 {d8}（{n_all} 只全宇宙画像）
@@ -296,6 +380,8 @@ N/A（结构化不可用: {reason}）——全市场状态分布今日未产出�
 
 {reg_panel}
 
+{fam_panel}
+
 ## 使用说明（人话）
 
 - A 池=底部区缩量低价、且已经回到 10 日线附近企稳的票——这是全部研究收敛后的最优买区画像; 但 2026 年内这个画像还在亏, **regime 门（上证站回 MA20 且修复档以上）没开之前只看不买**。
@@ -313,9 +399,9 @@ N/A（结构化不可用: {reason}）——全市场状态分布今日未产出�
                        pool_A=[dict(code=r["code"], name=r["name"], px=r["px"], state=r.get("state"),
                                     golden=r.get("golden")) for r in A],
                        pool_B=[dict(code=r["code"], name=r["name"], px=r["px"], vr=r["vr"]) for r in B],
-                       retr=retr_json, regime=reg_json),
+                       retr=retr_json, regime=reg_json, family=fam_json),
                   f, ensure_ascii=False, separators=(",", ":"))
-    print(f"[PORTRAIT-BRIEF] asof={d8} A={len(A)} B={len(B)} C={len(C)} 门A={gateA}({low_pct}%) 门C={gateC}({mom_pct}%) 检索面板={'OK' if retr_ok else 'N/A'} 状态面板={'OK' if reg_ok else 'N/A'} -> {out_md}")
+    print(f"[PORTRAIT-BRIEF] asof={d8} A={len(A)} B={len(B)} C={len(C)} 门A={gateA}({low_pct}%) 门C={gateC}({mom_pct}%) 检索面板={'OK' if retr_ok else 'N/A'} 状态面板={'OK' if reg_ok else 'N/A'} 家族面板={'OK' if fam_ok else 'N/A'} -> {out_md}")
     return 0
 
 

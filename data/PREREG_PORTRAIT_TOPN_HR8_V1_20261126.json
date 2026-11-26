@@ -1,0 +1,62 @@
+{
+ "name": "PREREG_PORTRAIT_TOPN_HR8_V1",
+ "date": "20261126",
+ "owner_cmd": "接线立项书 Stage 2 (主人 2026-11-25『批准』) +『继续』令; 立项书写明影子期内并行",
+ "hypothesis": "在已验证家族(60日位置∈[0.51,0.769076) ∧ 20日波动率<0.015339)内部按某候选排序取 Top-N, 其未来20日超额显著高于家族整体, 且样本内外方向一致",
+ "family": {
+  "rule": "H-R6 规则8",
+  "pos60": [
+   0.51,
+   0.769076
+  ],
+  "vola20_max": 0.015339,
+  "edges_source": "IS 2016-2022 五分位, 冻结值取自 reports/HR6_COMBO_RESULT_20261120.json 规则8"
+ },
+ "candidate_rankings_frozen": {
+  "C1": {
+   "feature": "turn_pctl60",
+   "order": "asc",
+   "note": "立项书候选; 换手率 2020+ 才有值, IS 有效窗 2020-2022"
+  },
+  "C2": {
+   "feature": "amt20",
+   "order": "desc",
+   "note": "立项书候选(流动性优先)"
+  },
+  "C3": {
+   "feature": "pos60",
+   "order": "asc",
+   "note": "立项书候选『带内位置』; 方向依据 v2/v4 描述统计(上涨段自较低位置启动)"
+  },
+  "C4": {
+   "feature": "vola20",
+   "order": "asc",
+   "note": "非立项书候选; 依据 v4 反例归因(vola20 为假信号最强区分因素), 数据驱动追加"
+  }
+ },
+ "N": [
+  10,
+  20
+ ],
+ "n_hypotheses": 8,
+ "sample": {
+  "IS": "20160101-20221231 全量",
+  "OOS": "20240101-最新 全量",
+  "universe": "qfq 全部有效行(与 H-R6/H-R7 一致)"
+ },
+ "day_rule": "某候选在某交易日纳入的条件=当日家族命中且该候选分数与超额均有效的股票数>=2N; x_t=Top-N 等权超额均值, f_t=当日全部有效家族命中超额均值, d_t=x_t-f_t",
+ "excess": "fwd20(该股自身第20个交易日收盘/当日收盘-1) - 同一交易日全市场 fwd20 中位",
+ "gates": {
+  "G1_main": "至少一个(候选,N): OOS mean(d)>0 且 NW(20) t(d)>=2.75 且 IS mean(d)>0",
+  "G2_secondary": "该(候选,N) IS t(d)>=2.0 (只呈现)",
+  "G3_secondary": "OOS 家族内按分数分 5 组(Q1最优..Q5最差)的按日等权平均超额, 及其与组序的秩相关(只呈现)",
+  "G4_secondary": "生产宇宙口径(代码前缀 60/00/30 且非 688, 品种 stock, 名称不含 ST/退, 收盘<=30元)下重算 OOS mean(d)/t(d)/天数(只呈现)"
+ },
+ "threshold_rationale": "2.75=8个假设的 Bonferroni 校正(双侧5% -> 单检验0.00625 -> z=2.73); 高于 E3/H-R6 沿用的 2.5",
+ "verdict_rule": "PASS=G1 满足; BOUNDARY=未 PASS 但最优者 OOS mean(d)>0 且 t(d)∈[2.0,2.75) 且 IS mean(d)>0; FAIL=其余",
+ "nw_spec": "Newey-West HAC lag20, 权重 1-l/21; 与 H-R6/H-R7 同式",
+ "anchor_check": "OOS 家族行数 207673, 行级超额均值 +2.302%, NW(20) t=3.870 (H-R6 规则8已发布值); 不一致 exit 4",
+ "contamination_disclosure": "C3/C4 的方向由 v2/v4 全样本描述统计提示, 而描述统计覆盖了 OOS 窗口; 因此 OOS 对假设选择并非完全未触碰的留出集. 缓解=候选与判据在运行前冻结 + Bonferroni 阈值 + 8 个假设全披露",
+ "boundary": "零交易权; PASS 不自动接线; 接线须影子判据达标 + 本验证 + 主人终批; FAIL 则 Top-N 化路线归档, 影子跟踪继续以家族整体口径积累",
+ "fingerprint": "727eaaf6ee6e4088"
+}
