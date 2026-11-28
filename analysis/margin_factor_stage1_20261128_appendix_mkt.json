@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "prereg": "D:\\zcodesj\\data\\PREREG_MARGIN_FACTOR_STAGE1_20261128.json",
+    "appendix_of": "margin_factor_stage1_20261128_result.json",
+    "benchmark": "全市场同日等权 fwd20（同宇宙过滤、不要求两融池成员）",
+    "note": "参考口径，不进三关判定；G1(IC) 与基准无关不重报",
+    "generated_at": "2026-11-28"
+  },
+  "g2_mkt": {
+    "F1": {
+      "n_days": 2627,
+      "pp": -0.675,
+      "t": -15.46,
+      "dir_years": 9,
+      "pass": false
+    },
+    "F2": {
+      "n_days": 2627,
+      "pp": -0.048,
+      "t": -0.96,
+      "dir_years": 5,
+      "pass": false
+    },
+    "F3": {
+      "n_days": 2627,
+      "pp": -0.432,
+      "t": -6.27,
+      "dir_years": 8,
+      "pass": false
+    },
+    "F4": {
+      "n_days": 2627,
+      "pp": -0.223,
+      "t": -7.82,
+      "dir_years": 10,
+      "pass": false
+    }
+  },
+  "g3_mkt": {
+    "n": 69884,
+    "pp": -1.25,
+    "t": -12.35,
+    "dir_years": 10,
+    "pass": true
+  }
+}

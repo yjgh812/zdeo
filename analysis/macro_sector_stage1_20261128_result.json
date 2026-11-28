@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "prereg": "D:\\zcodesj\\data\\PREREG_MACRO_SECTOR_STAGE1_20261128.json",
+    "fingerprint": "ca709c15a797898755271285d8f75d118608eef5f0af9822786fff8245ec011a",
+    "generated_at": "2026-11-28",
+    "pit_note": "PMI 用 m-1 读数、M2/PPI 用 m-2 读数（发布日对齐）；行业月度收益=月末收盘环比、成员>=10只/月"
+  },
+  "signals": {
+    "pmi": {
+      "group": [
+        "有色金属",
+        "钢铁",
+        "煤炭",
+        "基础化工",
+        "机械设备",
+        "建筑材料"
+      ],
+      "n_obs": 774,
+      "n_months": 129,
+      "slope_per_unit": 0.000238,
+      "t": 0.54,
+      "diff_pp": 0.139,
+      "same_years": 5,
+      "n_years": 11,
+      "iqr": 0.7,
+      "econ_pp": 0.017,
+      "G1": false,
+      "G2": false,
+      "G3": false,
+      "pass": false
+    },
+    "m2": {
+      "group": [
+        "银行",
+        "非银金融",
+        "房地产"
+      ],
+      "n_obs": 387,
+      "n_months": 129,
+      "slope_per_unit": -0.000268,
+      "t": -0.04,
+      "diff_pp": -0.441,
+      "same_years": 3,
+      "n_years": 11,
+      "iqr": 0.5377,
+      "econ_pp": -0.014,
+      "G1": false,
+      "G2": false,
+      "G3": false,
+      "pass": false
+    },
+    "ppi": {
+      "group": [
+        "有色金属",
+        "钢铁",
+        "煤炭",
+        "基础化工",
+        "机械设备",
+        "建筑材料"
+      ],
+      "n_obs": 774,
+      "n_months": 129,
+      "slope_per_unit": 0.002147,
+      "t": 0.88,
+      "diff_pp": -0.101,
+      "same_years": 7,
+      "n_years": 11,
+      "iqr": 1.1,
+      "econ_pp": 0.236,
+      "G1": false,
+      "G2": true,
+      "G3": false,
+      "pass": false
+    }
+  },
+  "ppi_orthogonal_check": null,
+  "decision": "FAIL_ARCHIVE",
+  "note": "任一宏观变量三关全过=STAGE2_REQUEST（个股层传导接线研究，另行预注册）；否则 FAIL 归档，trial_budget=1 耗尽"
+}

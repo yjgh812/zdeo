@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "id": "PREREG_COLD_BASKET_SHADOW_V1_20261128",
+  "title": "“小而冷”等权篮子 · 前瞻影子验证（承接 STYLE-GATE-STAGE4 方向未关闭的市值/成交额分支；零交易权零接线，直跑制不挂调度不进生产链）",
+  "status": "locked_active",
+  "created": "2026-11-28",
+  "basis": [
+   "主人 2026-11-28「全量、全角度、全维度寻找各股上涨的规律」令及「继续」令；最后一次「继续」承接主 agent 推荐=立项验证但只做前瞻影子跟踪、不直接下单",
+   "reports/STOCK_RISE_LAW_LEDGER_20261128.md §3.3/§3.4/§6（样本内证据）",
+   "falsified_rules.STYLE-GATE-STAGE4 disposition：方向未关闭，升级路径=样本延长+执行级口径",
+   "falsified_rules.B4-TURNOVER-TILT disposition：禁再以全截面 IC 为由提请接线，重测须新预注册+新指纹+引用本档案并先回答池内增量问题"
+  ],
+  "trial_budget": 1,
+  "owner": "主 agent（三段式：m1 数据合同核验 → m2 影子工具+样本内回填 → m7 独立校验）"
+ },
+ "data_contract_verified": {
+  "price_source": "D:/workbuddyspace/factor_engine/data/dragon_quant_qfq.db 表 stock_daily_meta_qfq（前复权，项目唯一回测价格源）",
+  "identity_source": "D:/workbuddyspace/factor_engine/data/dragon_quant.db 表 stock_info（instrument_type='stock'；qfq 表 code 不带市场后缀，约 100 个沪市指数序列混在 000 号段，必须用身份表剔除）",
+  "verified_20261128": {
+   "rows_total": 12337290,
+   "rows_in_scope_after_identity_filter": 10327992,
+   "amount_missing_rate_since_2017": 0.0,
+   "adjustment_breaks_in_table": 1176,
+   "coverage_note": "2016 年之前每年仅约 210 只，有效样本自 2017 年起；qfq 刷新会整体改写历史价格，收益的两端必须在同一时点读取"
+  }
+ },
+ "universe": {
+  "boards": "沪深主板+创业板（前缀 000/001/002/003/300/301/600/601/603/605），且 stock_info.instrument_type='stock'",
+  "exclude": [
+   "ST 类：该股近 250 行内单日涨跌幅绝对值的最大值 <= 5.2%（价格行为识别，行情库无历史名称）",
+   "上市不满一年：近 250 行中有成交的行数 < 240",
+   "收盘价 > 30 元（主人铁律：>30 元不买）",
+   "信号日 T 之后的第 1 行不是全市场下一交易日（T+1 停牌买不到）",
+   "T+1 开盘相对 T 收盘涨幅 >= 涨停线 - 0.3%（一字涨停买不到）",
+   "复权断点邻域：该股 T 前后 60 行内存在连续两个交易日之间涨跌越过涨跌停线 + 2 个百分点的假跳变"
+  ],
+  "note": "不设成交额下限（主口径）；3000 万下限作为次要臂跟踪，不参与判定"
+ },
+ "basket": {
+  "primary": "宇宙内按 过去 20 个交易日平均成交额 从低到高 处于最低 20% 的全部股票，等权",
+  "expected_size": "约 650~700 只（宇宙约 3300 只）",
+  "no_ranking_no_selection": "等权全部持有，不在篮子内再做任何排序或挑选"
+ },
+ "entry_and_return": {
+  "signal_time": "T = 每月最后一个交易日收盘后",
+  "entry": "T 之后第 1 个交易日开盘价",
+  "exit": "该股 T 之后的第 20 行收盘价（停牌则持有到复牌；期间退市则取最后可得收盘价）",
+  "holding": "约 20 个交易日，每月末换仓",
+  "price_basis": "入场价与出场价在同一时点从行情库读取（前复权历史会被整体改写）；记录时另存当时的入场开盘价仅作审计对照"
+ },
+ "benchmark": {
+  "definition": "同一信号日的整个宇宙（见 universe）等权，同样的入场/出场/费用口径",
+  "excess": "月超额 = 篮子净收益 - 宇宙净收益"
+ },
+ "cost": {
+  "model": "净收益 = 毛收益 - 0.003 × 换手率；换手率 = 0.5 × (本期新进占比 + 上期退出占比)，首期按 1.0",
+  "min_commission_note": "另报 77 万本金按每笔 5 元最低佣金的估计年化拖累，仅呈现不入判"
+ },
+ "criteria": {
+  "sample": "仅前瞻记录：信号日 >= 20261030 且已结算的记录；样本内参照记录（信号日 20170126~20260930）永不参与判定",
+  "checkpoints": {"main": 12, "final": 24},
+  "G1_direction": "月超额均值 > 0",
+  "G2_significance": "月超额时序 t = 均值/标准误：主判(12 期) t >= 1.5；终判(24 期) t >= 1.645",
+  "G3_magnitude": "月超额均值 >= +0.30 个百分点（主判）/ >= +0.20 个百分点（终判）",
+  "G4_cost": "净收益已按 cost 模型扣减（判 G1~G3 时直接使用净收益）",
+  "G5_risk": "① 按月末记录计的超额净值最大回撤 <= 15 个百分点；② 前瞻期内宇宙单月净收益 <= -5% 的月份若 >= 3 个，则这些月份 篮子均值/宇宙均值 <= 1.3；样本不足时记 N/A 并在判决中注明",
+  "verdict": {
+   "at_12": "G1∧G2∧G3 全过且 G5 未违 => PASS_PROVISIONAL（继续观察到 24 期）；月超额均值 <= -0.30 个百分点 或 t <= -1.0 => FAIL_KILL；其余 => INCONCLUSIVE（继续观察到 24 期）",
+   "at_24": "G1∧G2∧G3 全过且 G5 未违 => PASS；否则 => FAIL"
+  },
+  "kill": "FAIL_KILL 或 FAIL 后登记 data/falsified_rules.json 键 COLD-BASKET-SHADOW-V1 并停止影子；翻案须新指纹+新前提",
+  "trial_budget": "1：篮子定义、宇宙、判据在看到任何前瞻结果后不得修改；任何变体另立新预注册"
+ },
+ "anti_peeking": "已结算前瞻记录数不等于 12 且不等于 24 时，工具只输出 running 与描述性统计，不输出 PASS/FAIL；中途看到的数字不得作为修改定义或判据的依据",
+ "secondary_arms": {
+  "note": "以下四个次要臂只记录与呈现，永不参与主判；若主人要对其做判决，须各自另立预注册",
+  "A_anti_hot_cold": "冷门篮子再要求 T 日偏离 20 日线 < 5% 且近 20 行无涨停",
+  "B_floor_3000w": "宇宙加 20 日平均成交额 > 3000 万元下限后的冷门 20%",
+  "C_coldest_10pct": "宇宙内成交额最低 10%",
+  "D_exclude_hottest_decile": "宇宙剔除成交额最热 10% 后的等权，对比原宇宙（主人待裁决的“成交额最热 10% 禁买”的前瞻证据）"
+ },
+ "adjacent_falsified_citations": [
+  "B4-TURNOVER-TILT（2026-09-04）：全截面换手/成交额 IC 11 年全负 t-5.95，市值正交后仍 t-7.88；但 bp_ep 池内无增量判死。本件不申请接入 bp_ep 池、不以全截面 IC 提请接线，验证对象是独立的全市场等权篮子在执行级口径下扣费后的前瞻表现",
+  "STYLE-GATE-STAGE4（2026-09-04）：市值≤70亿+不追高+换手≤3% 三闸按周调仓年化 +9.1pp 但 t=1.33、0.30%/周费用档微负，判 FAIL 方向未关闭。本件承接其市值/成交额分支：按月调仓（换手约 30%/月）、T+1 开盘执行级口径、样本内十年、前瞻验证",
+  "STYLE-GATE-STAGE5 / MOM-GATE-FULLHIST：第五阶段只带走了不追高闸，市值与成交额一支留待本件",
+  "VP3-EFFECTIVE-TURNOVER-BAND：各市值档换手五分位单调负向、不存在高换手甜区——与本件双排序（小市值×最热年化 -21.7%）同向",
+  "VP4-LOWPOS-3-7-ACCUM-BAND：低位唯一好档=1~3% 安静档——同向"
+ ],
+ "in_sample_reference": {
+  "note": "以下数字全部由发现者在 2026-11-28 前看过，只作参照线，不构成证据",
+  "primary_like_variant": "冷门 20%（含 30 元上限宇宙）2017-01~2026-10：年化 +15.9%，宇宙等权 +7.6%，月超额 +0.62 个百分点，t=3.4，10 年 8 年跑赢",
+  "style_cycle": "超额集中在 2021/2022/2023/2025；2017/2019/2024 不赚；日度最大回撤 -45%，2017-03~2020-08 三年半水下；2024-02 小盘流动性危机三周相对落后 13 个点"
+ },
+ "pipeline": "三段式：m1 数据合同核验（见 data_contract_verified）→ m2 影子工具 analysis/stock_rise_law_20261128/cold_basket_shadow.py（直跑制：每月末后至少 21 个交易日运行一次，自动登记新月末、结算到期记录、仅在判定点输出判决）→ m7 独立校验（不看工具代码，独立复算首期记录与结算）。产物=data/cold_basket_shadow_ledger.jsonl + reports/COLD_BASKET_SHADOW_LATEST.json。不挂调度；若接入夜间链须主人另行批准并同步 SOP",
+ "fingerprint": "fb5d139e9fcd4fe7",
+ "fingerprint_scope": "sha256[:16] of semantic contract keys with sort_keys+ensure_ascii=False: universe, basket, entry_and_return, benchmark, cost, criteria, anti_peeking, secondary_arms（meta/参照数字/档案引用等生命周期字段不入哈希）",
+ "sealed_at": "2026-11-28"
+}

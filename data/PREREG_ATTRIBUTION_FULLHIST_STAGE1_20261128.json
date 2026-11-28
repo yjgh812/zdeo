@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "id": "PREREG_ATTRIBUTION_FULLHIST_STAGE1_20261128",
+    "title": "上涨归因·驱动×环境 全历史检验（主人令「全量测试」：H1业绩爆发弱市更易崩/H2估值修复弱市抗跌/H3融资异动弱市更差）",
+    "status": "locked_active",
+    "created": "2026-11-28",
+    "basis": "主人 2026-11-28「全量测试」令 + 归因首期结论（样本库对垒+范式库统计）的全历史复验",
+    "fingerprint": "666abe6bb8fbd3d55fdf44631ac3d2f6ee098d3f35fb8e0401ee8793079b5651",
+    "fingerprint_note": "冻结后回填 sha256 并存档哈希原文",
+    "locked_at": "2026-11-28",
+    "fingerprint_input": "sha256(批准时点草案文件原始字节, 回填指纹字段之前)"
+  },
+  "hypotheses_frozen": {
+    "H1_业绩爆发": "业绩预告净利增速爆发(p_change_min>=100%)的票，公告后 20/60 日超额在弱市档(mkt20<-5%)显著低于强市档(mkt20>=-5%)——『爆发型驱动=弱市加速器』",
+    "H2_估值修复": "低PB组(月度截面pb分位<=20%)的 fwd60 超额在弱市档显著高于强市档——『估值修复=弱市抗跌』",
+    "H3_资金异动": "融资余额单日+10%异动票(沿用两融stage-1事件集与口径)的 fwd20 超额在弱市档显著低于强市档"
+  },
+  "data_contract": {
+    "D1": "fundamental_data.db forecast 表(52,342行, ann_date 2016-01-04~2026-04-01)：事件=预告公告日；爆发=预告净利变动下限 p_change_min>=100%；PIT=ann_date 盘后可得→T+1 开盘入场",
+    "D2": "fundamental_data.db daily_basic 表(7,662,859行, 2020-01-02~2026-11-27)：月末截面 pb 分位，低PB组<=20%/高PB组>=80% 对照组；fwd60；窗口2020-2026如实声明",
+    "D3": "两融事件=analysis/margin_factor_stage1_20261128.py 冻结口径(F1>=+10%且前日<+10%)，事件日 mkt20 分档",
+    "env": "mkt20=全市场等权日收益20日滚动和(qfq 唯一价格源)，阈值 -5% 对齐在役环境开关：强= mkt20>=-0.05 / 弱= mkt20<-0.05",
+    "universe": "主板60/00+创业板30，剔688/689，close 2~30，ST 用 st_history 时点口径(尾部只到20261023已声明)，主窗2016-2026",
+    "excess": "对同日全市场等权(宇宙过滤后)；费用单边千三扣信号侧；大涨概率=涨>=10%/>=20%占比"
+  },
+  "criteria": {
+    "G1_interaction": "各假设的『弱市超额-强市超额』差值方向与冻结假设一致，且日聚簇 |t|>=2",
+    "G2_year_stability": "交互方向一致年 >=7/11（D2 为 >=5/7，2020+）",
+    "G3_economic": "弱市档与强市档超额差绝对值 >=1.0pp",
+    "decision": "任一假设三关全过=该驱动归因定级成立并引入归因月报；全灭=FAIL 归档 falsified_rules + reports，trial_budget=1 耗尽，翻案须新指纹+新前提"
+  },
+  "adjacent_falsified_delimitation": [
+    "PEAD-PREG（2026-09-17 判死，trial_budget 耗）：本测试非业绩预告漂移交易（不做公告日入场收益的漂移测量、不按侦察+2.92pp口径），测的是增速分位×环境档位的后续表现排序——新前提=环境交互维度，PEAD 未测；若检出与 PEAD 同构的漂移口径即弃",
+    "行业动量轮动 P2-B / S3-REOPEN：本测试不做轮动与整体择时",
+    "bp_ep 现役腿：D2 为估值机理的显式归因检验，不替代不复活任何判死项"
+  ],
+  "pipeline": "三段式：m1 数据合同（本会话完成）→ m2 侦察脚本 analysis/attribution_fullhist_stage1_20261128.py → m7 校验官独立复核后定谳。直跑制零接线零交易权"
+}

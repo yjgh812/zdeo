@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "id": "driver_sample_duel_verdict_20261128",
+  "object": "驱动力样本库 20 日双框架对垒裁决（20261026 登记 → 20261125 到期，主人令「要各股上涨的归因」补执行）",
+  "entry_close_date": "20261026",
+  "exit_close_date": "20261125（20 交易日）",
+  "market_ew_same_window": "-11.23%（n=4591，中位 -12.90%）",
+  "generated_at": "2026-11-28"
+ },
+ "verdict": {
+  "phase_layer_direction_hit": "2/13 = 15%（格力电器+、山东路桥- 两笔命中；其余 11 笔阶段层预期方向全错）",
+  "driver_layer_narrative_hit_rough": "46%（粗判：叙事方向与结果同向者）",
+  "both_layers_failed_in_drawdown": true,
+  "framing_lesson": "两框架登记时均无市场环境字段——归因框架缺陷，后续登记必须带「当时市场状态（大盘 20 日动量等）」维度"
+ },
+ "by_driver_type_excess_vs_market_ew": {
+  "估值修复": {
+   "n": 3,
+   "mean_abs_pct": -0.12,
+   "excess_pp": 11.11
+  },
+  "ST重整": {
+   "n": 3,
+   "mean_abs_pct": -9.64,
+   "excess_pp": 1.59
+  },
+  "资金推动": {
+   "n": 2,
+   "mean_abs_pct": -9.89,
+   "excess_pp": 1.34
+  },
+  "政策驱动": {
+   "n": 2,
+   "mean_abs_pct": -16.34,
+   "excess_pp": -5.11
+  },
+  "业绩驱动": {
+   "n": 3,
+   "mean_abs_pct": -27.02,
+   "excess_pp": -15.79
+  }
+ },
+ "attribution_lesson_1": "驱动叙事是环境放大器：市场转坏时「业绩增速/政策预期」驱动的样本崩得两倍于大盘（-15.8pp/-5.1pp 超额），低估值修复组相对抗跌（+11.1pp）——与在役「环境开关」证据（方法×市场状态匹配）同向互证",
+ "attribution_lesson_2": "下跌市防御性排序（本窗口实测）：估值修复 >> 重整/资金 ≈ 大盘 >> 政策 >> 业绩",
+ "note": "单窗口 13 样本=描述性归因证据，非统计定谳；驱动力样本库继续滚动登记，按类型×环境累积后出统计级结论",
+ "env_at_registration": {
+  "date": 20261026,
+  "mkt20": -0.0734,
+  "bucket": "弱",
+  "market_ew_same_window": "-11.23%",
+  "reframed_verdict": "双框架低命中率主因=登记时环境=弱势档(多头预期违反在役环境开关纪律); 估值修复组相对+11.1pp恰为弱势市合规方向(价值/探底类), 环境维度解释力>框架本身"
+ },
+ "registration_contract_v2": {
+  "mandatory_fields": [
+   "driver_type",
+   "driver_expect",
+   "phase",
+   "phase_exp",
+   "env_reg{mkt20,bucket}"
+  ],
+  "env_threshold": "mkt20>=-0.05=强 / <-0.05=弱(对齐在役环境开关)",
+  "rule": "弱势档禁止登记突破/动量/首板类多头预期; 登记即核对环境档位"
+ }
+}

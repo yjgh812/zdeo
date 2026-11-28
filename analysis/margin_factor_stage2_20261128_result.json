@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "prereg": "D:\\zcodesj\\data\\PREREG_MARGIN_FACTOR_STAGE2_20261128.json",
+    "fingerprint": "6fc06e08e968f3a7aedd5cc9a4a67d1bfbf8eb0635d6f3ad3528532d884f6746",
+    "generated_at": "2026-11-28",
+    "st_history_note": "刷新脚本未找到，尾部20261024~20261125按非ST处理（stage-1已量化59事件/0.08%）",
+    "pool_source": "D:\\zcodesj\\reports\\backtest_full_20261127_eod_v33/{bp_ep_core,ml_signal}_trades_full.csv（acceptance引擎最新全域回测交易日志）",
+    "filter": "买入日前5个交易日内存在融资异动事件(F1>=0.1首次)"
+  },
+  "legs": {
+    "bp_ep_core": {
+      "n": 1653,
+      "n_flagged": 48,
+      "overlap": 0.029,
+      "big_loss_base": 210,
+      "big_loss_flagged": 6,
+      "big_loss_cut": 0.0286,
+      "mean_pnl_base": 3.62,
+      "mean_pnl_filtered": 3.66,
+      "drag_pp": 0.04,
+      "flagged_mean_pnl": 2.19,
+      "G1": false,
+      "G2": false,
+      "G3": true
+    },
+    "ml_signal": {
+      "n": 1354,
+      "n_flagged": 19,
+      "overlap": 0.014,
+      "big_loss_base": 143,
+      "big_loss_flagged": 1,
+      "big_loss_cut": 0.007,
+      "mean_pnl_base": 2.32,
+      "mean_pnl_filtered": 2.3,
+      "drag_pp": -0.02,
+      "flagged_mean_pnl": 4.0,
+      "G1": false,
+      "G2": false,
+      "G3": true
+    }
+  },
+  "combined": {
+    "n": 3007,
+    "n_flagged": 67,
+    "overlap": 0.0223,
+    "big_loss_base": 353,
+    "big_loss_flagged": 7,
+    "big_loss_cut": 0.0198,
+    "mean_pnl_base": 3.03,
+    "mean_pnl_filtered": 3.04,
+    "drag_pp": 0.01,
+    "flagged_mean_pnl": 2.7,
+    "G1": false,
+    "G2": false,
+    "G3": true
+  },
+  "verdict": {
+    "G1_overlap_all_legs": false,
+    "G2_bigloss_cut": false,
+    "G3_return_drag": true,
+    "decision": "FAIL_ARCHIVE"
+  }
+}

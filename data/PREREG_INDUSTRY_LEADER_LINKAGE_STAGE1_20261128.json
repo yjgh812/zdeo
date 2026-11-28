@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "id": "PREREG_INDUSTRY_LEADER_LINKAGE_STAGE1_20261128",
+    "title": "产业链·龙头联动效应 stage-1 侦察（三关全过才算过关：存在性/分年稳定/事件增量，trial_budget=1，零交易权零接线）",
+    "status": "locked_active",
+    "created": "2026-11-28",
+    "basis": "全维度上涨规律挖掘总纲（主人令）+ 屠龙口径映射定稿真空白第1条（产业链上下游传导/龙头联动效应）",
+    "fingerprint": "365eb4933a73db51baa97faa172862d410bb3516434bed25251f204b2e851f84",
+    "fingerprint_note": "主人批准后冻结 sha256 并把哈希原文存档（stage-1 两融流程改进项）",
+    "locked_at": "2026-11-28",
+    "fingerprint_input": "sha256(批准时点草案文件原始字节, 回填指纹字段之前) — 流程改进: 哈希原文即该文件本次写入前内容, 已随 git 留痕"
+  },
+  "proposition": "行业龙头（当日成交额最大票）大涨日，同行业滞涨票次日起是否系统性补涨（联动传导效应）",
+  "data_contract": {
+    "industry": "D:/zcodesj/data/industry_group_map_snapshot.db l1_member（申万L1共31行业、5581行、ambiguous_flag=0 干净映射；来源=同花顺映射快照2025-08建表时点，生成2026-10-18）",
+    "industry_limitation": "行业归属=2025-08 快照（非时点分类），历史回测存在分类漂移与老编号段覆盖缺口（README：宇宙内覆盖约91.9%、406只缺口含188只2026年存活股）——结论按上界口径解读（先例=prescreen族快照行业映射，10-23审计已登记该族数字为上界）",
+    "price": "qfq 唯一价格源（dragon_quant_qfq.db），主窗 2016-01-01~2026-11-27，入场 T+1 开盘，费用千三扣信号侧",
+    "st": "st_history 时点口径逐日（已知尾部只到2026-10-23，局限同两融stage-1）",
+    "universe": "主板60/00+创业板30，剔688/689，价格闸 close 2~30"
+  },
+  "signal": {
+    "leader_def": "T 日在行业 L1 内当日成交额最大的一只票=龙头（流动性口径，固定不扫描）",
+    "event_def": "龙头 T 日涨幅（qfq close 环比）>= +5%",
+    "follower_def": "同行业其余票中，T 日涨幅 <= +2%（滞涨票，固定阈值；涨停票自然被排除）且 T 日有行情行",
+    "entry": "T+1 开盘买跟随票；fwd20=open(T+21)/open(T+1)-1，fwd5=open(T+6)/open(T+1)-1",
+    "benchmark": "同日同行业跟随池内等权（控制行业日效应）；附录另报全市场等权",
+    "fixed_params": "龙头=成交额最大、事件阈值+5%、滞涨阈值+2%、窗口全固定；禁网格扫描（先例：hotspot 45组OAT全负教训）"
+  },
+  "criteria": {
+    "G1_existence": "事件日跟随票平均超额（对行业池内等权，费后）>= +0.5pp 且日聚簇 t>=2",
+    "G2_year_stability": "同向年 >= 8/11（2016-2026，2026 为部分年）",
+    "G3_event_increment": "事件增量=事件日跟随超额均值 - 非事件日（同行业滞涨票自然态）跟随超额均值 >= +0.3pp 且日聚簇 t>=2（增量检验=补涨确实由龙头事件带来，而非行业日常态）",
+    "decision": "三关全过=STAGE2_REQUEST（池内增量，另行预注册，不自动接线）；任一不过=FAIL 归档 falsified_rules + reports，trial_budget=1 耗尽，翻案须新指纹+新前提",
+    "stricter_than_margin_note": "两融 stage-1 用「任一关过即提请」，本侦察用「三关全过」——理由：负向排雷信号存在性即有排雷价值，正向选股信号必须存在性+稳定+增量三证齐备才值得进 stage-2"
+  },
+  "adjacent_falsified_delimitation": [
+    "行业动量轮动 P2-B（2026-08-29 判死）：本侦察不是行业择时/轮动，是行业内截面传导，不排序行业",
+    "hotspot_breakout（2026-08-29 判死）：其对象=主线内当日放量突破票（追当日最强）；本侦察对象=同行业滞涨票（当日涨幅<=2%），方向相反侧，新指纹新前提",
+    "R8 板块涨幅过滤（数据泄露判死）：本设计信号全用 T 日收盘信息、入场 T+1 开盘（next-bar），无同bar使用",
+    "追热提名10%胜率先验/首板二波（判死族）：追滞涨 vs 追热的结构差异为本侦察立项前提之一，结果须与该族对照解读",
+    "后续（stage-2 起）可引入 ftshare 供应链上下游映射作真上下游口径，本 stage-1 只用本地行业映射"
+  ],
+  "pipeline": "三段式：m1 数据合同核验（本会话完成）→ m2 侦察脚本 analysis/industry_leader_linkage_stage1_20261128.py（待批准）→ m7 校验官独立复核后定谳。直跑制零接线零交易权"
+}

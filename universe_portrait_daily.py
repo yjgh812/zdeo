@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-r"""universe_portrait_daily.py — 宇宙画像日更编排器（八步, 2026-11-25 时序修复+增家族影子层）
+r"""universe_portrait_daily.py — 宇宙画像日更编排器（九步, 2026-11-25 时序修复+增家族影子层; 2026-11-27 增低位低波影子层）
 ================================================================================
 步骤(顺序执行, 单步失败不中断后续):
   1. universe_portrait_stats.py --snapshot   全宇宙画像快照 + 横截面分布
@@ -8,9 +8,10 @@ r"""universe_portrait_daily.py — 宇宙画像日更编排器（八步, 2026-11
   3. analysis/portrait_ts2vec_daily.py       TS2Vec形态检索日更面板(鲜度闸/GPU闸 fail-N/A)
   4. analysis/portrait_regime_build.py       状态层·全市场涨/跌/震荡时间线(~15s, 2026-11-19)
   5. analysis/portrait_family_shadow_20261125.py 家族影子跟踪日更(2026-11-25 主人批准Stage1)
-  6. universe_portrait_brief.py              三池简报+状态面板+家族面板(机读json)
-  7. portrait_gate_shadow.py                 双门影子记账(幂等)
-  8. universe_mover7_portrait.py             ±7%异动股画像层(全宇宙|涨跌幅|≥7%逐票: D层20维特征+板类连板
+  6. analysis/portrait_lowgrid_shadow_20261127.py 低位低波格影子日更(2026-11-27 主人『继续』令批准, H-R11 PASS 滚动检验)
+  7. universe_portrait_brief.py              三池简报+状态面板+家族面板(机读json)
+  8. portrait_gate_shadow.py                 双门影子记账(幂等)
+  9. universe_mover7_portrait.py             ±7%异动股画像层(全宇宙|涨跌幅|≥7%逐票: D层20维特征+板类连板
                                              +v3形态36标签; 回填20200102起; 主人令2026-11-24)
 
 时序合同(2026-11-25 修复): regime/family_shadow 必须在 brief 之前——brief 的状态面板与
@@ -34,6 +35,7 @@ STEPS = [
     ("ts2vec", [sys.executable, "-I", os.path.join(ROOT, "analysis", "portrait_ts2vec_daily.py")]),
     ("regime", [sys.executable, "-I", os.path.join(ROOT, "analysis", "portrait_regime_build.py")]),
     ("family_shadow", [sys.executable, "-I", os.path.join(ROOT, "analysis", "portrait_family_shadow_20261125.py")]),
+    ("lowgrid_shadow", [sys.executable, "-I", os.path.join(ROOT, "analysis", "portrait_lowgrid_shadow_20261127.py")]),
     ("brief", [sys.executable, os.path.join(ROOT, "universe_portrait_brief.py")]),
     ("gate_shadow", [sys.executable, os.path.join(ROOT, "portrait_gate_shadow.py")]),
     ("mover7", [sys.executable, "-I", os.path.join(ROOT, "universe_mover7_portrait.py")]),

@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "id": "PREREG_MACRO_SECTOR_STAGE1_20261128",
+    "title": "宏观→板块传导 stage-1 侦察（传导显著性/分年稳定/经济意义三关，trial_budget=1，零交易权零接线）",
+    "status": "locked_active",
+    "created": "2026-11-28",
+    "basis": "全维度上涨规律挖掘总纲 + 屠龙口径映射定稿真空白第2条（宏观→板块传导）",
+    "fingerprint": "ca709c15a797898755271285d8f75d118608eef5f0af9822786fff8245ec011a",
+    "fingerprint_note": "主人批准后冻结 sha256 并存档哈希原文",
+    "locked_at": "2026-11-28",
+    "fingerprint_input": "sha256(批准时点草案文件原始字节, 回填指纹字段之前)"
+  },
+  "proposition": "宏观月度变量（PMI 制造业、M2 同比、PPI 同比）的边际变化，是否传导为申万一级行业次月超额收益；传导是否可条件化（方向与行业分组冻结）",
+  "data_contract": {
+    "macro": "akshare-macro MCP 实测可得：PMI 制造业指数+同比（2008-01~2026-10 月度）、M2 同比（1998~，2010-11 起日期=发布日）、PPI/CPI 同比；采集落盘 data/macro_monthly_*.csv（一次性采集脚本）",
+    "disclosure_timing": "PMI 次月首日发布→用 T 月末已知值测次月收益；M2/PPI 用发布日对齐，发布日前不使用（PIT 纪律）",
+    "industry_returns": "自建申万 L1 月度等权收益（qfq 唯一价格源，31 行业，2016-01~2026-10，约130个月）；数据方法与 INDUSTRY-MOMENTUM-M-FAIL 判死项的自建31申万一级等权指数同构（复用数据方法≠复活策略，正交检查剔除重叠）",
+    "industry_map": "industry_group_map_snapshot.db l1_member（ambiguous_flag=0，2025-08快照，分类漂移按上界口径）",
+    "main_window": "2016-01~2026-10"
+  },
+  "signals": [
+    {
+      "id": "M1",
+      "name": "PMI边际变化",
+      "def": "制造业PMI指数 环比变化 ΔPMI（本月-上月）"
+    },
+    {
+      "id": "M2",
+      "name": "M2同比边际变化",
+      "def": "M2同比 环比变化 ΔM2yoy"
+    },
+    {
+      "id": "M3",
+      "name": "PPI同比边际变化",
+      "def": "PPI同比 环比变化 ΔPPIyoy"
+    }
+  ],
+  "frozen_direction_hypotheses": {
+    "note": "方向假设跑前冻结，方向错=FAIL，禁止跑后改口",
+    "PMI": "ΔPMI>0 → 顺周期组（有色金属/钢铁/煤炭/基础化工/机械设备/建筑材料 6 行业）次月超额 >0",
+    "M2": "ΔM2yoy>0 → 金融地产组（银行/非银金融/房地产 3 行业）次月超额 >0",
+    "PPI": "ΔPPIyoy>0 → 顺周期组次月超额 >0（PPI 与 PMI 同向验证，两者残差正交后仍显著才计独立信号）"
+  },
+  "method": {
+    "panel": "月度面板：行业次月超额收益 ~ Δ宏观变量（+行业固定效应）；宏观变量在截面上为常数→聚类按月份（Newey-West/月度簇）",
+    "excess": "行业次月等权收益 - 同月全行业等权收益",
+    "fixed_params": "行业分组冻结如上；滞后期固定=1个月（不扫描 1/2/3 月网格）"
+  },
+  "criteria": {
+    "G1_transmission": "任一宏观变量对冻结行业组的方向斜率显著：|t|>=2（月度聚类）且方向与冻结假设一致",
+    "G2_year_stability": "方向一致年 >= 7/11（2016-2026，2026 为部分年）",
+    "G3_economic_significance": "传导强度 >= 0.5pp/月（宏观变量跨四分之一分位（IQR）变化对应的行业组次月超额）",
+    "decision": "三关全过=STAGE2_REQUEST（个股层传导接线研究，另行预注册，不自动接线）；任一不过=FAIL 归档 falsified_rules + reports，trial_budget=1 耗尽，翻案须新指纹+新前提"
+  },
+  "adjacent_falsified_delimitation": [
+    "行业动量轮动 P2-B（2026-08-29 判死）：本侦察按宏观变量测传导、不按上期行业收益轮动，对象不同",
+    "INDUSTRY-MOMENTUM-M-FAIL（2026-11-15 判死）：复用其行业指数数据方法（数据资产）；若传导结果与行业动量重叠，正交检查剔除后才计独立信号",
+    "S3-REOPEN-STAGE1（2026-09-05 判死）：本侦察不做组合整体择时/环境权重，只测横截面传导",
+    "TIMING-PANIC-STAGE1 等择时判死族：与择时无关"
+  ],
+  "pipeline": "三段式：m1 数据合同核验（宏观采集已实测+行业指数同构确认）→ m2 侦察脚本 analysis/macro_sector_stage1_20261128.py（待批准）→ m7 校验官独立复核后定谳。直跑制零接线零交易权"
+}

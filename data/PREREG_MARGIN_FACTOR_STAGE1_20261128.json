@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "id": "PREREG_MARGIN_FACTOR_STAGE1_20261128",
+    "title": "两融因子 stage-1 侦察：信号存在性/分桶单调/事件异动三关（trial_budget=1，零交易权零接线）",
+    "status": "locked_active",
+    "created": "2026-11-28",
+    "basis": [
+      "主人2026-11-27批准两融+股东增减持数据回填（reports/DATA_BACKFILL_PLAN_20261127.md）",
+      "主人2026-11-28圈选突破口=两融因子化研究（全维度上涨规律挖掘·屠龙口径映射定稿的最终真空白第3条）"
+    ],
+    "fingerprint": "ea95c2ac38e13bf72b66415d604ddab4882c0f0f36358c67a472707bf283f83b",
+    "fingerprint_note": "主人批准后对冻结判据文本计算 sha256 并回填本字段，此后判据零改动；改判据=新指纹新预注册",
+    "locked_at": "2026-11-28"
+  },
+  "data_contract_verified": {
+    "source": "D:/workbuddyspace/databases/fundamental_data.db margin_daily",
+    "columns": [
+      "code",
+      "date",
+      "exchange",
+      "rzye(融资余额)",
+      "rz_mre(融资买入额)",
+      "rz_che(融资偿还额)",
+      "rqyl(融券余量)",
+      "rq_mcl(融券卖出量)"
+    ],
+    "rows": 6827964,
+    "date_range": "20100331 ~ 20261125",
+    "distinct_codes": 4674,
+    "units": "元（2024-06 浦发 rzye=2,666,192,913=26.66亿 量级实证；2010 首日 600016=2,344,375 与两融首日全市场约650万融资买入历史量级同阶）",
+    "coverage_by_year": "2016:988 / 2017:1017 / 2018:1022 / 2019:1763 / 2020:2048 / 2021:2475 / 2022:3366 / 2023:3669 / 2024:3820 / 2025:4110 / 2026:4296（两融标的池扩容制：2019-08 扩至约1600只，此前约1000只偏大盘=样本选择性，见 universe.benchmark 声明）",
+    "freshness": "回填进度至 20261125（backfill_progress 2026-11-27 07:33），比 qfq 边界(20261126)少1个交易日；侦察终点=20261125",
+    "disclosure_timing": "两融明细为交易所 T 日盘后披露口径；表内 date=交易日。合规假设=信号用 T 日数据，动作一律 T+1 开盘（next-bar），不依赖 T 日盘中可得性"
+  },
+  "universe": {
+    "main_window": "2016-01-01 ~ 2026-11-25（qfq 2010-2015 覆盖仅199-220只/年，按 data_limitations_20261115 不采信）",
+    "validation_window": "2024-01-01 ~ 2026-11-25（仅作分年/双窗稳健性复读，不调参；先例=event_grid_scan_20261113 筛选窗/验证窗分离）",
+    "pool": "当日有 margin_daily 行且 rzye>0 的主板(60/00)+创业板(30)股票",
+    "exclusions": [
+      "ST（用 data/st_history.db 时点口径逐日剔除，先例=block_discount_20261025；禁当前快照口径——10-23 审计发现快照 ST 集有前视）",
+      "688/689 科创、北交所（宪法宇宙口径）",
+      "价格闸 close 2~30 元（30元铁律）"
+    ],
+    "benchmark": "超额基准=同日两融池内等权 fwd 收益（苹果对苹果，规避两融标的偏大盘选择性）；附录另报全市场等权口径作参考"
+  },
+  "signals": [
+    {
+      "id": "F1",
+      "name": "融资余额20日环比增速",
+      "def": "rzye / MA20(rzye) - 1（每票各自时间序列）",
+      "unit_invariant": true
+    },
+    {
+      "id": "F2",
+      "name": "融资买入额占当日成交额比",
+      "def": "rz_mre / amount(T)（amount 取 qfq 日线成交额，单位同为元）",
+      "unit_invariant": true
+    },
+    {
+      "id": "F3",
+      "name": "单日融资净流入强度",
+      "def": "(rz_mre - rz_che) / rzye(T-1)",
+      "unit_invariant": true
+    },
+    {
+      "id": "F4",
+      "name": "融券余量20日环比增速",
+      "def": "rqyl / MA20(rqyl) - 1（做空压力方向）",
+      "unit_invariant": true
+    }
+  ],
+  "entry_and_return": {
+    "entry": "T+1 开盘（qfq open）",
+    "fwd20": "open(T+21)/open(T+1) - 1",
+    "fwd5": "open(T+6)/open(T+1) - 1",
+    "cost": "入场扣千三（单边，与 BREAKOUT-SCOUT 含千三费口径一致）"
+  },
+  "criteria": {
+    "G1_signal_existence": "每个信号月度截面 Spearman IC，全期均值 |IC|>=0.02 且月度聚类 |t|>=2 视为该信号存在",
+    "G2_bucket_monotonicity": "按信号五分位，Q5-Q1 fwd20 费后超额(对池内等权基准) 绝对值>=+1.5pp，且方向一致年>=8/11，且日聚簇 |t|>=2（方向不限：负向=排雷候选）",
+    "G3_event_extreme": "事件=单日 F1>=+10% 且 T-1 不满足（n 要求>=3000）；fwd20 费后超额绝对值>=+1.0pp，日聚簇 |t|>=2，分年同向>=7/11",
+    "parameter_policy": "所有参数（20日窗口/10%事件阈值/五分位）固定不扫描——先例教训：hotspot 45 组 OAT 全负、TopN 孤峰，参数网格=过拟合温床",
+    "decision": "任一信号过任一关=提请主人 stage-2（池内增量，另行预注册，不自动接线）；三关全灭=FAIL 归档 falsified_rules + reports 报告，trial_budget=1 耗尽，翻案须新指纹+新前提"
+  },
+  "anti_lookahead": {
+    "price_source": "qfq 库唯一价格源（dragon_quant_qfq.db）",
+    "next_bar": "所有信号 T 日信息，动作最早 T+1 开盘",
+    "st_filter": "st_history 时点口径逐日",
+    "pit_note": "本预注册不涉财务因子；若 stage-2 引入财务交互项须另行声明 PIT"
+  },
+  "adjacent_falsified_citations": [
+    "B4-TURNOVER-TILT（2026-09-04 成交额倾斜无增量：F2 邻域，防重复发明）",
+    "L2-LHB-SEAT-INST-STAGE1（2026-09-09 龙虎榜机构席位：事件级行为信号先例）",
+    "HOLDER-INCREASE-EVENT-NO-EDGE（2026-10-20 高管增持无优势——股东增减持 holder_change 是同批回填的另一线程，不并入本预注册，重测须新指纹+新前提单独立项）",
+    "block_discount E5（2026-10-25 大宗折价无单调性 FAIL：事件五分组先例）"
+  ],
+  "pipeline": "三段式：m1 数据合同核验（本会话已完成，见 data_contract_verified）→ m2 侦察脚本实跑（待批准）→ m7 校验官复核 IC/聚簇/口径后定谳。侦察脚本=analysis/margin_factor_stage1_20261128.py，直跑制不挂调度不进生产链"
+}

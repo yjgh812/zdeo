@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "prereg": "D:\\zcodesj\\data\\PREREG_INDUSTRY_LEADER_LINKAGE_STAGE1_20261128.json",
+    "fingerprint": "365eb4933a73db51baa97faa172862d410bb3516434bed25251f204b2e851f84",
+    "generated_at": "2026-11-28",
+    "panel_rows": 8615394,
+    "panel_codes": 4489,
+    "n_l1": 31,
+    "event_follower_rows": 1283037,
+    "industry_snapshot_note": "2025-08快照映射，分类漂移按上界口径"
+  },
+  "main": {
+    "g1_mean_pp": -0.3,
+    "g1_t": -1924652223522069.5,
+    "g1_n_days": 2589,
+    "g2_dir_years": 11,
+    "g3_inc_pp": -0.0,
+    "g3_t": -0.68,
+    "g3_n_days": 2589,
+    "G1": false,
+    "G2": true,
+    "G3": false
+  },
+  "appendix_mkt": {
+    "g1_mean_pp": -0.363,
+    "g1_t": -9.17,
+    "g1_n_days": 2589,
+    "g2_dir_years": 10,
+    "g3_inc_pp": -0.011,
+    "g3_t": -0.25,
+    "g3_n_days": 2589,
+    "G1": false,
+    "G2": true,
+    "G3": false
+  },
+  "decision": "FAIL_ARCHIVE",
+  "note": "三关全过=STAGE2_REQUEST（池内增量，另行预注册，不自动接线）；任一不过=FAIL归档，trial_budget=1耗尽"
+}

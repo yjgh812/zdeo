@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "prereg": "D:\\zcodesj\\data\\PREREG_MARGIN_FACTOR_STAGE1_20261128.json",
+    "fingerprint": "ea95c2ac38e13bf72b66415d604ddab4882c0f0f36358c67a472707bf283f83b",
+    "generated_at": "2026-11-28",
+    "pool_rows": 4095523,
+    "pool_codes": 3033,
+    "pool_dates": "20160104~20261029"
+  },
+  "g1": {
+    "F1": {
+      "n_months": 129,
+      "ic_mean": -0.032,
+      "t": -4.8,
+      "pass": true
+    },
+    "F2": {
+      "n_months": 129,
+      "ic_mean": -0.0101,
+      "t": -1.33,
+      "pass": false
+    },
+    "F3": {
+      "n_months": 129,
+      "ic_mean": -0.0405,
+      "t": -3.81,
+      "pass": true
+    },
+    "F4": {
+      "n_months": 129,
+      "ic_mean": -0.015,
+      "t": -3.49,
+      "pass": false
+    }
+  },
+  "g2": {
+    "F1": {
+      "n_days": 2627,
+      "pp": -0.675,
+      "t": -15.46,
+      "dir_years": 9,
+      "pass": false
+    },
+    "F2": {
+      "n_days": 2627,
+      "pp": -0.048,
+      "t": -0.96,
+      "dir_years": 5,
+      "pass": false
+    },
+    "F3": {
+      "n_days": 2627,
+      "pp": -0.432,
+      "t": -6.27,
+      "dir_years": 8,
+      "pass": false
+    },
+    "F4": {
+      "n_days": 2627,
+      "pp": -0.223,
+      "t": -7.82,
+      "dir_years": 10,
+      "pass": false
+    }
+  },
+  "g3": {
+    "n": 69884,
+    "pp": -1.028,
+    "t": -11.52,
+    "dir_years": 11,
+    "pass": true
+  },
+  "overall": "STAGE2_REQUEST",
+  "note": "任一信号过 G1/G2 或 G3 过=提请主人 stage-2（池内增量，另行预注册，不自动接线）；全灭=FAIL 归档，trial_budget=1 耗尽"
+}

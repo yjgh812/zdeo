@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "prereg": "D:\\zcodesj\\data\\PREREG_MARGIN_WEAK_CHASE_FILTER_20261128.json",
+    "fingerprint": "7369adc7d64d14606e247b68dadcbb68cbd12b1bbcbefb70bb9e5cb43dcdcc18",
+    "generated_at": "2026-11-28",
+    "pool": "弱市档追涨事件(首板/连板/新高突破/跳空)"
+  },
+  "n": 43806,
+  "n_flagged": 2401,
+  "overlap": 0.0548,
+  "big_loss_base": 13091,
+  "big_loss_flagged": 1040,
+  "big_loss_cut": 0.0794,
+  "mean_net_base": 0.563,
+  "mean_net_filtered": 0.785,
+  "drag_pp": 0.222,
+  "flagged_mean": -3.268,
+  "G1": true,
+  "G2": false,
+  "G3": true,
+  "decision": "FAIL_ARCHIVE"
+}

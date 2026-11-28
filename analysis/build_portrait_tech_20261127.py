@@ -36,22 +36,13 @@ def main():
     t.execute("CREATE TABLE IF NOT EXISTS tech_daily (code TEXT, date INTEGER, bbi REAL, dif REAL, dea REAL, hist REAL, "
               "PRIMARY KEY(code, date))")
     t.execute("CREATE TABLE IF NOT EXISTS build_meta (key TEXT PRIMARY KEY, value TEXT)")
-    src_ver = t.execute("SELECT value FROM build_meta WHERE key='source_qfq_maxdate'").fetchone()
     con = sqlite3.connect("file:%s?mode=ro" % QFQ, uri=True, timeout=300)
     qmax = con.execute("SELECT MAX(date) FROM stock_daily_meta_qfq").fetchone()[0]
     qmax = int(str(qmax))
-    if src_ver and not rebuild:
-        prev = int(src_ver[0])
-        if qmax <= prev:
-            print("[跳过] 源库无新数据(上次生成至 %s, 当前 %s); --rebuild 可强制重建" % (prev, qmax))
-            con.close()
-            t.close()
-            return 0
-        lo = prev
-    else:
-        lo = 0
+    # 每次全量重建(约56s): 增量路径已废弃(2026-11-27 事故=30日增量窗口<BBI的MA24预热需求→bbi全NaN→0行写入,
+    # 且旧进度标记致幂等跳过永远补不上; 全量简单可靠, 不为省数秒保留复杂度)
     df = pd.read_sql_query("SELECT code, date, close FROM stock_daily_meta_qfq WHERE close>0 AND volume>0 "
-                           "AND CAST(date AS INTEGER)>=%d ORDER BY code, date" % (lo - 30 if lo else 0), con)
+                           "AND CAST(date AS INTEGER)>=20220901 ORDER BY code, date", con)
     con.close()
     df["code"] = df["code"].astype(str).str.replace(r"\D", "", regex=True).str[:6]
     df["date"] = pd.to_numeric(df["date"].astype(str), errors="coerce").astype("int64")
@@ -71,11 +62,8 @@ def main():
     rows = df[["code", "date", "bbi", "dif", "dea", "hist"]].dropna(subset=["bbi"])
     rows = rows.where(pd.notna(rows), None)
     t.execute("BEGIN IMMEDIATE")
-    if rebuild:
-        t.execute("DELETE FROM tech_daily")
     try:
-        if lo:
-            t.execute("DELETE FROM tech_daily WHERE date>?", (lo,))
+        t.execute("DELETE FROM tech_daily")
         chunk = 200000
         arr = rows.to_numpy(object)
         for i in range(0, len(arr), chunk):

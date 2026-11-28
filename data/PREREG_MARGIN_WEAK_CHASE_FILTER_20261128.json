@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "id": "PREREG_MARGIN_WEAK_CHASE_FILTER_20261128",
+    "title": "融资异动×弱市排雷·追涨类候选池内增量检验（全量测试 H3 过关格的选股条件化，trial_budget=1，零接线）",
+    "status": "locked_active",
+    "created": "2026-11-28",
+    "basis": "全量归因测试 H3 三关全过（融资+10%异动票弱市多输1.66pp/t=-7.79/同向年8-11，m7复核PASS）+ 主人「继续」令；生产组合池重叠率2.2%已证无用（两融stage-2），本检验目标池=弱市追涨类候选",
+    "fingerprint": "7369adc7d64d14606e247b68dadcbb68cbd12b1bbcbefb70bb9e5cb43dcdcc18",
+    "fingerprint_note": "冻结后回填 sha256 并存档哈希原文",
+    "locked_at": "2026-11-28",
+    "fingerprint_input": "sha256(批准时点草案文件原始字节, 回填指纹字段之前)"
+  },
+  "target_pool": {
+    "definition": "弱市档(mkt20<-5%)的追涨类买入候选事件：首板涨停(当日涨停且前日未涨停)/连板/20日新高突破/跳空高开>=3%（事件定义逐字沿用 event_grid_scan_20261113 冻结口径，qfq 判新高跳空+raw 判涨停）",
+    "entry": "T+1 开盘（qfq open），fwd20=open(T+21)/open(T+1)-1，费用千三扣信号侧",
+    "universe": "主板60/00+创业板30，剔688/689，close 2~30，ST 时点口径，主窗 2016-2026"
+  },
+  "filter_under_test": {
+    "name": "融资异动排雷（仅弱市档生效）",
+    "def": "买入日前 5 个交易日内，该票发生融资余额单日异动事件（F1>=+10% 且前一日 F1<+10%，沿用两融 stage-1 冻结口径）→ 剔除该候选"
+  },
+  "criteria": {
+    "G1_overlap": "弱市追涨池×融资异动事件重叠率 >=5%（两融stage-2 教训：<5% 功效不足早停）",
+    "G2_bigloss_cut": "剔除后大亏笔（fwd20<=-8%）降幅 >=10%（θ 口径同 M2-UNLOCK 先例）",
+    "G3_return_drag": "剔除后平均收益变化 >=-3pp",
+    "decision": "三关全过=提请主人接线决策（排雷规则进选股过滤层，另行立项）；任一不过=FAIL 归档 falsified_rules + reports，trial_budget=1 耗尽，翻案须新指纹+新前提"
+  },
+  "adjacent_falsified_delimitation": [
+    "MARGIN-SURGE-POOL-FILTER-STAGE2（2026-11-28 归档：生产组合池重叠 2.23% 功效不足）——本检验的新前提=目标池换成弱市追涨类候选（融资异动高发族）+分环境档，非同池翻案",
+    "ZT-NEXTOPEN-SHORT-HOLD-NO-EDGE（涨停次日追买全谱负判死）：本检验不主张追涨本身，只测『追涨候选里的融资异动票是否更差』的排雷增量——排雷规则的θ口径，先例=M2-UNLOCK 选股层 A/B",
+    "event_grid_scan 冻结事件定义复用时仅取事件判定，不取任何结论"
+  ],
+  "pipeline": "三段式：m1 数据合同（沿用已核验源）→ m2 脚本 analysis/margin_weak_chase_filter_20261128.py → m7 校验官独立复核后定谳。直跑制零接线零交易权"
+}

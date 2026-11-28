@@ -1,0 +1,62 @@
+{
+  "H1_业绩爆发_fwd20": {
+    "n_weak": 1643,
+    "n_strong": 7807,
+    "diff_pp": -0.634,
+    "t": -1.75,
+    "dir_ok": true,
+    "same_years": 6,
+    "n_years": 8,
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "pass": false
+  },
+  "H1_业绩爆发_fwd60": {
+    "n_weak": 1643,
+    "n_strong": 7807,
+    "diff_pp": -1.687,
+    "t": -3.04,
+    "dir_ok": true,
+    "same_years": 3,
+    "n_years": 8,
+    "G1": true,
+    "G2": false,
+    "G3": true,
+    "pass": false
+  },
+  "H2_低PB_fwd60": {
+    "n_weak": 11071,
+    "n_strong": 54334,
+    "diff_pp": 0.273,
+    "t": 1.35,
+    "dir_ok": true,
+    "same_years": 3,
+    "n_years": 5,
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "pass": false
+  },
+  "H3_融资异动_fwd20": {
+    "n_weak": 5389,
+    "n_strong": 64269,
+    "diff_pp": -1.655,
+    "t": -7.79,
+    "dir_ok": true,
+    "same_years": 8,
+    "n_years": 11,
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "pass": true
+  },
+  "meta": {
+    "prereg": "D:\\zcodesj\\data\\PREREG_ATTRIBUTION_FULLHIST_STAGE1_20261128.json",
+    "fingerprint": "666abe6bb8fbd3d55fdf44631ac3d2f6ee098d3f35fb8e0401ee8793079b5651",
+    "generated_at": "2026-11-28",
+    "env_threshold": -0.05,
+    "universe": "主板60/00+创业板30剔688/689, close 2~30, ST时点口径"
+  },
+  "decision": "PASS_ATTRIBUTION_RATED"
+}

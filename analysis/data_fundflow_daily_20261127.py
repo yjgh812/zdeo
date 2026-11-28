@@ -37,6 +37,15 @@ def num(x):
 def main():
     import akshare as ak
     force = "--force" in sys.argv
+    # 归属锚: 显式 --date 优先; 否则 qfq 最新交易日(须在夜链更新后调用, 否则会把当日快照错记到昨日)
+    if "--date" in sys.argv:
+        last = int(sys.argv[sys.argv.index("--date") + 1])
+        anchor = "显式 --date"
+    else:
+        q = sqlite3.connect("file:D:/workbuddyspace/factor_engine/data/dragon_quant_qfq.db?mode=ro", uri=True, timeout=120)
+        last = int(str(q.execute("SELECT MAX(date) FROM stock_daily_meta_qfq").fetchone()[0]))
+        q.close()
+        anchor = "qfq最新交易日(夜链后调用才正确)"
     c = sqlite3.connect(DB, timeout=120, isolation_level=None)
     c.execute("PRAGMA busy_timeout=120000")
     c.execute("CREATE TABLE IF NOT EXISTS fund_flow_ths_daily ("
@@ -48,11 +57,7 @@ def main():
         print("[STOP] 同花顺快照为空")
         c.close()
         return 3
-    # 采集时点归属: 快照来自最近一个已收盘交易日(夜间/盘后拉取即当日或上一交易日)
-    # 以主库 qfq 最新交易日为锚(快照列无日期字段, 用最近交易日归属)
-    q = sqlite3.connect("file:D:/workbuddyspace/factor_engine/data/dragon_quant_qfq.db?mode=ro", uri=True, timeout=120)
-    last = int(str(q.execute("SELECT MAX(date) FROM stock_daily_meta_qfq").fetchone()[0]))
-    q.close()
+    print("归属锚: %s = %d" % (anchor, last))
     have = c.execute("SELECT COUNT(*) FROM fund_flow_ths_daily WHERE date=?", (last,)).fetchone()[0]
     if have and not force:
         print("[跳过] %d 已采集 %d 行(--force 可覆盖)" % (last, have))
