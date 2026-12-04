@@ -5,7 +5,7 @@
 2026-09-10 闸门退役记录: R1/R14-R18 结构性空转六闸下线(executor 无对应参数输入、
 trade_state 市场字段无生产写入者、全史 REJECT=0 虚假防线面)——判定逻辑块已退役
 (见主函数内退役标记注释), CLI 参数保留供研究脚本兼容; 追高拦截由 R-S5/R31/R32/R7
-承担, 崩盘/极端结构由 R25 承担。档案=SOP 2026-09-10(三)条。
+承担, 崩盘/极端结构原由 R25 承担(R25/R39 已退役 2026-11-06 主人令废除, 崩盘日买入不再有大盘级拦截)。档案=SOP 2026-09-10(三)条。
 
 2026-08-15 v2.1: 新增 R19 解禁回避——买入检查时若该股未来20个自然日内有解禁事件且
   解禁市值占流通市值>3% → BLOCK（数据源 event_calendar.db，event_data_tools.py --refresh 维护；
@@ -73,11 +73,11 @@ except Exception:  # 状态模块不可用时 fail-closed 由参数兜底
 # [已移除] R4 防御蓝筹行业黑名单 — 主人8/14裁决：行业不该拦截
 # [已移除] 最低仓位门槛 — 主人8/14裁决：迷你单非违规，保留不影响胜率
 
-# ===== R25 大盘择时闸（2026-08-23 S-9: 崩盘日禁止买入）=====
-# 8/19系统性风险日实证: 上证-2.40%+创业板-6.26% 买入3笔全被套(-3.4%~-6.8%)
-# 触发条件: 上证跌幅>2% 且 创业板跌幅>4% → REJECT(止损紧急单除外)
-MARKET_CRASH_SH_THRESHOLD = -2.0   # 上证跌幅阈值
-MARKET_CRASH_CYB_THRESHOLD = -4.0  # 创业板跌幅阈值
+# ===== R25 大盘择时闸: 已退役（2026-11-06 主人令「大盘崩盘日禁买, 这个闸门废除」）=====
+# 原逻辑(2026-08-23 S-9): 上证≤-2.0% 且 创业板≤-4.0% → REJECT(8/19系统性风险日实证立项)。
+# 判定块与 executor 侧指数取数/特批透传(--owner-approve-r25)同批退役; 常量仅留档不再消费。
+MARKET_CRASH_SH_THRESHOLD = -2.0   # 【已退役 2026-11-06】上证跌幅阈值, 仅留档
+MARKET_CRASH_CYB_THRESHOLD = -4.0  # 【已退役 2026-11-06】创业板跌幅阈值, 仅留档
 
 # ===== P2 弱开局窗口闸（2026-10-13 主人「按推荐继续」批准 S3, 呈请=reports/admit_source_pruning_proposal_20261013.md）=====
 # 证据: 10/8 十二笔与 10/12 四笔均为开盘30分钟抢跑(当日即套, 横店东磁一日往返v2.2即BEARISH);
@@ -550,8 +550,8 @@ GAUGE_GLOB = os.path.join("data", "forward_up_prob_gauge_*.json")
 PROBE_PATH = os.path.join("data", "market_state_probe.json")
 R38_WEAK_STATES = {"LOW_VOL"}     # 弱档集合(负期望仅在弱档升REJECT, 其余档WARN)
 R38_STALE_DAYS = 10               # gauge特征日距今日历天上限(过期=期望判定不具时效)
-R39_GAP_PCT = -3.0                # 开盘跳空低开阈值(蓝丰-5.12%案)
-R39_DROP_PCT = -5.0               # 现价较昨收日内深跌阈值
+R39_GAP_PCT = -3.0                # 【已退役 2026-11-06】开盘跳空阈值, 仅留档(原: 跳空≤-3% REJECT)
+R39_DROP_PCT = -5.0               # 【已退役 2026-11-06】日内深跌阈值, 仅留档(原: 深跌≤-5% REJECT)
 
 
 def _latest_gauge():
@@ -675,46 +675,9 @@ def _tencent_real_quote(code6: str):
     return {"current": float(vals[3]), "prev_close": float(vals[4]), "open": float(vals[5])}
 
 
-def check_r39_fallingknife(code6: str, owner_approved: bool = False,
-                           quote_fetch=None) -> dict:
-    """R39 落刀闸: 个股开盘跳空≤-3% 或 现价较昨收深跌≤-5% → REJECT(腾讯真实行情口径)。
-
-    缺口: 10/8蓝丰生化真实低开-5.1%(5.56/5.86)系统无个股级跳空护栏(PD-037为账户级),
-    且模拟盘报价与真实开盘脱节(≈5.74 vs 5.56)——真实市场级跳空此前无法被任何闸感知。
-    行情不可得/字段缺失 → fail_open标注(R28同构)。--owner-approve-r39 特批降WARN留痕。
-    quote_fetch 注入供单测(缺省=腾讯实时)。
-    """
-    fetch = quote_fetch or _tencent_real_quote
-    try:
-        q = fetch(code6)
-    except Exception as e:
-        return {"status": "fail_open",
-                "note": f"真实行情不可得({type(e).__name__}), 跳空/深跌无法校验 → fail-open标注"}
-    cur = float(q.get("current") or 0.0)
-    prev = float(q.get("prev_close") or 0.0)
-    opn = float(q.get("open") or 0.0)
-    if prev <= 0 or (opn <= 0 and cur <= 0):
-        return {"status": "fail_open",
-                "note": "行情字段缺失(非交易时段?), 跳空/深跌无法校验 → fail-open标注"}
-    parts = []
-    if opn > 0:
-        gap = (opn / prev - 1) * 100
-        if gap <= R39_GAP_PCT:
-            parts.append(f"开盘跳空{gap:+.2f}%≤{R39_GAP_PCT}%")
-    if cur > 0:
-        dd = (cur / prev - 1) * 100
-        if dd <= R39_DROP_PCT:
-            parts.append(f"现价较昨收{dd:+.2f}%≤{R39_DROP_PCT}%")
-    if not parts:
-        return {"status": "pass",
-                "note": f"跳空/深跌正常(open={opn}, cur={cur}, prev={prev})"}
-    if owner_approved:
-        return {"status": "warn",
-                "note": f"R39落刀闸[owner-approve]: {'; '.join(parts)}, 主人特批放行(WARN留痕)"}
-    return {"status": "reject",
-            "note": f"{'; '.join(parts)} → 拒绝(落刀禁接, 蓝丰生化(002513) 10/8真实低开-5.12%漏网教训); "
-                    f"特批 --owner-approve-r39"}
-
+# ---- R39 落刀闸: 已退役（2026-11-06 主人令「接飞刀, 这个闸门废除」）----
+# 原 check_r39_fallingknife(个股开盘跳空≤-3%/现价较昨收深跌≤-5% → REJECT, 腾讯真实行情源)
+# 函数与主流程判定块同批移除; R39_GAP_PCT/R39_DROP_PCT 常量仅留档; 特批口 --owner-approve-r39 退役。
 
 # ===== R41 主线对齐闸（2026-10-08 第三项落地, WARN-only 提请制）=====
 # 缺口证据: 10/8 12只与当日真实主线(电池+资源能源)零相关, 主线票(医药IT国新健康)恰为全组唯一
@@ -1266,20 +1229,28 @@ def check(args) -> dict:
     tag = "normal"
     if not src:
         rejects.append("admit闸门: 未声明信号源 source → 拒绝")
-    elif src != "manual_confirmed" and src not in METHOD_ADMISSION_INTERIM_SOURCES:
-        rejects.append(f"admit闸门: 暂行方法准入(2026-11-03主人令七领跑组暂行)不含 {src} "
-                       f"→ 拒绝(该源信号转入影子观察, 复审点11/26赛马首考)")
-    elif src in RETIRED_SOURCES:
-        rejects.append(f"admit闸门: 信号源 {src} 已证伪/退役 → 拒绝")
-    elif src in OBSERVE_SOURCES:
-        rejects.append(f"admit闸门: 信号源 {src} 赛马观察名单(停止新开仓, 降风险非证伪) → 拒绝")
-    elif src in PROVEN_EDGE_SOURCES:
-        pass
-    elif src in EXPERIMENTAL_SOURCES:
-        tag = "experiment"
-        warns.append(f"信号源 {src} 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）")
     else:
-        rejects.append(f"admit闸门: 信号源 {src} 不在白名单且非已知实验源 → 拒绝")
+        # 2026-11-06 准入特批口(--owner-approve-admission, 与prescreen/zone/r39同构):
+        # 暂行准入集不含该源时主人特批放行(降WARN留痕); RETIRED/OBSERVE 检查独立保留
+        # (特批不放行退役/观察源, 两级制合同黑名单∩准入集=空不被本旗标绕开)。
+        if src != "manual_confirmed" and src not in METHOD_ADMISSION_INTERIM_SOURCES:
+            if getattr(args, "owner_approve_admission", False):
+                warns.append(f"admit闸门: 暂行方法准入不含 {src} —— --owner-approve-admission "
+                             f"主人特批放行(降WARN留痕; 主人令20261105明令买, 两级制两集不重叠合同不受影响)")
+            else:
+                rejects.append(f"admit闸门: 暂行方法准入(2026-11-03主人令七领跑组暂行)不含 {src} "
+                               f"→ 拒绝(该源信号转入影子观察, 复审点11/26赛马首考)")
+        if src in RETIRED_SOURCES:
+            rejects.append(f"admit闸门: 信号源 {src} 已证伪/退役 → 拒绝")
+        elif src in OBSERVE_SOURCES:
+            rejects.append(f"admit闸门: 信号源 {src} 赛马观察名单(停止新开仓, 降风险非证伪) → 拒绝")
+        elif src in PROVEN_EDGE_SOURCES:
+            pass
+        elif src in EXPERIMENTAL_SOURCES:
+            tag = "experiment"
+            warns.append(f"信号源 {src} 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）")
+        else:
+            rejects.append(f"admit闸门: 信号源 {src} 不在白名单且非已知实验源 → 拒绝")
 
     # ---- R26 名单对照 / R27 名单价偏离（2026-09-24 主人令「全面废除TopN名单限制」退役）----
     # 原两块逻辑(名单内外 WARN 对照 + 执行价 vs 名单价>3% REJECT)整体移除——白名单不再是任何
@@ -1341,12 +1312,8 @@ def check(args) -> dict:
     elif r38["status"] in ("warn", "fail_open"):
         warns.append(f"R38期望闸[{r38['status']}]: {r38['note']}")
 
-    # ---- R39 落刀闸（2026-10-08: 个股开盘跳空≤-3%/现价深跌≤-5%, 腾讯真实行情源, 非模拟盘报价）----
-    r39 = check_r39_fallingknife(code, owner_approved=bool(getattr(args, "owner_approve_r39", False)))
-    if r39["status"] == "reject":
-        rejects.append(f"R39落刀闸: {r39['note']}")
-    elif r39["status"] in ("warn", "fail_open"):
-        warns.append(f"R39落刀闸[{r39['status']}]: {r39['note']}")
+    # ---- R39 落刀闸: 已退役（2026-11-06 主人令「接飞刀, 这个闸门废除」）----
+    # 原 判定块(个股开盘跳空≤-3%/现价较昨收深跌≤-5% → REJECT)整块移除; 函数/常量/特批口同步退役。
 
     # ---- R41 主线对齐闸（2026-10-08 WARN-only提请制: 方向层C1主线集, 合同=视野非过滤器不拦截）----
     r41 = check_r41_mainline(getattr(args, "sector", None))
@@ -1458,36 +1425,9 @@ def check(args) -> dict:
     if _r36["status"] in ("warn", "fail_open"):
         warns.append(f"R36高位缩量[{_r36['status']}]: {_r36['note']}")
 
-    # ---- DD_GATE 回撤门控: 防御/清仓档冻结新买入（2026-09-15 胜率提升五方案·方案3, 主人令"五个方案都干"落闸）----
-    # 数据源 = data/ddprotect_gate_state.json（schtasks DDProtectGate_0800 每日 08:00 刷新, hyst2% 规则）。
-    # 语义: gate 含"防御"/"清仓" → 新买入 REJECT（实证: 本周两笔最大错误买入[9/11糖链加仓/9/15弘信]均为防御/弱档日逆势）;
-    # 豁免旗标 --owner-approve-ddgate 降 WARN 留痕（与 R-S5/R6/R30a 完全同构, 默认关）;
-    # state 缺失/日期非今日/解析失败 → fail-open 显式标注（与 R19/R22/R30a 同口径）。
-    # 只拦 BUY 新开仓; 卖出退出（S-5 止损/趋势走坏/主人指令）不经本检查, 不受本闸影响。
-    try:
-        import json as _json
-        _dd_path = r"D:\zcodesj\data\ddprotect_gate_state.json"
-        with open(_dd_path, encoding="utf-8") as _f:
-            _dd = _json.load(_f)
-        _dd_gate = str(_dd.get("gate") or "")
-        # 新鲜度判定用 computed_at(运行时间戳, 08:00任务用T-1收盘数据故 date 字段=昨日); 兜底 date
-        _dd_date = (str(_dd.get("computed_at") or "")[:10]
-                    or str(_dd.get("date") or ""))
-        if _dd_date != datetime.now().strftime("%Y-%m-%d"):
-            warns.append(f"DD_GATE回撤门控: state日期{_dd_date}非今日 → fail-open标注(DDProtectGate_0800每日刷新)")
-        elif ("防御" in _dd_gate) or ("清" in _dd_gate):
-            if getattr(args, "owner_approve_ddgate", False):
-                warns.append(
-                    f"DD_GATE回撤门控[owner-approve]: 当前gate={_dd_gate} → 主人特批豁免, WARN留痕(逆门控开仓风险自知)")
-            else:
-                rejects.append(
-                    f"DD_GATE回撤门控: 当前gate={_dd_gate}(指数跌破MA20回撤保护期) → 新买入拒绝; "
-                    f"主人特批可用 --owner-approve-ddgate; 止损/卖出退出不受本闸影响")
-        else:
-            warns.append(f"DD_GATE回撤门控: 当前gate={_dd_gate} → 允许新买入")
-    except Exception as _e:
-        warns.append(f"DD_GATE回撤门控: state读取失败({type(_e).__name__}) → fail-open标注")
-
+    # ---- DD_GATE 回撤门控: 已退役（2026-11-04 主人令「回撤保护闸(防御档)不合理, 取消」）----
+    # 原 防御/清仓档冻结新买入 逻辑(9/15方案3)整块移除; 生成器 ddprotect_gate_daily.py 已归档,
+    # DDProtectGate_0800 任务已停用。买入链不再读取 ddprotect_gate_state.json。
     # ---- R5 振幅（8/14十年回测WRONG → 仅提示不拦截）----
     if args.amplitude_40d is not None and args.amplitude_40d > 0.50:
         warns.append(f"R5振幅: 40日振幅{args.amplitude_40d*100:.1f}% > 50% → 高波动风险（8/14复核十年回测仅提示）")
@@ -1507,10 +1447,21 @@ def check(args) -> dict:
                          f"(2026-09-10证据研究降级, 证据弱于R31)")
 
     # ---- R7 超买/涨停价追入（8/12宏桥/达实案例：涨停封板买入T+1无安全边际）----
+    # 2026-11-11 主人令「只要不涨停多少钱都追, 不能有任何阻拦」: 补齐 rs5/r37 同构
+    # owner-approve 特批通道(历史遗漏——rs5/r6/r31/r30a/r37/r38 均有, 唯 R7 无)。
+    # 特批=REJECT降WARN留痕, 台账自解释标注 [owner-approve:r7], 铁律本体不变, 默认关。
     r7_price_gain = None
     if args.price is not None and args.prev_close is not None and args.prev_close > 0:
         lim = get_price_limit(code, args.is_st)
         r7_price_gain = (args.price - args.prev_close) / args.prev_close
+    if getattr(args, "owner_approve_r7", False):
+        if r7_price_gain is not None and r7_price_gain >= 0.05:
+            warns.append(
+                f"R7主人特批追价WARN: 买入价{args.price} vs 昨收{args.prev_close}，"
+                f"涨幅{r7_price_gain*100:.1f}% (owner-approve:r7 特批追价留痕; "
+                f"闸门本体=涨停封板买入T+1无安全边际, 8/12宏桥/达实案例)"
+            )
+    elif r7_price_gain is not None:
         if r7_price_gain >= lim * 0.95:
             rejects.append(
                 f"R7超买拦截(涨停价追入): 买入价{args.price} vs 昨收{args.prev_close}，"
@@ -1554,43 +1505,17 @@ def check(args) -> dict:
     # --turnover-rate 参数, trade_state 市场字段(market_env/highest_board_*/limit_up_count/
     # advance_ratio)全项目无生产写入者, R14/R15/R16/R17 累计 REJECT=0 次(guard_precheck_log
     # 全史), R18 自 8/14 旧语义后 0 次——六闸为虚假防线面, 违反"禁止虚假防线"宪法原则。
-    # 保护意图由现役有证据闸覆盖: 崩盘/极端结构→R25(2026-09-10 键名修复恢复); 追高/连板
-    # →R-S5/R31/R32/R7; 集中度→R30a。CLI 参数保留供研究脚本(backtest_gates_vs_no_gates/
-    # 回归测试)兼容, 不再参与判定。档案=SOP 2026-09-10(三)条 + git bb42eb9。
+    # 保护意图由现役有证据闸覆盖: 崩盘/极端结构→R25 已退役(2026-11-06 主人令废除, 崩盘日买入
+    # 不再有大盘级拦截); 追高/连板→R-S5/R31/R32/R7; 集中度→R30a。CLI 参数保留供研究脚本(
+    # backtest_gates_vs_no_gates/回归测试)兼容, 不再参与判定。档案=SOP 2026-09-10(三)条 + git bb42eb9。
 
-    # ---- R25 大盘择时闸（2026-08-23 S-9: 崩盘日禁止买入）----
-    sh_pct = getattr(args, "sh_index_pct", None)
-    cyb_pct = getattr(args, "cyb_index_pct", None)
-    if sh_pct is not None and cyb_pct is not None:
-        if sh_pct <= MARKET_CRASH_SH_THRESHOLD and cyb_pct <= MARKET_CRASH_CYB_THRESHOLD:
-            rejects.append(
-                f"R25大盘择时: 上证{sh_pct:+.2f}%≤{MARKET_CRASH_SH_THRESHOLD}% 且 "
-                f"创业板{cyb_pct:+.2f}%≤{MARKET_CRASH_CYB_THRESHOLD}% → 系统性风险日禁止买入"
-            )
-        elif sh_pct <= MARKET_CRASH_SH_THRESHOLD or cyb_pct <= MARKET_CRASH_CYB_THRESHOLD:
-            warns.append(
-                f"R25大盘择时提示: 上证{sh_pct:+.2f}%/创业板{cyb_pct:+.2f}% → "
-                f"单指数跌超阈值, 谨慎买入"
-            )
-
-    # ---- P2 弱开局窗口闸（2026-10-13 S3 落地, 主人「按推荐继续」批准）----
-    p2_sz = getattr(args, "szse_index_pct", None)
-    p2_cyb = getattr(args, "cyb_index_pct", None)
-    if p2_sz is None and p2_cyb is None:
-        p2_sz, p2_cyb = _fetch_szse_cyb_pct()  # 自取数; 失败=None → skip_nodata(fail-open)
-    p2_v = p2_weak_open_verdict(p2_sz, p2_cyb, datetime.now().time(),
-                                getattr(args, "owner_approve_p2", False))
-    if p2_v == "REJECT":
-        rejects.append(
-            f"P2弱开局窗口: 深成{p2_sz:+.2f}%/创业板{p2_cyb:+.2f}% ≤{P2_WEAK_OPEN_THRESHOLD:.1f}% "
-            f"且未过{P2_WINDOW_END} → 弱开局禁抢跑(豁免=--owner-approve-p2)")
-    elif p2_v == "WARN":
-        warns.append(
-            f"P2弱开局提示: 深成{p2_sz:+.2f}%/创业板{p2_cyb:+.2f}% 偏弱开局(<{P2_WINDOW_END}), 谨慎买入")
-    elif p2_v in ("skip_nodata",):
-        warns.append("P2弱开局窗口[fail-open显式标注]: 指数取数失败 → 本闸不判定(通道巡检=health_check)")
-    elif p2_v == "skip_owner":
-        warns.append("P2弱开局窗口: 主人特批豁免留痕")
+    # ---- R25 大盘择时闸: 已退役（2026-11-06 主人令「大盘崩盘日禁买, 这个闸门废除」）----
+    # 原 判定块(上证≤-2.0% 且 创业板≤-4.0% → REJECT)整块移除; MARKET_CRASH_* 常量仅留档; executor 侧指数取数段同批退役。
+    # ---- P2 弱开局窗口闸: 已废除（2026-11-30 主人令「P2 闸废除」）----
+    # 原 判定块整块移除(深成/创业板<=-0.5% 且 09:30~10:30 → REJECT 弱开局禁抢跑);
+    # 常量 P2_WEAK_OPEN_THRESHOLD/P2_WINDOW_* 与纯判定函数 p2_weak_open_verdict 留档不删
+    # (研究/回归接口, l0 夹具的 --owner-approve-p2 旗在检查层 CLI 保留可解析);
+    # 墓碑先例=R25 大盘择时闸(2026-11-06 废除)。废除实录=PROJECT_BOUNDARY §6 + SOP 台账。
 
     # ---- R19 解禁回避（独立查询函数，无数据 fail-open 显式标注）----
     r19 = check_r19_restricted(code)
@@ -1741,6 +1666,9 @@ def main() -> int:
     p.add_argument("--holdings", type=int, help="当前持仓只数")
     p.add_argument("--total-cash", type=float, help="账户总资产")
     p.add_argument("--source", default="", help="信号源(admit白名单)")
+    p.add_argument("--owner-approve-admission", action="store_true",
+                   help="P0-A/admit暂行准入特批豁免(2026-11-06: 两级制合同两集不重叠下黑名单源"
+                        "主人令买入的合规通道; REJECT降WARN留痕, 默认关; 退役/观察源不放行)")
     p.add_argument("--owner-approve-rs5", action="store_true",
                    help="R-S5不追高闸主人特批豁免(会话源REJECT降WARN留痕, 默认关)")
     p.add_argument("--owner-approve-r31", action="store_true",
@@ -1757,18 +1685,21 @@ def main() -> int:
     p.add_argument("--owner-approve-r35", action="store_true",
                    help="R35卖后同日回补冷却闸主人特批豁免(PD-018③ 2026-10-02转实: 间隔≥30分钟且回补价<卖价; "
                         "REJECT降WARN留痕, 默认关)")
-    p.add_argument("--owner-approve-ddgate", action="store_true",
-                   help="DD_GATE回撤门控主人特批豁免(2026-09-15胜率提升五方案·方案3落闸: 防御/清仓档冻结新买入; "
-                        "REJECT降WARN留痕, 默认关; 止损/卖出退出不受影响)")
     p.add_argument("--owner-approve-r37", action="store_true",
                    help="R37情绪档择时门主人特批豁免(2026-10-15落地: 弱档(涨停<40家)REJECT降WARN留痕, "
                         "默认关; PD-034弱档禁买闸本体不变, 供l0冒烟/单测确定性; ddgate/r38/r39同构先例)")
+    p.add_argument("--owner-approve-p2", action="store_true",
+                   help="P2弱开局窗口闸主人特批豁免(深成/创业板<=-0.5%且未过10:30 REJECT降WARN留痕, "
+                        "默认关; 闸本体与文案豁免指引齐备但argparse缺失=半截改动补齐, "
+                        "供l0冒烟确定性; 生产买入不带旗标时P2照拒, 2026-11-14)")
     p.add_argument("--owner-approve-r38", action="store_true",
                    help="R38期望闸主人特批豁免(2026-10-08落地: LOW_VOL弱档×gauge组级负期望T20E中位<0 "
                         "REJECT降WARN留痕, 默认关; 档案=reports/premarket12_reflection_20261008.md)")
-    p.add_argument("--owner-approve-r39", action="store_true",
-                   help="R39落刀闸主人特批豁免(2026-10-08落地: 个股开盘跳空≤-3%%或现价较昨收深跌≤-5%%真实行情口径 "
-                        "REJECT降WARN留痕, 默认关; 蓝丰生化10/8低开-5.1%%漏网教训)")
+    p.add_argument("--owner-approve-r7", action="store_true",
+                   help="R7超买/涨停追入主人特批豁免(2026-11-11主人令「只要不涨停多少钱都追不能有任何阻拦」: "
+                        "补齐rs5/r37同构通道, 80%分位与95%涨停线两段REJECT降WARN留痕, "
+                        "台账标注[owner-approve:r7], 默认关; 闸门本体不变, 8/12宏桥/达实案例)")
+    # 【已退役 2026-11-06】--owner-approve-r39 特批口随 R39 判定块退役整批删除(蓝丰生化案例归档)。
     p.add_argument("--owner-approve-price-cap", action="store_true",
                    help="S-3价格铁律主人特批豁免(2026-10-09主人批准: 股价>30元上限逐笔特批 "
                         "REJECT降WARN留痕, 默认关; 8/13中恒电气44.77案例铁律本体不变)")
@@ -1786,13 +1717,7 @@ def main() -> int:
     p.add_argument("--highest-board-yesterday", type=int, help="昨日最高连板(R17, 已退役)")
     p.add_argument("--highest-board-today", type=int, help="今日最高连板(R17, 已退役)")
     p.add_argument("--market-env", default="", help="市场环境标签(R18, 已退役)")
-    p.add_argument("--sh-index-pct", type=float, help="上证指数当日涨跌幅%%(R25大盘择时)")
-    p.add_argument("--cyb-index-pct", type=float, help="创业板指当日涨跌幅%%(R25大盘择时)")
-    p.add_argument("--szse-index-pct", type=float, help="深证成指当日涨跌幅%%(P2弱开局; 缺省自动qt.gtimg.cn取数)")
-    p.add_argument("--owner-approve-p2", action="store_true",
-                   help="P2弱开局窗口主人特批豁免(2026-10-13落地: 深成/创业板≤-0.5%%且<10:30 "
-                        "REJECT降skip留痕, 默认关; 呈请=reports/admit_source_pruning_proposal_20261013.md)")
-    p.add_argument("--limit-up-count", type=int, help="今日涨停数(R18自动判定, 已退役)")
+    # 【已退役 2026-11-06】--sh-index-pct/--cyb-index-pct(R25大盘择时)与 --owner-approve-r25: 随 R25 判定块退役整批删除(零外部消费者, git 历史可查)。    p.add_argument("--limit-up-count", type=int, help="今日涨停数(R18自动判定, 已退役)")
     p.add_argument("--advance-ratio", type=float, help="上涨家数占比(R18自动判定, 已退役)")
     p.add_argument("--sector-limit-up-count", type=int, help="板块涨停数(R18, 已退役)")
     p.add_argument("--sector", default="", help="该股所属申万L1行业名(R24板块高潮禁追)")

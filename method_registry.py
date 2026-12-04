@@ -25,11 +25,19 @@ REGISTRY = {
     },
     "dip_up_v1": {
         "name": "起涨型 v1",
-        "aliases": ["起涨型严格池", "起涨型黄金带", "起涨型真超跌", "起涨型次档"],
+        "aliases": ["起涨型严格池", "起涨型黄金带", "起涨型真超跌", "起涨型次档", "起涨型v2"],
         "family": "四法对照实验臂",
         "verified": True,
         "verified_by": "主人授权代定名 2026-11-12（名称取自四法定义与计划注记原文）",
         "evidence": "monday_buy12_plan_20261107.py 注记「起涨型XX池/档」+ bt_full 四法定义「起涨型」",
+    },
+    "combo_c_v2": {
+        "name": "组合C（缠论买点结构）",
+        "aliases": ["组合C", "组合C影子"],
+        "family": "v6研究线影子",
+        "verified": False,
+        "verified_by": "主人 2026-11-30 令「模拟盘买入并记录选股方法」授权入表；影子研究线未过首验（2027-03-06），标记未验证",
+        "evidence": "prereg_combo_c_obs_v1_20260906.json 配方冻结；shadow 台账 data/combo_c_shadow_ledger.jsonl",
     },
     "dip_ret_v1": {
         "name": "回踩确认 v1",
@@ -45,7 +53,27 @@ REGISTRY = {
         "family": "四法对照实验臂",
         "verified": True,
         "verified_by": "主人授权代定名 2026-11-12（名称取自四法定义）",
-        "evidence": "bt_full 四法定义「横盘介入」; 周一12只计划无本臂样本（预留臂）",
+        "evidence": "bt_full 四法定义「横盘介入」; 周一12只计划下无本臂样本（预留臂）",
+    },
+    "m6_sat_v1": {
+        "name": "M6独立卫星 v1",
+        "aliases": ["M6卫星", "WFA卫星"],
+        "family": "卫星账户实验臂",
+        "verified": True,
+        "verified_by": "主人批准 2026-11-13（「批准 M6 独立卫星账户试运行（模拟盘小仓实验）」）",
+        "evidence": "round16 已测配置: WFA Top50+amt20≥2000万+早期止盈10%（回测 579,292/CAGR17.6%/MDD-36.9%, 端点20261112）; "
+                    "引擎 MODEL_DEFS M6_wfa_top20 注记「wfa walk-forward Top20(OOS洁净)」+ 专项令原文",
+    },
+    "slow_bull_v1": {
+        "name": "慢牛爬升七判据 v1",
+        "aliases": ["慢牛爬升", "slow_bull_scan", "慢牛七判据"],
+        "family": "形态扫描实验臂",
+        "verified": False,
+        "verified_by": "未验证（2026-11-14~15 会话内新方法: qfq库全市场六/七判据形态扫描; "
+                       "严格25°~45°口径首日0命中, 主人令继续后放宽至18°~45°命中6只; 未回测无胜率背书）",
+        "evidence": "主人令 2026-11-15「四川成渝，明天模拟盘买入100股，并标注买入方法」; "
+                    "方法产物 scan_slow_bull.py + slow_bull_scan.csv + slow_bull_report.md "
+                    "（工作区 draft-522e3a2f-c708-4d24-9c37-952e099c43ad, 基准20261113收盘）",
     },
 }
 

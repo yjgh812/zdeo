@@ -1348,6 +1348,110 @@ def check_py_compile_guard():
     return {"status": "OK", "errors": 0, "note": note}, []
 
 
+def check_minute_recon():
+    """分钟线内容对账（2026-11-29 接入，台账四百零三"分钟线数据链三件事"之三）。
+    当年体检只有新鲜度没有内容对账：聚合跨日叠加（6坏日）与000指数串码污染（45股×115日）
+    两个家族错误都靠研究审计才发现。本检查=防复发：
+    a) m5 行数 vs m1 重聚合计数（最近 3 个 m1 覆盖日，差异>0.5% WARN）；
+    b) 最新日量对账（限日线表存在的票 join 对 m5/m1/日线三方 volume，容差 0.5%）。
+    异常 fail-open WARN（对账面问题不当交易链阻断）。"""
+    try:
+        con = sqlite3.connect(DBS["dragon_quant_meta"], timeout=30)
+        q = con.execute
+        days = [r[0] for r in q(
+            "SELECT DISTINCT date FROM stock_minute_1 ORDER BY date DESC LIMIT 3")]
+        if not days:
+            con.close()
+            return {"status": "WARN", "note": "m1 无数据"}, ["分钟对账: m1 无数据"]
+        # 桶时间表达式: 与生产聚合器 tmin=(time/100)*60+time%100; bmin=((tmin-1)/5)*5+5
+        # btime=(bmin/60)*100+bmin%60 逐位一致（2026-11-29 修复后的口径）
+        _b = "(((time/100)*60+(time%100)-1)/5)*5+5"
+        _bt = "((%s)/60)*100+(%s)%%60" % (_b, _b)
+        warns = []
+        notes = []
+        for d in days:
+            expect = q(f"SELECT COUNT(*) FROM (SELECT 1 FROM stock_minute_1 WHERE date=? "
+                       f"GROUP BY code, date, {_bt})", (d,)).fetchone()[0]
+            actual = q("SELECT COUNT(*) FROM stock_minute_5 WHERE date=?", (d,)).fetchone()[0]
+            diff = abs(actual - expect) / max(expect, 1)
+            notes.append(f"{d}:{actual}/{expect}")
+            if diff > 0.005:
+                warns.append(f"分钟对账 {d}: m5行数{actual} vs m1重聚合{expect} 差{diff:.2%} "
+                             f"(疑似聚合错行, 可跑 analysis/m5_rebuild_from_m1_20261129.py 修复)")
+        # 量对账: 最新日 top3 大量股三方对比(日线存在才可比; m5 混指数/ETF码排除)
+        d = days[0]
+        top = q("SELECT s.code FROM stock_minute_5 s JOIN stock_daily_meta m "
+                "ON s.code=m.code AND m.date=s.date WHERE s.date=? "
+                "GROUP BY s.code ORDER BY SUM(s.volume) DESC LIMIT 3", (d,)).fetchall()
+        for (code,) in top:
+            m1v = q("SELECT SUM(volume) FROM stock_minute_1 WHERE code=? AND date=?", (code, d)).fetchone()[0]
+            m5v = q("SELECT SUM(volume) FROM stock_minute_5 WHERE code=? AND date=?", (code, d)).fetchone()[0]
+            dv = q("SELECT volume FROM stock_daily_meta WHERE code=? AND date=?", (code, d)).fetchone()
+            dv = dv[0] if dv else None
+            if m1v and m5v and dv:
+                r15 = abs(m5v - m1v) / max(m1v, 1)
+                r1d = abs(m1v - dv) / max(dv, 1)
+                if r15 > 0.005 or r1d > 0.005:
+                    warns.append(f"分钟对账 {d} {code}: m1={m1v} m5={m5v} 日线={dv} "
+                                 f"(m1/m5差{r15:.3%}, m1/日线差{r1d:.3%}, 疑似串码/坏行)")
+        con.close()
+        note = "最近3日行数对账[" + ", ".join(notes) + "] + 最新日top3量对账"
+        status = "WARN" if warns else "OK"
+        return {"status": status, "note": note}, warns
+    except Exception as e:
+        return {"status": "WARN", "note": "执行异常: %s" % str(e)[:80]}, \
+            ["分钟对账执行异常(fail-open WARN): %s" % str(e)[:80]]
+
+
+def check_st_hist():
+    """改名/ST 状态区间表新鲜度（2026-11-29 接入：baostock 逐日 isST 2015~2020 覆盖
+    仅 4~12 只/天（真实约百只级），研究 ST 剔除那些年基本失效；改名记录区间表
+    stock_name_change 为新真源，日更件 st_hist_daily.py 挂夜链。5/14 天自然日口径，
+    公告集中在改名的日子（ST 戴帽/摘帽季 4~5 月密集），平时空窗属正常）。"""
+    try:
+        con = sqlite3.connect(r"D:\workbuddyspace\databases\fundamental_data.db", timeout=30)
+        mx = con.execute("SELECT MAX(ann_date) FROM stock_name_change").fetchone()[0]
+        con.close()
+        if not mx:
+            return {"status": "ERROR", "note": "表为空"}, ["改名/ST 表为空"]
+        gap = (datetime.date.today() - datetime.date(
+            int(mx[:4]), int(mx[4:6]), int(mx[6:8]))).days
+        note = "最新公告日=%s 距今%d自然日" % (mx, gap)
+        if gap >= 14:
+            return {"status": "ERROR", "note": note}, \
+                [f"改名/ST 表落后≥14天({note}) → 运行 python st_hist_daily.py 补跑"]
+        if gap >= 5:
+            return {"status": "WARN", "note": note}, [f"改名/ST 表落后{gap}天({note}, 空窗属正常)"]
+        return {"status": "OK", "note": note}, []
+    except Exception as e:
+        return {"status": "WARN", "note": "执行异常: %s" % str(e)[:80]}, \
+            ["改名/ST 表检查异常(fail-open WARN): %s" % str(e)[:80]]
+
+
+def check_unlock_hist():
+    """解禁历史研究表新鲜度（2026-11-29 接入：表此前一次性回填到 2026-09-08 后断供
+    2.5 个月，日更件 unlock_hist_daily.py 已挂夜链 aux。非每日必有数据 → 自然日
+    5/14 天口径（照 lhb_update STALE 先例），解禁日空窗属正常不算落后）。"""
+    try:
+        con = sqlite3.connect(r"D:\zcodesj\event_calendar.db", timeout=30)
+        mx = con.execute("SELECT MAX(float_date) FROM restricted_release_hist_em").fetchone()[0]
+        con.close()
+        if not mx:
+            return {"status": "ERROR", "note": "表为空"}, ["解禁历史表为空"]
+        y, m, d = (int(x) for x in mx.split("-"))
+        gap = (datetime.date.today() - datetime.date(y, m, d)).days
+        note = "最新解禁日=%s 距今%d自然日" % (mx, gap)
+        if gap >= 14:
+            return {"status": "ERROR", "note": note}, \
+                [f"解禁历史表落后≥14天({note}) → 运行 python unlock_hist_daily.py 补跑"]
+        if gap >= 5:
+            return {"status": "WARN", "note": note}, [f"解禁历史表落后{gap}天({note}, 空窗/假期属正常)"]
+        return {"status": "OK", "note": note}, []
+    except Exception as e:
+        return {"status": "WARN", "note": "执行异常: %s" % str(e)[:80]}, \
+            ["解禁历史表检查异常(fail-open WARN): %s" % str(e)[:80]]
+
+
 def check_step4_products(now):
     """22:00 链第四步(盘前信号预生成)产物探针（2026-08-28 接入，E62 夜链缺口检测）。
 
@@ -2039,6 +2143,30 @@ def main():
     # py 编译完整性守卫（2026-09-08 接入；跟踪面语法损坏盲区补位，FAIL→ERROR 代码真相级）
     pc_detail, pc_warns = check_py_compile_guard()
     issues_warn.extend(pc_warns)
+
+    # 分钟线内容对账（2026-11-29 接入：四百零三"分钟线三件事"之三，聚合叠加/串码家族错误防复发）
+    mr_detail, mr_warns = check_minute_recon()
+    if mr_detail.get("status") == "ERROR":
+        issues_err.extend(mr_warns)
+    else:
+        issues_warn.extend(mr_warns)
+    freshness.append({"table": "minute_recon", "status": mr_detail.get("status"), "detail": mr_detail.get("note")})
+
+    # 解禁历史表新鲜度（2026-11-29 接入：曾断供 2.5 个月，日更件已挂夜链，5/14天自然日口径）
+    uh_detail, uh_warns = check_unlock_hist()
+    if uh_detail.get("status") == "ERROR":
+        issues_err.extend(uh_warns)
+    else:
+        issues_warn.extend(uh_warns)
+    freshness.append({"table": "unlock_hist", "status": uh_detail.get("status"), "detail": uh_detail.get("note")})
+
+    # 改名/ST 状态区间表新鲜度（2026-11-29 接入：baostock 逐日 ST 覆盖不足的新真源，5/14天自然日口径）
+    sh_detail, sh_warns = check_st_hist()
+    if sh_detail.get("status") == "ERROR":
+        issues_err.extend(sh_warns)
+    else:
+        issues_warn.extend(sh_warns)
+    freshness.append({"table": "st_hist", "status": sh_detail.get("status"), "detail": sh_detail.get("note")})
 
     # 步4产物探针（2026-08-28 接入；缺失→WARN，E62 夜链缺口早发现）
     s4_detail, s4_warns = check_step4_products(now)

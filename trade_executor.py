@@ -86,6 +86,49 @@ ATTR_DB = r"D:\zcodesj\attribution\attribution.db"
 DQ_DB = r"D:\workbuddyspace\factor_engine\data\dragon_quant.db"
 META_DB = r"D:\workbuddyspace\factor_engine\data\dragon_quant_meta.db"
 
+_LEGACY_SRC_TAGS = {"V23", "manual", "unknown", ""}  # 旧版本/无源标签(2026-11-10新语义: 不参与同源比对)
+
+
+def _load_owner_plan_stock(path: str, code6: str):
+    """计划直通模式(2026-11-10 主人令「开盘买入零拦截」)的计划文件加载与校验。
+    要求: JSON 顶层 master_approved=true 且 stocks[] 含本票(6位码, 入参兼容 norm 前缀形态)。
+    返回命中 stock dict; 文件缺失/未批准/不含本票 → None(调用方结构化拒绝)。"""
+    code6 = "".join(ch for ch in str(code6 or "") if ch.isdigit())[-6:]  # 兼容 sh/sz 前缀传入
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except Exception as e:
+        print(f"  ⛔ 计划文件读取失败[{path}]: {e}")
+        return None
+    if not doc.get("master_approved"):
+        print("  ⛔ 计划文件缺少 master_approved=true → 拒绝直通(防未批清单直下)")
+        return None
+    for s in doc.get("stocks", []) or []:
+        if str(s.get("code", "")).zfill(6)[-6:] == code6:
+            return s
+    return None
+
+
+def _attribution_loss_sources(code6: str) -> list[dict]:
+    """按票查闭环亏损行的来源明细(2026-11-10 主人令新语义的数据面)。
+    返回 [{src, pnl_amount, exit_date}]; src=来源(旧版本标签归一为''), 供同源比对。
+    只读 attribution.db position_history(CLOSED/PARTIAL_CLOSED); 失败返回[]并由调用方按旧摘要兜底。"""
+    out = []
+    try:
+        c = sqlite3.connect("file:" + ATTR_DB + "?mode=ro", uri=True, timeout=5)
+        rows = c.execute(
+            "select coalesce(subsystems,''), coalesce(strategy_version,''), "
+            "coalesce(pnl_amount,0), coalesce(exit_date,'') "
+            "from position_history where status in ('CLOSED','PARTIAL_CLOSED') "
+            "and code = ? and coalesce(pnl_amount,0) < 0", (code6,)).fetchall()
+        c.close()
+        for subs, ver, pnl, xd in rows:
+            src = subs if subs and subs not in _LEGACY_SRC_TAGS else \
+                ("" if ver in _LEGACY_SRC_TAGS else ver)
+            out.append({"src": src.strip(), "pnl_amount": float(pnl), "exit_date": str(xd)})
+    except Exception as e:
+        print(f"  ⚠️ 归因明细查询失败({e}), 按空明细处理(只影响新语义精度, 不阻断)")
+    return out
+
 
 def _market_env_now():
     # 2026-11-08 批次2规则卡(reports/batch2_trial_rules_20261108.md): market_env 从空串
@@ -265,7 +308,7 @@ def _owner_approve_note(a) -> str:
     """B2(20261015,自省E4闭环): owner-approve 特批动作落台账自解释标注。
     兴齐300573案例实证: 特批不落 trade_records → 归因层无法区分特批与违规,
     误判违规一次。特批 buy 成交回写时拼接 [owner-approve:闸名] 使台账自解释。"""
-    flags = [n for n in ("rs5", "r6", "r31", "r30a", "ddgate", "r37", "r38", "r39", "price_cap",
+    flags = [n for n in ("rs5", "r7", "r6", "r31", "r30a", "ddgate", "r37", "r38", "r39", "price_cap",
                          "attrib", "heavy")
              if getattr(a, "owner_approve_" + n, False)]
     return (" [owner-approve:" + ",".join(flags) + "]") if flags else ""
@@ -368,6 +411,9 @@ def run_gate(a, holdings: int, total_cash: float, quote: dict, ws=None) -> dict:
         cmd.append("--owner-approve-r37")
     if getattr(a, "owner_approve_r38", False):
         cmd.append("--owner-approve-r38")
+    # 2026-11-11: R7超买/涨停追入特批透传(主人令开通道, 闸门侧降WARN留痕, 同rs5/r38构)
+    if getattr(a, "owner_approve_r7", False):
+        cmd.append("--owner-approve-r7")
     # 2026-11-06: R39落刀/R25大盘择时特批透传已退役(主人令废除两闸, 透传段随判定块同批删除)。
     # 2026-11-06: P0-A/admit暂行准入特批透传(两级制两集不重叠合同下黑名单源主人令买入通道)
     if getattr(a, "owner_approve_admission", False):
@@ -521,6 +567,21 @@ def do_buy(a, ws: WeStockClient) -> dict:
         return {"action": "BUY", "code": a.code, "name": a.name, "executed": False,
                 "gate_verdict": "REJECT", "gate_rejects": [f"IDENT-GATE: {_ichk}"],
                 "reason": _ichk}
+    # ---- 计划直通·旗注入(2026-11-10 主人令「开盘该买入时要快, 不能有任何拦截」)----
+    # 计划文件(master_approved=true)每票携带 gate_precheck 探明+主人裁决的特批旗集;
+    # 注入后早置闸(预筛/观察/准入/区域)全部按既有旗标语义降WARN放行=执行端零拦截零问答
+    # (闸门实质已在选股端跑完, 此处仅按已批结论放行; 各闸WARN留痕审计链原样保留)。
+    # 下游 659 行计划分支继续跳过归因层+run_gate; fail-closed 校验见 _load_owner_plan_stock。
+    _plan_path = (getattr(a, "owner_approve_plan", "") or "").strip()
+    if _plan_path:
+        _plan_stock = _load_owner_plan_stock(_plan_path, norm(a.code))
+        if _plan_stock is None:
+            return {"action": "BUY", "code": a.code, "name": a.name, "executed": False,
+                    "gate_verdict": "REJECT",
+                    "gate_rejects": [f"计划直通校验失败: 计划文件[{_plan_path}]缺失master_approved=true"
+                                     f"或不含本票{norm(a.code)}(直通模式fail-closed, 防未批清单直下)"]}
+        for _f in _plan_stock.get("flags", []) or []:
+            setattr(a, str(_f).lstrip("-").replace("-", "_"), True)
     # 2026-08-29 P0-A: 信号源准入第一道——source 必须显式且属生产源清单
     # (9/21 名单制废止后语义收敛为 admit 闸门执行面: 拒绝空串/未登记任意串/退役源;
     #  全宇宙系统化扫描源经 preflight 验证即为合法, bp_ep Top20 仅参考对照)。
@@ -609,32 +670,68 @@ def do_buy(a, ws: WeStockClient) -> dict:
         if _px0:
             a.amount = float(a.volume) * float(_px0)
 
-    # ---- 第0层：归因反馈检查（历史重亏标的拦截，先于闸门）----
-    attribution_note = None
-    if query_signal_quality is not None:
-        q = query_signal_quality(norm(a.code))
-        if q.get("known"):
-            if q.get("trades", 0) >= 2 and q.get("win_rate", 100) < 35 and q.get("pnl_amount", 0) < 0:
-                if not getattr(a, "owner_approve_attrib", False):
-                    return {"action": "BUY", "code": a.code, "name": a.name, "executed": False,
-                            "gate_verdict": "REJECT",
-                            "gate_rejects": [f"归因层拦截: {a.name}历史{q['trades']}次交易胜率{q['win_rate']}%"
-                                              f"累计亏损{q['pnl_amount']}元（重复踩坑，禁止再入）"],
-                            "attribution": q}
-                # 2026-11-02 主人特批豁免: 主人令「趋势改变是可以买的」现场裁决, WARN留痕不拦
-                attribution_note = (f"归因层主人特批豁免(owner-approve-attrib): "
-                                    f"历史{q['trades']}次胜率{q['win_rate']}%亏{q['pnl_amount']}元, "
-                                    f"主人裁决趋势改变可买, 留痕不拦")
-            elif q.get("pnl_amount", 0) < 0:
-                attribution_note = f"归因警示: 历史亏损{q['pnl_amount']}元，建议减半仓"
-                a.amount = (a.amount / 2) if a.amount else None  # 自动减半仓
+    # ---- 计划直通(2026-11-10 主人令「开盘该买入时要快, 不能有任何拦截」)----
+    # 闸门已在选股端 gate_precheck.py 全层探测 + 主人裁决(计划文件 master_approved=true);
+    # 执行端持已批计划 → 跳过归因层+run_gate 全部风险闸直下单(零拦截零加价)。
+    # fail-closed: 计划文件缺 master_approved=true 或不含本票 → 结构化拒绝(基础设施校验, 防未批清单直下)。
+    # 下单机械保护(O1截断/R1b数据防呆/P1-1追价帽)保留——价格纪律不是风险闸。
+    _plan_path = (getattr(a, "owner_approve_plan", "") or "").strip()
+    _plan_stock = _load_owner_plan_stock(_plan_path, norm(a.code)) if _plan_path else False
+    if _plan_path and _plan_stock is None:
+        return {"action": "BUY", "code": a.code, "name": a.name, "executed": False,
+                "gate_verdict": "REJECT",
+                "gate_rejects": [f"计划直通校验失败: 计划文件[{_plan_path}]缺失master_approved=true"
+                                 f"或不含本票{norm(a.code)}(直通模式fail-closed, 防未批清单直下)"]}
 
-    gate = run_gate(a, holdings, total_cash, quote, ws=ws)
-    result = {"action": "BUY", "code": a.code, "name": a.name, "source": a.source,
-              "holdings": holdings, "total_cash": total_cash,
-              "attribution_note": attribution_note,
-              "gate_verdict": gate.get("verdict"), "gate_rejects": gate.get("rejects", []),
-              "gate_warnings": gate.get("warnings", []), "sizing": gate.get("sizing", {})}
+    if _plan_stock:
+        gate = {"verdict": "PASS_WITH_WARN", "rejects": [], "sizing": {},
+                "warnings": [f"计划直通: 选股端已过闸(gate_precheck全层探测)+主人已批计划[{_plan_path}], "
+                             f"买入端零拦截(主人20261110令)"]}
+        attribution_note = None
+        result = {"action": "BUY", "code": a.code, "name": a.name, "source": a.source,
+                  "holdings": holdings, "total_cash": total_cash,
+                  "attribution_note": None, "plan_direct": True, "plan_stock": _plan_stock,
+                  "gate_verdict": gate["verdict"], "gate_rejects": [],
+                  "gate_warnings": gate["warnings"], "sizing": {}}
+    else:
+        # ---- 第0层：归因反馈检查（2026-11-10 主人令新语义, 晨间批评令落地）----
+        # 旧语义=同票历史重亏一刀切禁入(西安银行3笔8月开户批旧账封死新方法入场, 主人裁决"这是你选股不行");
+        # 新语义=同票+同源历史重亏→拦(真·重复踩坑: 同一方法在同一只票上反复摔, ≥2次全亏且累计为负);
+        #        同票+不同源/旧账无源(V23/manual等旧版本标签)→放行+标注(供主人知情), 不拦不减半。
+        attribution_note = None
+        if query_signal_quality is not None:
+            q = query_signal_quality(norm(a.code))
+            if q.get("known"):
+                _hist = _attribution_loss_sources(norm(a.code))
+                _cur_src = (getattr(a, "source", "") or "").strip()
+                _same = [r for r in _hist if r["src"] == _cur_src and _cur_src]
+                _same_n = len(_same)
+                _same_pnl = sum(r["pnl_amount"] for r in _same)
+                if _same_n >= 2 and _same_pnl < 0:
+                    if not getattr(a, "owner_approve_attrib", False):
+                        return {"action": "BUY", "code": a.code, "name": a.name, "executed": False,
+                                "gate_verdict": "REJECT",
+                                "gate_rejects": [f"归因层拦截(同源重复踩坑): {a.name}在来源[{_cur_src}]下"
+                                                 f"历史{_same_n}次全亏累计{_same_pnl:.0f}元"
+                                                 f"(同一方法同一票反复摔, 禁止再入)"],
+                                "attribution": q}
+                    # 主人特批豁免留痕不拦(旗标语义不变)
+                    attribution_note = (f"归因层主人特批豁免(owner-approve-attrib): 同源[{_cur_src}]"
+                                        f"历史{_same_n}次亏{_same_pnl:.0f}元, 主人特批留痕不拦")
+                else:
+                    if q.get("pnl_amount", 0) < 0:
+                        _srcs = "/".join(sorted({r["src"] for r in _hist if r["src"]})) or "旧账无源(V23/manual等)"
+                        attribution_note = (f"归因标注(不拦不减半): 该票历史{q['trades']}次共亏{q['pnl_amount']}元"
+                                            f"[来源={_srcs}]; 与本次来源[{_cur_src or '未登记'}]不同"
+                                            f"→按主人20261110令放行, 旧账记旧方法头上")
+                    # 无历史亏损 → 静默放行(不变)
+
+        gate = run_gate(a, holdings, total_cash, quote, ws=ws)
+        result = {"action": "BUY", "code": a.code, "name": a.name, "source": a.source,
+                  "holdings": holdings, "total_cash": total_cash,
+                  "attribution_note": attribution_note,
+                  "gate_verdict": gate.get("verdict"), "gate_rejects": gate.get("rejects", []),
+                  "gate_warnings": gate.get("warnings", []), "sizing": gate.get("sizing", {})}
 
     if gate.get("verdict") == "REJECT":
         result["executed"] = False
@@ -806,7 +903,8 @@ def do_buy(a, ws: WeStockClient) -> dict:
     # 2026-10-06 三尾巴①: source 信号源落台账(此前 25 行 source 全空无法溯源)
     oid = log_submitted(order, norm(a.code), a.name or "", "BUY", float(price), int(vol),
                         note=(getattr(a, "note", "") or ""),
-                        source=a.source) \
+                        source=a.source,
+                        source_method=(getattr(a, "source_method", "") or "")) \
         if log_submitted else None
     time.sleep(1.5)
     # 成交验证：持仓差>0 视为成交（挂单未成交则持仓不变→executed=False，待成交后补录归因）
@@ -840,12 +938,14 @@ def do_buy(a, ws: WeStockClient) -> dict:
         else:
             _cur = conn.execute(
                 "INSERT OR IGNORE INTO trade_records (code,name,trade_date,action,price,volume,amount,"
-                "strategy_version,signal_type,subsystems,market_env,sector,notes,created_at) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "strategy_version,signal_type,subsystems,market_env,sector,notes,created_at,source_method) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (norm(a.code), a.name or "", today, "BUY", price, filled, round(price * filled, 2),
                  today, _norm_signal_type(a.source), "trade_executor",
                  _market_env_now(), a.sector or "",
-                 "trade_executor端到端" + _owner_approve_note(a), now))
+                 "trade_executor端到端" + _owner_approve_note(a)
+                 + ("|选股来源=" + sm if (sm := (getattr(a, "source_method", "") or "").strip()) else ""),
+                 now, sm or None))
             if _cur.rowcount == 0:
                 # 20261011批4: T8 五元组查重已过但 INSERT OR IGNORE 仍吞行=其他约束冲突
                 # 静默丢行(E32"台账零落库"同型), 必须留痕
@@ -1735,6 +1835,8 @@ def main() -> int:
         # 是既有惯例(文档示例全带 --source)。sell 侧保持默认(卖出无名单制问题,signal_type
         # 落库另有 a.source or "manual_confirmed" 兜底)。
         sp.add_argument("--source", default="" if name == "buy" else "manual_confirmed")
+        sp.add_argument("--source-method", dest="source_method", default="",
+                        help="选股来源方法id(纯记账不参与闸门, 须命中method_registry; 2026-11-12溯源事故修复)")
         sp.add_argument("--note", default="",
                         help="买入理由留痕(manual_confirmed + --execute 必填, 20261015留痕闸)")
         sp.add_argument("--sector", default="")
@@ -1778,6 +1880,8 @@ def main() -> int:
     sub.choices["buy"].add_argument("--owner-approve-zone", action="store_true",
                                     help="主人特批豁免买卖区域闸(标的不在最新全宇宙买卖区域扫描位置池"
                                          "或扫描陈旧时逐笔特批买入; 默认关)")
+    # 2026-11-30 P2 闸废除(主人令「P2 闸废除」): 本 CLI 曾短暂接入 --owner-approve-p2 旗,
+    # 闸废后旗随闸退役(墓碑留档); 闸本体退役见 pre_trade_check_v2.py 同日墓碑注释。
     # 2026-09-08: R31买价豁免(主人裁决开豁免口——追价买强势股逐笔特批; 闸门侧降WARN留痕已内置)
     sub.choices["buy"].add_argument("--owner-approve-r31", action="store_true",
                                     help="主人特批豁免R31买价偏离闸(ext20>=20%%追价买入逐笔特批; "
@@ -1794,6 +1898,11 @@ def main() -> int:
     sub.choices["buy"].add_argument("--owner-approve-r38", action="store_true",
                                     help="主人特批豁免R38期望闸(LOW_VOL弱档×gauge组级负期望; "
                                          "闸门降WARN留痕; 默认关)")
+    # 2026-11-11: R7超买/涨停追入特批(主人令「只要不涨停多少钱都追,不能有任何阻拦」;
+    # 补齐rs5/r37/r38同构通道, 闸门侧80%分位与95%两段REJECT降WARN留痕, 台账[owner-approve:r7])
+    sub.choices["buy"].add_argument("--owner-approve-r7", action="store_true",
+                                    help="主人特批豁免R7超买/涨停追入闸(未涨停任意价位追入; "
+                                         "闸门降WARN留痕; 默认关)")
     # 2026-11-06: --owner-approve-r39 特批口已退役(主人令废除 R39 落刀闸, 判定块已删)。
     # 2026-11-06: P0-A暂行准入特批(两集不重叠合同下黑名单源主人令买入; 与批量同名旗标同语义)
     sub.choices["buy"].add_argument("--owner-approve-admission", action="store_true",
@@ -1809,6 +1918,12 @@ def main() -> int:
     sub.choices["buy"].add_argument("--owner-approve-attrib", action="store_true",
                                     help="主人特批豁免归因层重复踩坑拦截(历史重亏票主人裁决"
                                          "趋势改变可买; 逐笔WARN留痕; 默认关)")
+    # 2026-11-10: 计划直通(主人令「开盘该买入时要快, 不能有任何拦截」)——闸门全前移选股端
+    # (gate_precheck 全层探测+主人裁决落成 master_approved 计划文件), 执行端持文件直下单不进闸门。
+    sub.choices["buy"].add_argument("--owner-approve-plan", default="",
+                                    help="计划直通模式: 传入主人已批计划JSON路径(master_approved=true"
+                                         "且含本票), 跳过归因层+全部R闸直下单(下单机械保护O1/R1b/P1-1保留); "
+                                         "文件缺失/未批/不含本票=结构化拒绝fail-closed; 默认空=走正常闸门")
     sub.choices["sell"].add_argument("--reason", default="")
     sub.choices["sell"].add_argument("--confirmed", action="store_true")
     sub.choices["sell"].add_argument("--is-stop-loss", action="store_true")

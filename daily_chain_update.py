@@ -1416,6 +1416,24 @@ def main():
             return _run_script("lhb", [r"D:\zcodesj\lhb_update.py"], 900,
                                tail=lambda l: l.startswith("[OK]") or l.startswith("[WARN]"))
 
+        # 解禁历史研究表日更(2026-11-29 接入: restricted_release_hist_em 此前一次性回填至
+        # 2026-09-08 后无日更接线, 研究窗口断供 2.5 个月; 与 9/9 回填器同源同列同主键,
+        # INSERT OR REPLACE 幂等。前瞻表 restricted_release(R19 闸门消费)由 event_data_tools
+        # --refresh 另行维护, 两表互不干扰。非每日必有数据, 新鲜度归 health_check 5/14天
+        # 口径(空窗假落后防误报), 不进链验证块。失败不阻断其他环节)
+        def _s_unlock_hist(_t):
+            return _run_script("unlock_hist", [r"D:\zcodesj\unlock_hist_daily.py"], 900,
+                               tail=lambda l: l.startswith("[OK]") or l.startswith("[WARN]"))
+
+        # 改名/ST 状态区间表日更(2026-11-29 接入: baostock 逐日 isST 2015~2020 每天只标
+        # 4~12 只(真实约百只级)、2021 后创业板只 1/3——研究面板 ST 剔除那些年基本失效。
+        # 改名记录=ST 状态权威事实源, tushare namechange 频控 1次/分钟 → 年度窗口幂等重拉
+        # +调用间 sleep(65)。消费方 SQL 口径见表 owner docstring(stock_name_change 区间表)。
+        # 失败不阻断其他环节)
+        def _s_st_hist(_t):
+            return _run_script("st_hist", [r"D:\zcodesj\st_hist_daily.py"], 2100,
+                               tail=lambda l: l.startswith("[OK]") or l.startswith("[WARN]"))
+
         # 归因闭环同步(2026-09-08 O-N1接入, 第八轮自省B3收口: position_history此前唯一
         # 写入方=一次性导入脚本, 8/27后断链→归因反馈报告胜率分布停留在7-8月旧账,
         # "归因经验库反向赋能"数据根基失效。closed_loop_sync=闭环唯一owner(全史FIFO配对
@@ -1699,10 +1717,13 @@ def main():
             ("momentum", "db", run_momentum), ("ths", "db", run_industry_ths),
             ("pivot", "db", _s_pivot), ("sw_index", "db", _s_sw_index),
             ("minute", "db", _s_minute), ("ml_scores", "db", _s_ml_scores),
-            ("lhb", "db", _s_lhb), ("attr_loop", "db", _s_attr_loop),
+            ("lhb", "db", _s_lhb), ("unlock_hist", "db", _s_unlock_hist),
+            ("st_hist", "db", _s_st_hist),
+            ("attr_loop", "db", _s_attr_loop),
             ("attr_fwd", "db", _s_attr_fwd), ("feedback", "db", _s_feedback),
             ("patterns", "db", _s_patterns), ("cluster", "db", _s_cluster),
-            ("chan", "db", _s_chan), ("concept_industry", "db", _s_concept),
+            ("chan", "db", _s_chan), ("chan_evidence", "db", _s_chan_evidence),
+            ("concept_industry", "db", _s_concept),
             ("phase_pos", "shadow", _s_phase_pos), ("pos_fw", "shadow", _s_pos_fw),
             ("sc_spring", "shadow", _s_sc_spring), ("cz1", "shadow", _s_cz1),
             ("low_repair", "shadow", _s_low_repair),
