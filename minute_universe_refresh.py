@@ -168,7 +168,8 @@ def backfill_added(added):
         log("新增 0 只，跳过补史")
         return 0
     cmd = [sys.executable, os.path.join(ROOT, "minute_aggregate_backfill.py"),
-           "--codes", ",".join(added)]
+           "--codes", ",".join(added),
+           "--freqs", "1m", "5m", "30m", "60m"]
     log("补史启动: %d 只 (全窗口 20260107+)" % len(added))
     try:
         r = subprocess.run(cmd, capture_output=True, text=True,

@@ -278,7 +278,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    log(f"=== minute_aggregate_backfill 启动 freqs={args.freqs} window_start={WINDOW_START} ===")
+    log(f"=== minute_aggregate_backfill 启动 freqs={args.freqs} since={args.since or WINDOW_START} ===")
     if not TARGET_DB.exists():
         raise SystemExit(f"目标库不存在: {TARGET_DB}")
 
