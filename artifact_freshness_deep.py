@@ -32,6 +32,8 @@ CHECKS = [
     ("SealSnapshot_1515", r"D:\zcodesj\data\seal_snapshot_schtask.log", 3),
     ("NewsSentiment_1535", r"D:\zcodesj\data\news_sentiment_shadow_ledger.jsonl", 3),
     ("FwdShadow_chain", r"D:\zcodesj\data\main_combo_fwd_shadow_state_latest.json", 3),
+    # 2026-12-05 接入(分钟库宇宙刷新月度任务哑火探针, 三百六十四补记二): 月度容40天口径
+    ("MinuteUniverseRefresh_Monthly", r"D:\zcodesj\reports\minute_universe_monthly.log", 40),
 ]
 
 
