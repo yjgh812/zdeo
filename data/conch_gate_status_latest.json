@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-06 00:23",
+  "price_date": "20261204",
+  "breadth": 12.2,
+  "breadth_min60": 8.4,
+  "breadth_threshold": 40.0,
+  "breadth_gate": false,
+  "valid_pairs_total": 4,
+  "valid_pairs_triggered": 0,
+  "product_gate": false,
+  "triggered": [],
+  "both_gates_open": false
+}

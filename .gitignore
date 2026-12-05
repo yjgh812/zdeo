@@ -184,3 +184,6 @@ c_backup_20260921/
 !reports/BUYPOINT_FILTER_PREREG_PROPOSAL_20261109.md
 !reports/BUYGENE_RULE_PREREG_20261110.md
 !reports/RESEARCH_PROGRAM_20261110.md
+
+# RD-Agent POC 隔离环境（2026-11-17 立项新增）
+.venv_rdagent/

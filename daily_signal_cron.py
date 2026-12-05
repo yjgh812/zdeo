@@ -157,6 +157,56 @@ def main():
     #    登记=白名单生成器落盘后自动 record, 回填此前无任何调度=绩效闭环断裂根源)
     run("forward回填", [sys.executable, "-u", r"D:\zcodesj\signal_forward_tracker.py", "--backfill"],
         cwd=r"D:\zcodesj")
+    # 4b) 双共识影子台账(2026-12-03 主人令「双共识优先+影子跟踪」): 登记当日Top20(agree标记),
+    #     qfq 回填 fwd5/fwd10, 产出共识vs非共识胜率摘要。零交易权观察层, 失败不阻断;
+    #     站稳判据(日度聚类t>=2 且 >=100信号日)达标前不接买入闸。幂等。
+    run("双共识影子台账", [sys.executable, "-u", r"D:\zcodesj\signal_consensus_shadow.py"],
+        cwd=r"D:\zcodesj")
+    # 4c) 20日标签影子推理(2026-12-05 接入): csi300-20日版3seeds 每日打分,
+    #     产出 data/shadow_20d_scores_{date}.csv 与 shadow20d/*.parquet。
+    #     零交易权: 仅观察层, 不参与 signal_{date}.csv 与任何买入判定。
+    #     依据: 同宇宙下 20日标签把 TEST f20 IC 从 0.126 提到 0.165(+31%, 3seeds稳)。
+    #     判据: 累积100信号日后对比现行1日版 Top20 前瞻收益, 稳定跑赢再提请切换。
+    run("20日影子推理", [sys.executable, "-u", r"D:\zcodesj\shadow_20d_infer.py"],
+        cwd=r"D:\zcodesj")
+    # 4d) 全A股档内归一化影子(2026-12-05 接入): 4749只全宇宙打分 + 档内z-score归一化,
+    #     产出 data/shadow_ashare_tier_{date}.csv。零交易权, 失败不阻断。
+    #     依据: 全A股整体 f20 IC=0.1249, 但档内 IC 分别 0.146/0.158/0.102（跨档不可比）,
+    #     档内 z-score 归一化后整体 IC 提升到 0.1350(+8%)，覆盖 4423 只（vs csi300 的 280 只）。
+    #     代价: 特征计算约 25-30 分钟（4749只×360表达式），排在本步最后确保不拖累主链。
+    run("全A股档内影子", [sys.executable, "-u", r"D:\zcodesj\shadow_ashare_tier_infer.py"],
+        cwd=r"D:\zcodesj")
+    # 4e) 阶段突破扫描(2026-12-05 接入, 主人框架「要上涨阶段」): 行业250日动量 + 个股阶段判定,
+    #     输出强行业∧刚突破MA250的候选。零交易权, 失败不阻断。
+    #     历史验证: 行业动量>20%+突破 → 未来120日超额+1.72pp; 行业向下+突破 → -2.63pp(假突破)。
+    run("阶段突破扫描", [sys.executable, "-u", r"D:\zcodesj\stage_breakout_scan.py"],
+        cwd=r"D:\zcodesj")
+    # 4f) 低估值业绩改善 影子(2026-12-05 接入, CYCLE_PBV1): 零交易权, 只记录不判定。
+    #     预注册 reports/PREREG_CYCLE_PBV1_SHADOW_20261205.md, 判据 V1-V4 冻结,
+    #     窗口 36 个**前瞻** cohort(激活日之后的才计数), 中途读数不作裁决。
+    #     背景: 该信号统计上有效(秩IC中位0.110 vs 生产bp_ep 0.085)但四臂A/B显示
+    #     作为过滤器全面更差、作为独立策略扣成本夏普打平且回撤翻倍 → 不接线, 走影子前向验证。
+    #     耗时约 5 分钟(189 日回补 + 向量化结算), 故排在主链靠后; 失败不阻断。
+    run("低估值业绩改善影子", [sys.executable, "-u", r"D:\zcodesj\shadow_cycle_pbv1.py"],
+        cwd=r"D:\zcodesj")
+    # 4g) 商品价格采集+双闸简报(2026-12-05 接入, 主人令「接产品价格数据链」): 海螺式框架的
+    #     产品价格腿——新浪期货主连11品种(akshare既有模式), 拐点=连续3自然月均价环比>0,
+    #     宽度闸=宽度≥40%(海螺突破日66.2%参照)。零交易权, 失败不阻断; 简报约4分钟(含宽度重算)。
+    run("商品价格采集", [sys.executable, "-u", r"D:\zcodesj\commodity_price_update.py"],
+        cwd=r"D:\zcodesj")
+    run("双闸简报", [sys.executable, "-u", r"D:\zcodesj\industry_price_brief.py"],
+        cwd=r"D:\zcodesj")
+    # 4h) 持仓阶段体检(2026-12-06 接入): westock MCP 实时持仓(宪法唯一真值)+qfq,
+    #     逐只算距250日峰值回撤/峰值距今/MA150位置, 「顶部剧本」=回撤≥20%且峰值在近320交易日;
+    #     状态 JSON 供晨报第2行展示 + jsonl 台账看漂移(新增进入剧本的票)。零交易权, 失败不阻断。
+    #     背景: 第三批材料核验发现 5 只真赢家峰值后回撤 21~72%, 持仓里 40% 在走同一剧本。
+    run("持仓阶段体检", [sys.executable, "-u", r"D:\zcodesj\holdings_stage_monitor.py"],
+        cwd=r"D:\zcodesj")
+    # 4i) 科技观察名单监控(2026-12-06 接入): 按主人第七批材料 §四 规则筛出的16只可交易候选,
+    #     每日重算: 创400日新低=R1失效移出; 放量突破年线站稳3日=R2信号提示。
+    #     名单建仓日20261204, 状态 JSON 供晨报第3行展示 + jsonl 台账漂移。零交易权, 失败不阻断。
+    run("科技观察名单", [sys.executable, "-u", r"D:\zcodesj\watchlist_tech_monitor.py"],
+        cwd=r"D:\zcodesj")
     # 5) 22:00 链产物台账对账+断点自愈(2026-09-10 接管原 02:00 凌晨三合一第零步——
     #    该 automation 已从 CronList 消失且两职能断供; 审计上一工作日 22:00 链产物
     #    齐全性+automation_runs 台账, 缺失幂等断点 --resume 续跑; 失败不阻断)

@@ -300,6 +300,78 @@ def build_md(date_str: str, last: str, cls_items: list, sig: dict, rev: dict, ma
     return "\n".join(L)
 
 
+def watchlist_line() -> str:
+    """科技观察名单行（2026-12-06 接入）：读 data/tech_watchlist_status_latest.json。
+
+    计算唯一 owner = watchlist_tech_monitor.py（夜链 4i 步）；本行只做展示，失败 → N/A 不阻断。
+    """
+    p = r"D:\zcodesj\data\tech_watchlist_status_latest.json"
+    try:
+        with open(p, encoding="utf-8") as f:
+            s = json.load(f)
+        sig = s.get("signals_detail") or []
+        news = s.get("new_signals") or []
+        head = "🟢 有突破信号" if sig else "⚪ 无新信号"
+        sigtxt = ""
+        if sig:
+            sigtxt = " ｜ ★信号：" + "、".join(
+                "%s(%s)@%s" % (x.get("name", ""), x.get("code", ""), x.get("date", ""))
+                for x in sig)
+        nf = s.get("newly_failed") or []
+        failtxt = " ｜ ✗新增失效：" + "、".join(x.get("name", "") for x in nf[:5]) if nf else ""
+        return (f"🔭 观察名单：{head} ｜ 观察 {s.get('n_watch')} ｜ 失效 {s.get('n_failed')}"
+                f" ｜ 信号 {s.get('n_signal')}{sigtxt}{failtxt} ｜ 数据日 {s.get('price_date')}")
+    except Exception as e:
+        return f"⚪ 观察名单：N/A({type(e).__name__}) ｜ 夜链产出后自动出现"
+
+
+def holdings_line() -> str:
+    """持仓阶段体检行（2026-12-06 接入）：读 data/holdings_stage_status_latest.json。
+
+    计算唯一 owner = holdings_stage_monitor.py（夜链 4h 步，westock MCP 持仓 + qfq）；
+    本行只做展示，文件缺失/解析失败 → N/A 不阻断。零交易权。
+    """
+    p = r"D:\zcodesj\data\holdings_stage_status_latest.json"
+    try:
+        with open(p, encoding="utf-8") as f:
+            s = json.load(f)
+        newn = len(s.get("newly_entered_pattern") or [])
+        news = ""
+        if newn:
+            names = "、".join(x.get("name", "") for x in (s.get("newly_entered_pattern") or [])[:5])
+            news = f" ｜ ⚠️新增进剧本 {newn} 只（{names}）"
+        return (f"📊 持仓体检：{s.get('n_holdings')} 只 ｜ 顶部剧本 "
+                f"{s.get('n_pattern')} 只 ｜ ≥30%回撤 {s.get('n_deep30')} 只 ｜ "
+                f"MA150上方 {s.get('pct_above_ma150')}%（全市场 12.2%） ｜ "
+                f"回撤中位 {s.get('median_drawdown')}% ｜ 仓位 {s.get('position_ratio')}% ｜ "
+                f"浮盈 {s.get('total_profit_rate')}%{news} ｜ 数据日 {s.get('price_date')}")
+    except Exception as e:
+        return f"⚪ 持仓体检：N/A({type(e).__name__}) ｜ 23:30 链产出后自动出现"
+
+
+def conch_gate_line() -> str:
+    """海螺双闸状态行（2026-12-06 接入）：读 data/conch_gate_status_latest.json。
+
+    计算唯一 owner = industry_price_brief.py（23:30 链第 4g 步产出状态 JSON）；
+    本行只做展示接线，文件缺失/解析失败 → N/A 不阻断晨报。零交易权。
+    """
+    p = r"D:\zcodesj\data\conch_gate_status_latest.json"
+    try:
+        with open(p, encoding="utf-8") as f:
+            s = json.load(f)
+        if s.get("both_gates_open"):
+            head, icon = "双闸全开（海螺式环境成立）", "🟢"
+        else:
+            head, icon = "未全开（继续等待）", "🔴"
+        trigs = "、".join(s.get("triggered") or []) or "无"
+        return (f"{icon} 海螺双闸：{head} ｜ 宽度 {s.get('breadth')}%"
+                f"（阈值≥{s.get('breadth_threshold'):.0f}%，{'已过' if s.get('breadth_gate') else '未过'}）"
+                f" ｜ 产品拐点 {s.get('valid_pairs_triggered')}/{s.get('valid_pairs_total')}（{trigs}）"
+                f" ｜ 数据日 {s.get('price_date')} ｜ 更新 {s.get('updated')}")
+    except Exception as e:
+        return f"⚪ 海螺双闸：N/A({type(e).__name__}: {e}) ｜ 首次生成前属正常（23:30 链产出后自动出现）"
+
+
 def position_gate_line() -> str:
     """晨报顶部 A1 组合仓位闸门状态行(20261021 开工令: 仓位闸门状态 开启/关闭)。
 
@@ -307,6 +379,10 @@ def position_gate_line() -> str:
     westock 取数失败 → N/A 不阻断晨报。本行纯呈现, A1 执行面在 trade_executor.do_buy 内 fail-closed。
     """
     try:
+        # 2026-12-06 修复: westock_client.py 在 D:\workbuddyspace（不在 zcodesj）,
+        # 此前 sys.path 只加了 zcodesj → 本行自 20261021 上线起每天 N/A。
+        import sys as _sys
+        _sys.path.insert(0, r"D:\workbuddyspace")
         from westock_client import WeStockClient
         import trade_executor as te
         ws = WeStockClient()
@@ -363,8 +439,10 @@ def main() -> int:
 
     md = build_md(date_str, last, cls_items, sig, rev, macro,
                   source=a.source, xiaoshi_brief=xiaoshi_brief, xiaoshi_items=xiaoshi_items)
-    # A1 仓位闸门状态行(20261021 开工令): 晨报顶部第一行, 取数失败 N/A 不阻断
-    md = position_gate_line() + "\n\n" + md
+    # 顶部状态行（纯呈现，取数失败 N/A 不阻断）：
+    # 1=海螺双闸（4g）；2=持仓体检（4h）；3=科技观察名单（4i）；4=A1 仓位闸门（20261021 开工令原有）
+    md = (conch_gate_line() + "\n" + holdings_line() + "\n" + watchlist_line() + "\n"
+          + position_gate_line() + "\n\n" + md)
     os.makedirs(REPORT_DIR, exist_ok=True)
     draft = os.path.join(REPORT_DIR, f"morning_brief_{date_str}_draft.md")
     with open(draft, "w", encoding="utf-8") as f:
