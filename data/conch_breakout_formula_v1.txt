@@ -1,0 +1,15 @@
+{海螺式四段结构·突破确认选股 V1（2026-12-06 冻结口径，收盘价基准）}
+{触发=上穿年线后站稳第3日（确认日收盘后选股）；实盘入场仍须：市场宽度≥40% + R37情绪闸 + executor全流程}
+{注意：本公式是筛选器不是交易系统——宽度<40%时信号一律不执行（21987入场实证：无条件突破入场负超额）}
+MA250:=MA(C,250);
+V20:=MA(V,20);
+LOW250:=LLV(C,250);
+LOW40:=LLV(C,40);
+HIGH250:=HHV(C,250);
+CROSSUP:=CROSS(C,MA250);
+VOL1:=V>=1.5*V20;
+STAND3:=EVERY(C>MA250,3);
+MATURE:=LOW250<LOW40;
+POS:=(C-LOW250)/(HIGH250-LOW250);
+SEL: REF(CROSSUP,2) AND EVERY(C>MA250,3) AND REF(VOL1,2)
+     AND MATURE AND POS<=0.7 AND C<=30;

@@ -1,7 +1,7 @@
 {
  "version": "2026-11-20",
  "data_limitations_20261115": "qfq库2010-2015年覆盖仅199-220只/年(2016起3151+), 各证伪条目2010-2015留出窗数字真实但样本极薄统计力弱, 判定以2016-2026主窗为准; 行业层资格门槛(≥10成分)使行业类研究留出窗n=0; 2026-11-15核查(qfq DISTINCT code逐年统计)确认",
- "provenance": "机器可读派生层（唯一真源=各证伪档案+PROJECT_BOUNDARY §3 已否定路线）；生成器 OPTIMIZATION_PLAN 过滤用；更新须同步档案并在 provenance 登记 | round12 FAIL 登记见 rules.M-3.round12_revival_gate(2026-09-03) | regime自适应stage-1 FAIL登记见 rules.REGIME-ADAPT-STAGE1(2026-09-04) | 排序损失stage-1观察登记见 rules.RANKLOSS-STAGE1(2026-09-04) | Kronos零样本stage-1观察登记见 rules.KRONOS-ZS-STAGE1(2026-09-04) | failure_attribution字段2026-09-05物化(主人「继续」裁决兑现; 约定+存量retro表=reports/HUATAI_AUTORESEARCH_FOLLOWUP_20260905.md§3; 18目标回填, 新证伪登记须带此字段, anchor枚举=momentum_carrier|pool_increment|ic_vs_pnl|two_ends_negative|in_sample_inflation|other) | COMBOC-CHAN-LOOKAHEAD 2026-09-06增(P2审计,主人\"全部\"点单; 真源=reports/P2_CHAN_LOOKAHEAD_AUDIT_20260906.md) | COMBOC-CHAN-LOOKAHEAD 2026-09-06推进: 修复1-2步执行+事件研究存活, 详见原档案§六 | COMBOC-CHAN-LOOKAHEAD 2026-09-06终态: 修复闭环, 组合C确认真信号(非前视幻影), 影子切v2源 | L2席位因子stage-1登记见 rules.L2-LHB-SEAT-INST-STAGE1(2026-09-09, prereg跑前冻结PREREG_LHB_SEAT_INST_RATIO_20260909; 负向假设FAIL+正向条件效应2020+观察登记) | M-2解禁排雷stage-1登记见 rules.M2-UNLOCK-FILTER(2026-09-09, prereg跑前冻结PREREG_M2_UNLOCK_FILTER_20260909; 早停FAIL=功效不足triggered仅12-18<30,方向一致挂起观察; 数据资产restricted_release_hist_em 22519行新建) | M-2解禁排雷全市场翻案PASS_CANDIDATE更新见 rules.M2-UNLOCK-FILTER(2026-09-09, prereg=PREREG_M2_UNLOCK_FULLMKT_20260909; Q5−Q1日度t=-8.46/单调4/4/系统宇宙t=-8.58; 2017-2024稳定/2025-26弱化,选股扫描层候选待主人裁决) | L2席位因子翻案立项更新见 rules.L2-LHB-SEAT-INST-STAGE1(2026-09-09, 主人裁决翻案; Stage A机制门全过+Stage B前向walk协议冻结PREREG_L2_SEAT_COND_RANK_FWALK_20260909, 首评2026-12-31) | BREAKOUT-CONFIRM-FILTER 2026-09-11登记(主人「继续」授权把8/23明文开放项从学习推进为正式prereg验证; prereg跑前冻结reports/PREREG_BREAKOUT_CONFIRM_FILTER_20260911.md; FAIL=G2增量+1.056pp但t0.83不显著+G3仅4of7年度, S1 breakout_prob p80口径反向显著负-0.261pp/t-2.22; 确认组仅占池0.6%无实用容量; L41条款措辞修订提请主人裁决) | BREAKOUT-MIDPOS 2026-09-11登记(主人「继续」×3授权推进; prereg跑前冻结; FAIL且方向显著负: mid带同带增量-0.235pp/t-16.56, 三带日聚簇全负无位置甜点, S4五分位日配对全负, 元规律「中段正」对突破族外推证伪; 突破族八口径全负收口; anchor=two_ends_negative为突破族反例特例) | BREAKOUT-PULLBACK-ENTRY 2026-09-11登记(主人「继续」×4授权, 9/9明文未测项收口; FAIL=G1回踩臂日聚簇t-2.17, 相对维度+2.656pp/t48.87/11年全正为学习资产; 突破族九口径全负交 | 2026-11-09 VP9分时波形级登记(量能条件零信息+价格条件四粒度兑现) | QLIB-ARMS-STAGE1 2026-11-17登记(主人继续令, qlib对照臂stage-1三臂全FAIL双跑md5一致, 真源=reports/QLIB_ARMS_STAGE1_20261117.md) | BEHAVIOR-NETWORK-FACTORS-STAGE1 2026-11-17登记(主人令「继续,立项」, 行为金融+网络因子族stage-1四因子全FAIL双跑md5一致, STR观察级备注, 真源=reports/BEHAVIOR_NETWORK_FACTORS_STAGE1_20261117.md) | 2026-11-28 新增 MARGIN-SURGE-POOL-FILTER-STAGE2 / INDUSTRY-LEADER-LINKAGE-STAGE1 (m7复核PASS后归档) | 2026-11-28 新增 MACRO-SECTOR-TRANSMISSION-STAGE1 (m7复核+修复版重跑对账PASS后归档) | 2026-11-28 全量归因测试登记: LOWPB-WEAK-DEFENSE-H2(证伪) / EARNBURST-WEAK-H1-OBS(观察); H3融资异动×弱市三关全过=排雷格成立(m7复核PASS, 日聚簇t=-5.13) | 2026-11-28 新增 MARGIN-WEAK-CHASE-FILTER(弱市排雷池内FAIL, m7复核: 两处口径偏差已修重跑对账PASS后归档)",
+ "provenance": "机器可读派生层（唯一真源=各证伪档案+PROJECT_BOUNDARY §3 已否定路线）；生成器 OPTIMIZATION_PLAN 过滤用；更新须同步档案并在 provenance 登记 | round12 FAIL 登记见 rules.M-3.round12_revival_gate(2026-09-03) | regime自适应stage-1 FAIL登记见 rules.REGIME-ADAPT-STAGE1(2026-09-04) | 排序损失stage-1观察登记见 rules.RANKLOSS-STAGE1(2026-09-04) | Kronos零样本stage-1观察登记见 rules.KRONOS-ZS-STAGE1(2026-09-04) | failure_attribution字段2026-09-05物化(主人「继续」裁决兑现; 约定+存量retro表=reports/HUATAI_AUTORESEARCH_FOLLOWUP_20260905.md§3; 18目标回填, 新证伪登记须带此字段, anchor枚举=momentum_carrier|pool_increment|ic_vs_pnl|two_ends_negative|in_sample_inflation|other) | COMBOC-CHAN-LOOKAHEAD 2026-09-06增(P2审计,主人\"全部\"点单; 真源=reports/P2_CHAN_LOOKAHEAD_AUDIT_20260906.md) | COMBOC-CHAN-LOOKAHEAD 2026-09-06推进: 修复1-2步执行+事件研究存活, 详见原档案§六 | COMBOC-CHAN-LOOKAHEAD 2026-09-06终态: 修复闭环, 组合C确认真信号(非前视幻影), 影子切v2源 | L2席位因子stage-1登记见 rules.L2-LHB-SEAT-INST-STAGE1(2026-09-09, prereg跑前冻结PREREG_LHB_SEAT_INST_RATIO_20260909; 负向假设FAIL+正向条件效应2020+观察登记) | M-2解禁排雷stage-1登记见 rules.M2-UNLOCK-FILTER(2026-09-09, prereg跑前冻结PREREG_M2_UNLOCK_FILTER_20260909; 早停FAIL=功效不足triggered仅12-18<30,方向一致挂起观察; 数据资产restricted_release_hist_em 22519行新建) | M-2解禁排雷全市场翻案PASS_CANDIDATE更新见 rules.M2-UNLOCK-FILTER(2026-09-09, prereg=PREREG_M2_UNLOCK_FULLMKT_20260909; Q5−Q1日度t=-8.46/单调4/4/系统宇宙t=-8.58; 2017-2024稳定/2025-26弱化,选股扫描层候选待主人裁决) | L2席位因子翻案立项更新见 rules.L2-LHB-SEAT-INST-STAGE1(2026-09-09, 主人裁决翻案; Stage A机制门全过+Stage B前向walk协议冻结PREREG_L2_SEAT_COND_RANK_FWALK_20260909, 首评2026-12-31) | BREAKOUT-CONFIRM-FILTER 2026-09-11登记(主人「继续」授权把8/23明文开放项从学习推进为正式prereg验证; prereg跑前冻结reports/PREREG_BREAKOUT_CONFIRM_FILTER_20260911.md; FAIL=G2增量+1.056pp但t0.83不显著+G3仅4of7年度, S1 breakout_prob p80口径反向显著负-0.261pp/t-2.22; 确认组仅占池0.6%无实用容量; L41条款措辞修订提请主人裁决) | BREAKOUT-MIDPOS 2026-09-11登记(主人「继续」×3授权推进; prereg跑前冻结; FAIL且方向显著负: mid带同带增量-0.235pp/t-16.56, 三带日聚簇全负无位置甜点, S4五分位日配对全负, 元规律「中段正」对突破族外推证伪; 突破族八口径全负收口; anchor=two_ends_negative为突破族反例特例) | BREAKOUT-PULLBACK-ENTRY 2026-09-11登记(主人「继续」×4授权, 9/9明文未测项收口; FAIL=G1回踩臂日聚簇t-2.17, 相对维度+2.656pp/t48.87/11年全正为学习资产; 突破族九口径全负交 | 2026-11-09 VP9分时波形级登记(量能条件零信息+价格条件四粒度兑现) | QLIB-ARMS-STAGE1 2026-11-17登记(主人继续令, qlib对照臂stage-1三臂全FAIL双跑md5一致, 真源=reports/QLIB_ARMS_STAGE1_20261117.md) | BEHAVIOR-NETWORK-FACTORS-STAGE1 2026-11-17登记(主人令「继续,立项」, 行为金融+网络因子族stage-1四因子全FAIL双跑md5一致, STR观察级备注, 真源=reports/BEHAVIOR_NETWORK_FACTORS_STAGE1_20261117.md) | 2026-11-28 新增 MARGIN-SURGE-POOL-FILTER-STAGE2 / INDUSTRY-LEADER-LINKAGE-STAGE1 (m7复核PASS后归档) | 2026-11-28 新增 MACRO-SECTOR-TRANSMISSION-STAGE1 (m7复核+修复版重跑对账PASS后归档) | 2026-11-28 全量归因测试登记: LOWPB-WEAK-DEFENSE-H2(证伪) / EARNBURST-WEAK-H1-OBS(观察); H3融资异动×弱市三关全过=排雷格成立(m7复核PASS, 日聚簇t=-5.13) | 2026-11-28 新增 MARGIN-WEAK-CHASE-FILTER(弱市排雷池内FAIL, m7复核: 两处口径偏差已修重跑对账PASS后归档) | 2026-12-05 新增 FUNNEL5-V1(五关漏斗全历史回测FAIL, S1劣于S2 -2.58pp, 双跑一致, m7复核判据对齐PASS后归档; 同日SHRINKVOL-LURK-V1同源族证伪)",
  "rules": {
   "S-1": {
    "status": "rejected_retired",
@@ -2127,6 +2127,36 @@
     "BREAKOUT-SCOUT-TRADEABLE (9/6)"
    ],
    "ban": "低位缩量潜伏族整体关闭禁复活, trial_budget=1已耗; 翻案须新指纹+新前提(如概念板块点火粒度/更严缩量定义/不同持有期), 且须引用本档案与两份同族证伪档案"
+  },
+  "FUNNEL5-V1": {
+   "status": "falsified",
+   "date": "2026-12-05",
+   "reason": "五关漏斗(底部企稳G1+放量突破G2+估值护栏G3+回踩确认G4, 源自10月实盘414只/64方法组实证提炼) 历史回测 2025-01~2026-11 93采样日: S1=2646样本 10日胜率47.54%/均值+0.53% vs S2全市场等权=325983样本 50.13%/+0.58%, S1-S2胜率-2.58pp 触发预注册不采信线(S1劣于S2)。判据完整执行(量能列存在无退化)/逐字对齐预注册禁调参/双跑字节一致。教训: 过滤器机械叠加无增量且可能负贡献; 实盘人工时机优势无法机械化复刻; 全市场等权10日50%是选股器及格线。",
+   "evidence": [
+    "data/PREREG_FUNNEL5_V1_20261205.json",
+    "reports/FUNNEL5_FALSIFIED_20261205.md",
+    ".zcode/workspace/draft-9d6c516d-11f6-4554-a58a-3b7d9d2d15dd/funnel_backtest_result.json"
+   ],
+   "related_falsified": [
+    "SHRINKVOL-LURK-V1 (2026-12-05 同日同源族, G1缩量企稳+G2突破高度同源, 立项时未查族先例=流程教训)",
+    "BOX-BREAKOUT-LOWPOS (9/4)",
+    "BREAKOUT-SCOUT-TRADEABLE (9/6)"
+   ],
+   "ban": "五关同参数冻结禁复活; 方向重开须逐关单独回测出增量贡献后仅叠加正贡献关, 并引用本档案+SHRINKVOL-LURK-V1 说明条件不同"
+  },
+  "CONCH-ENTRY-BREAKOUT-STOP8": {
+   "status": "FALSIFIED",
+   "falsified_date": "2026-12-06",
+   "reason": "海螺式突破入场(R1:250日低点成熟≥40td+位置≤0.7分位; R2:上穿年线+量≥1.5x20日均+站稳3日) + -8%硬止损：2016-2026全市场 21987个R1合格入场/2181信号日，T+120 胜率22.5%、聚类超额-4.93pp(t=-13.61)、T+250超额-9.68pp(t=-15.78)；-8%止损命中率83.4%=中位结局即止损离场；T+120涨≥50%概率仅4.2%。触发预注册判死标准(期望超额<0, PREREG_CONCH_ENTRY_BACKTEST_20261206.md)；【无止损对照臂补充】纯持有到 T+60/120/250 超额 -2.08/-2.97/-3.58pp（t=-7.36/-7.78/-5.86）亦全负 → 判死对象=入场本身（突破追涨负超额），-8%止损额外损耗约2.5pp并把胜率43.4%砍到22.5%；与主人选股硬约束#2『不追涨』一致，本回测以21987入场实证该先验",
+   "evidence": "reports/PREREG_CONCH_ENTRY_BACKTEST_20261206.md(口径冻结) + analysis/conch_entry_backtest_20261206.py + SOP四百四十三 + analysis/conch_entry_backtest_nostop_20261206.py(无止损对照)",
+   "failure_attribution": "-8%止损与突破后正常回踩(常态20-35%)结构性冲突：83%入场在回调中被止损；R1条件仅+0.5pp增量(合格臂-4.93pp vs 对照臂-5.45pp)；与S-5止损十年回测/退出规则回测(四百二十九)同机制；边界=无再入场口径、成本未计、全时段未过滤宽度(宽度≥40%过滤后的条件胜率是未验证新假设)"
+  },
+  "FORECAST-PREGAIN50-NOSTOP60": {
+   "status": "MARGINAL_PASS",
+   "verified_date": "2026-12-06",
+   "reason": "业绩预告预增≥50%公告次交易日收盘入场、无止损持有 T+60：聚类超额 +1.21pp (t=+2.56) 达冻结标准(t≥2且>0)；T+120 +0.79pp(t=1.28)未达标；带-8%止损臂全负(-1.58~-6.20pp)判死。综合=微弱短周期边际信号：不足独立入场，可作观察名单业绩确认排序因子（预增≥50%优先）。",
+   "evidence": "reports/PREREG_BREADTH_COND_AND_FORECAST_20261206.md(回测二冻结) + analysis/forecast_signal_backtest_20261206.py + reports/FORECAST_SIGNAL_BACKTEST_20261206.md + SOP四百四十六",
+   "failure_attribution": "样本止2026-04（预告采集器已死）；成本未计；单一阈值(≥50%)未测变体（防多重检验）"
   }
  },
  "retired_strategies": [
