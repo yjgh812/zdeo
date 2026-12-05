@@ -126,12 +126,14 @@ def main():
     rows = []
     for c in codes:
         shrink_flag = bool(shrink_ok.iloc[T][c]) if shrink_ok is not None and c in shrink_ok.columns else None
+        _r_val = amt_ratio.iloc[T][c] if c in amt_ratio.columns else None
         rows.append(dict(code=c, name=str(nmap.get(c, "")),
                          现价=round(float(cur[c]), 2),
                          距250日低点=round((float(cur[c]) / float(lo250_s[c]) - 1) * 100, 1),
                          分位250=round(float(pos_T[c]), 2),
                          距年线=round((float(ma250.iloc[T][c]) / float(cur[c]) - 1) * 100, 1),
-                         缩量合格=shrink_flag))
+                         缩量合格=shrink_flag,
+                         缩量比=round(float(_r_val), 2) if _r_val is not None and pd.notna(_r_val) else None))
     dfb = pd.DataFrame(rows).sort_values(["缩量合格", "分位250"], ascending=[False, True])
     n_shrink = int(dfb["缩量合格"].fillna(False).sum()) if "缩量合格" in dfb.columns else 0
     log("底部区域成熟（全市场）：%d 只 ｜ 缩量合格 %d 只" % (len(dfb), n_shrink))
@@ -190,6 +192,7 @@ def main():
         n_shrink_ok=n_shrink,
         bottom_codes=[c["code"] for c in rows],
         bottom_sample=dfb.head(40).to_dict("records"),
+        bottom_all=dfb.to_dict("records"),
         n_r2_signals=len(sigs),
         r2_signals=sigs,
         newly_bottom=[dict(code=c, name=nmap.get(c, "")) for c in (newly or [])][:30],

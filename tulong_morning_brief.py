@@ -372,6 +372,27 @@ def conch_gate_line() -> str:
         return f"⚪ 海螺双闸：N/A({type(e).__name__}: {e}) ｜ 首次生成前属正常（23:30 链产出后自动出现）"
 
 
+def candidate_line() -> str:
+    """候选榜单一行（2026-12-06 接入）：读 data/candidate_rank_latest.json。
+
+    计算唯一 owner = candidate_rank_daily.py（夜链 4k 步）；本行只做展示，失败 → N/A 不阻断。
+    榜单≠买入信号：介入=宽度≥40%环境窗口内由主人裁决（五步管线第④步）。
+    """
+    p = r"D:\zcodesj\data\candidate_rank_latest.json"
+    try:
+        with open(p, encoding="utf-8") as f:
+            s = json.load(f)
+        top = s.get("top20") or []
+        if not top:
+            return f"⚪ 候选榜单：空池（{s.get('note','')}） ｜ 数据日 {s.get('price_date')}"
+        head = "、".join("%s(%s)" % (x.get("name", ""), x.get("code", "")) for x in top[:5])
+        nfc = s.get("n_forecast_mark") or 0
+        return (f"📋 候选榜单：池{s.get('n_pool')}→排序域{s.get('n_universe')}，Top20"
+                f"（预增标记{nfc}） ｜ 前五：{head} ｜ 数据日 {s.get('price_date')}")
+    except Exception as e:
+        return f"⚪ 候选榜单：N/A({type(e).__name__}) ｜ 夜链 4k 产出后自动出现"
+
+
 def position_gate_line() -> str:
     """晨报顶部 A1 组合仓位闸门状态行(20261021 开工令: 仓位闸门状态 开启/关闭)。
 
@@ -442,7 +463,7 @@ def main() -> int:
     # 顶部状态行（纯呈现，取数失败 N/A 不阻断）：
     # 1=海螺双闸（4g）；2=持仓体检（4h）；3=科技观察名单（4i）；4=A1 仓位闸门（20261021 开工令原有）
     md = (conch_gate_line() + "\n" + holdings_line() + "\n" + watchlist_line() + "\n"
-          + position_gate_line() + "\n\n" + md)
+          + candidate_line() + "\n" + position_gate_line() + "\n\n" + md)
     os.makedirs(REPORT_DIR, exist_ok=True)
     draft = os.path.join(REPORT_DIR, f"morning_brief_{date_str}_draft.md")
     with open(draft, "w", encoding="utf-8") as f:

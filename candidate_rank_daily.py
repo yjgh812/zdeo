@@ -1,0 +1,175 @@
+# -*- coding: utf-8 -*-
+"""candidate_rank_daily.py -- 每日候选榜单（零交易权，失败不阻断）。
+
+管线: 4j 全市场成熟底部池 → 缩量合格子集 → PIT 排序层 → Top20 落盘 + 前向台账。
+因子全部为本地已验证排序证据: 缩量V2(+1.96pp t=+4.62) / 行业内相对低PB(+3.22pp t=4.55) /
+利润改善(+0.88pp t=7.56) / 预告确认(+1.21pp T+60, 数据止2026-04仅作标记列)。
+排序 = 三因子 pct-rank 等权均值（透明不拍权重）；排雷 = 现价>30 剔除（铁律3）。
+前向台账 jsonl 记录上榜价，未来 T+60/120 结算 = 防过拟合的前向证据链。
+"""
+import json, os, sqlite3, sys, time, traceback
+import numpy as np
+import pandas as pd
+
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+MAIN = r"D:\workbuddyspace\factor_engine\data\dragon_quant.db"
+SCAN = r"D:\zcodesj\data\market_bottom_scan_latest.json"
+IND = r"D:\zcodesj\data\industry_group_map_snapshot.db"
+FDB = r"D:\workbuddyspace\databases\fundamental_data.db"
+OUT = r"D:\zcodesj\data\candidate_rank_latest.json"
+LEDGER = r"D:\zcodesj\data\candidate_rank_ledger.jsonl"
+PRICE_CAP = 30.0
+TOP_N = 20
+
+
+def log(m):
+    print("[%s] %s" % (time.strftime("%F %H:%M:%S"), m), flush=True)
+
+
+def main():
+    scan = json.load(open(SCAN, encoding="utf-8"))
+    pdate = str(scan.get("price_date") or "")
+    pool = [r for r in scan.get("bottom_all", []) if r.get("缩量合格") is True]
+    if not pool:
+        log("池空（4j 无缩量合格底）→ 空榜单")
+        status = dict(updated=time.strftime("%Y-%m-%d %H:%M"), price_date=pdate,
+                      n_universe=0, top20=[], note="池空")
+        json.dump(status, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        return 0
+
+    codes = [r["code"] for r in pool]
+    cset = set(codes)
+
+    con = sqlite3.connect(f"file:{MAIN}?mode=ro", uri=True)
+    rawpx = {}
+    for i in range(0, len(codes), 400):
+        ch = codes[i:i + 400]
+        q = "?" * len(ch)
+        rows_ = con.execute("SELECT code, close FROM stock_daily_raw WHERE date=(SELECT MAX(date) FROM stock_daily_raw) "
+                            "AND code IN (%s)" % ",".join(q), ch).fetchall()
+        for c, px in rows_:
+            rawpx[c] = float(px)
+    fin = pd.read_sql("SELECT code, report_date, pit_avail_date, bps, profit_growth FROM stock_financial "
+                      "WHERE pit_avail_date<=20261206", con)
+    con.close()
+
+    con = sqlite3.connect(f"file:{IND}?mode=ro", uri=True)
+    ind = dict(con.execute("SELECT code, l1 FROM l1_member").fetchall())
+    con.close()
+
+    fmark = {}
+    try:
+        import datetime as _dt
+        cutoff = (_dt.date.today() - _dt.timedelta(days=180)).strftime("%Y%m%d")
+        con = sqlite3.connect(f"file:{FDB}?mode=ro", uri=True)
+        f = pd.read_sql("SELECT ts_code, type, p_change_max, ann_date FROM forecast "
+                        "WHERE type IN ('预增','略增','扭亏') AND ann_date>=?", con, params=(cutoff,))
+        con.close()
+        log("预告标记窗口: ann_date>=%s (数据止2026-04, 陈旧预告不标记)" % cutoff)
+        for _, r in f.iterrows():
+            c = str(r.ts_code)[:6]
+            if c in cset and (c not in fmark or (r.p_change_max or 0) > fmark[c][0]):
+                fmark[c] = (float(r.p_change_max or 0), str(r.type))
+    except Exception as e:
+        log("预告表不可用(%s) → 标记列空" % str(e)[:50])
+
+    recs = []
+    for r in pool:
+        c = r["code"]
+        px = rawpx.get(c)
+        if px is None or px > PRICE_CAP:
+            continue
+        recs.append(dict(code=c, name=r["name"], 现价=px, 行业=ind.get(c, ""),
+                         缩量比=r.get("缩量比"), 分位250=r.get("分位250")))
+
+    # PIT 两期利润增速与最新 bps（逐票小循环）
+    fin["code"] = fin["code"].astype(str).str.zfill(6)
+    g = fin.sort_values(["code", "pit_avail_date"]).groupby("code")
+    last = g.tail(1).set_index("code")
+    prev = g.tail(2).groupby("code").head(1).set_index("code")
+
+    base = []
+    for r in recs:
+        c = r["code"]
+        bps = last.bps.get(c)
+        if bps is None or not pd.notna(bps) or bps <= 0:
+            continue
+        pb = r["现价"] / float(bps)
+        pg_l = last.profit_growth.get(c)
+        pg_p = prev.profit_growth.get(c) if c in prev.index else np.nan
+        imp = (float(pg_l) - float(pg_p)) if pd.notna(pg_l) and pd.notna(pg_p) else np.nan
+        imp = float(np.clip(imp, -100, 100)) if pd.notna(imp) else np.nan
+        base.append(dict(r, PB=round(pb, 2), 利润增速=round(float(pg_l), 1) if pd.notna(pg_l) else None,
+                         改善=round(imp, 1) if pd.notna(imp) else None,
+                         预增标记=fmark.get(c)))
+
+    df = pd.DataFrame(base)
+    if df.empty:
+        log("排序层空（缺 PIT bps）→ 空榜单")
+        json.dump(dict(updated=time.strftime("%Y-%m-%d %H:%M"), price_date=pdate,
+                       n_universe=0, top20=[], note="缺PIT"), open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        return 0
+
+    # 行业内 PB 分位
+    df["_pbpct"] = df.groupby("行业")["PB"].rank(pct=True)
+    df.loc[df["行业"] == "", "_pbpct"] = np.nan
+
+    def pr(s, higher_better):
+        return 1 - s.rank(pct=True, ascending=not higher_better)
+
+    df["_r1"] = pr(df["缩量比"].astype(float), higher_better=False)   # 越缩量越好
+    df["_r2"] = pr(df["_pbpct"], higher_better=False)                 # 行业内 PB 分位越低越好
+    df["_r3"] = pr(df["改善"].astype(float), higher_better=True)      # 改善越大越好
+    df["score"] = df[["_r1", "_r2", "_r3"]].mean(axis=1, skipna=True)
+    df = df.sort_values("score", ascending=False)
+    top = df.head(TOP_N)
+
+    items = []
+    for k, (_, r) in enumerate(top.iterrows(), 1):
+        items.append(dict(rank=k, code=r["code"], name=r["name"], 现价=r["现价"], 行业=r["行业"],
+                          缩量比=r["缩量比"], 行业内PB分位=round(float(r["_pbpct"]), 2) if pd.notna(r["_pbpct"]) else None,
+                          利润增速=r["利润增速"], 利润改善=r["改善"], 预增标记=r["预增标记"],
+                          score=round(float(r["score"]), 3)))
+
+    status = dict(updated=time.strftime("%Y-%m-%d %H:%M"), price_date=pdate,
+                  n_pool=len(pool), n_universe=len(df),
+                  n_ind_lowpb=int((df["_pbpct"] <= 0.3).sum()),
+                  n_profit_improve=int((df["改善"] > 0).sum()),
+                  n_forecast_mark=int(df["预增标记"].notna().sum()),
+                  top20=items)
+    with open(OUT, "w", encoding="utf-8") as fo:
+        json.dump(status, fo, ensure_ascii=False, indent=2)
+    _last_d = None
+    if os.path.exists(LEDGER):
+        try:
+            with open(LEDGER, encoding="utf-8") as fl:
+                _lines = [x for x in fl if x.strip()]
+            if _lines:
+                _last_d = json.loads(_lines[-1]).get("date")
+        except Exception:
+            pass
+    if _last_d == pdate:
+        log("台账已有 %s 行（幂等跳过追加）" % pdate)
+    else:
+        with open(LEDGER, "a", encoding="utf-8") as fo:
+            fo.write(json.dumps(dict(date=pdate, updated=status["updated"],
+                                     top20=[dict(code=i["code"], name=i["name"], price=i["现价"]) for i in items]),
+                                ensure_ascii=False) + "\n")
+    log("候选榜: 池%d → 排序域%d → Top20 落盘 (%s)" % (len(pool), len(df), OUT))
+    for i in items[:5]:
+        log("  #%d %s(%s) %s 缩量%s 低PB分位%s 改善%s" % (i["rank"], i["name"], i["code"], i["行业"],
+                                                       i["缩量比"], i["行业内PB分位"], i["利润改善"]))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception:
+        traceback.print_exc()
+        sys.exit(1)
