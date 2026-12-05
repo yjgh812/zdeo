@@ -51,6 +51,13 @@
    "window_trading_days": 756,
    "source": "PREREG_CYCLE_PBV1_SHADOW_20261205 ACTIVE; 窗口=36个**前瞻**月度cohort(约756交易日/3年), 激活日前的一切记录标记retro不计入",
    "note": "裁决口径=前瞻cohort数非交易日数, 756为近似; 中途读数不作裁决; 未接线(四臂A/B证不改进生产), 本影子仅决定未来是否值得再谈"
+  },
+  {
+   "name": "candidate_rank_fwd",
+   "desc": "候选榜单前向结算判定(36cohort终审,12期中期评审; PREREG_CANDIDATE_RANK_VERDICT_20261206)",
+   "activated": "2026-12-06",
+   "window_cohorts": 36,
+   "source": "PREREG_CANDIDATE_RANK_VERDICT_20261206 ACTIVE"
   }
  ]
 }
