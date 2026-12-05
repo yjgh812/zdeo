@@ -199,6 +199,30 @@
    "rc": "-1073741510",
    "date": "2026/10/16 23:16:32",
    "reason": "23:16:32成批任务终止/拒跑事件(他会话注册WestockGuardIntraday同秒,疑似schtasks注册操作扰动任务宿主;与备份终止同事件);各任务均已由次日节律自愈或20261017凌晨手动补齐(direction_census md已补,探针OK);周末health面清洁登记,下周一节律自证"
+  },
+  {
+   "task": "PendingAging_1545",
+   "rc": "4",
+   "date": "2026/12/4 15:45:00",
+   "reason": "假失败: 日志DONE+toast OK+报告pending_aging_20261204.md在位(rc=4为业务计数语义); SOP四百五十三triage"
+  },
+  {
+   "task": "HorizonExit_1445",
+   "rc": "2",
+   "date": "2026/12/5 14:45:01",
+   "reason": "假失败: 周六非交易时段fail-closed正确拒绝--execute(执行链守卫正常工作,日志留痕); SOP四百五十三triage"
+  },
+  {
+   "task": "ArtifactFreshness_SUN2030",
+   "rc": "1",
+   "date": "2026/11/30 9:26:04",
+   "reason": "真发现已triage: NewsSentiment_1535影子台账停更12天且任务已从调度表消失(探针盯已删任务); NewsSentiment清理待主人批, 先登记防疲劳; SOP四百五十三"
+  },
+  {
+   "task": "PITFundBackfill_Mon0610",
+   "rc": "-2147020576",
+   "date": "2026/11/30 9:26:04",
+   "reason": "周一06:10睡眠错过后补跑被拒(0x800710E0); 已手工补跑成功(填3行,幂等fill-nulls-only); SOP四百五十三triage"
   }
  ]
 }
