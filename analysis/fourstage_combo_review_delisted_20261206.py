@@ -156,11 +156,12 @@ def run_arm(cond_T, name):
             e_all = np.array(ex[ver][h], dtype=float)
             m = ~np.isnan(e_all)
             e = e_all[m]
+            _mm = np.array(meta, dtype=object)[:len(e_all)][m]
             if len(e) < 20:
                 rows.append(dict(臂=name, 版本=ver, 期限="%dd" % h, n=len(e), 超额中位=None, t=None, 胜率=None, 备注="样本<20"))
                 continue
             dm = {}
-            for k, d1 in enumerate(meta[:len(e_all)][m]):
+            for k, d1 in enumerate(_mm):
                 dm.setdefault(d1, []).append(e[k])
             ds = pd.Series({k: np.mean(v) for k, v in dm.items()}).sort_index()
             lag = max(1, min(6, len(ds) // 3))
