@@ -49,6 +49,9 @@ def main():
                     "OR code LIKE '60%')", con)
     con.close()
     con = sqlite3.connect(f"file:{MAIN}?mode=ro", uri=True)
+    raw_amt = pd.read_sql("SELECT date, code, amount FROM stock_daily_raw "
+                          "WHERE date>='20150101' AND (code LIKE '00%' OR code LIKE '30%' "
+                          "OR code LIKE '60%')", con)
     info = pd.read_sql("SELECT code, name FROM stock_info", con)
     con.close()
     con = sqlite3.connect(f"file:{ST_DB}?mode=ro", uri=True)
@@ -58,6 +61,9 @@ def main():
     q["date"] = q["date"].astype(str)
     q["code"] = q["code"].astype(str).str.zfill(6)
     q = q[q.close > 0].drop_duplicates(["code", "date"]).sort_values(["code", "date"])
+    raw_amt["date"] = raw_amt["date"].astype(str)
+    raw_amt["code"] = raw_amt["code"].astype(str).str.zfill(6)
+    raw_amt = raw_amt[raw_amt["amount"] > 0].drop_duplicates(["code", "date"]).sort_values(["code", "date"])
     stset = set(zip(st.code.astype(str).str.zfill(6), st.date.astype(str)))
     nmap = dict(zip(info.code.astype(str).str.zfill(6), info.name))
     dates = sorted(q.date.unique())
@@ -66,8 +72,10 @@ def main():
 
     pv = q.pivot_table(index="date", columns="code", values="close", aggfunc="last").astype("float32")
     vv = q.pivot_table(index="date", columns="code", values="volume", aggfunc="last").astype("float32")
+    am = raw_amt.pivot_table(index="date", columns="code", values="amount", aggfunc="last").astype("float32")
     pv = pv.reindex(dates)
     vv = vv.reindex(dates)
+    am = am.reindex(index=pv.index, columns=pv.columns)
     log("矩阵 %s" % (pv.shape,))
 
     ma250 = pv.rolling(250, min_periods=250).mean()
@@ -78,6 +86,13 @@ def main():
     pos250 = (pv - min250) / (max250 - min250)
     below_ma = pv < ma250
     bottom_now = mature & below_ma & (pos250 <= 0.7) & (pos250.notna())
+
+    # 缩量标记（2026-12-06 预注册采纳：底部成熟∧缩量(ratio≤0.8) 前瞻超额显著优于不缩量，
+    # 证据 = bottom_shrink_volume_test_20261206 组内差 r120 +1.96pp t=+4.62）
+    am20 = am.rolling(20, min_periods=20).mean()
+    am250m = am.rolling(250, min_periods=250).mean()
+    amt_ratio = am20 / am250m
+    shrink_ok = (amt_ratio <= 0.8) & amt_ratio.notna()
 
     # R2 信号：上穿年线 + 量能 + 站稳3日（确认在 T+2；只报近 5 个交易日内确认的）
     above = (pv > ma250).where(ma250.notna(), False)
@@ -110,13 +125,16 @@ def main():
 
     rows = []
     for c in codes:
+        shrink_flag = bool(shrink_ok.iloc[T][c]) if shrink_ok is not None and c in shrink_ok.columns else None
         rows.append(dict(code=c, name=str(nmap.get(c, "")),
                          现价=round(float(cur[c]), 2),
                          距250日低点=round((float(cur[c]) / float(lo250_s[c]) - 1) * 100, 1),
                          分位250=round(float(pos_T[c]), 2),
-                         距年线=round((float(ma250.iloc[T][c]) / float(cur[c]) - 1) * 100, 1)))
-    dfb = pd.DataFrame(rows).sort_values("分位250")
-    log("底部区域成熟（全市场）：%d 只" % len(dfb))
+                         距年线=round((float(ma250.iloc[T][c]) / float(cur[c]) - 1) * 100, 1),
+                         缩量合格=shrink_flag))
+    dfb = pd.DataFrame(rows).sort_values(["缩量合格", "分位250"], ascending=[False, True])
+    n_shrink = int(dfb["缩量合格"].fillna(False).sum()) if "缩量合格" in dfb.columns else 0
+    log("底部区域成熟（全市场）：%d 只 ｜ 缩量合格 %d 只" % (len(dfb), n_shrink))
 
     # R2 信号（近5个交易日确认的，全市场）
     sigs = []
@@ -164,10 +182,12 @@ def main():
     if prev_set is not None:
         newly = sorted(set(c["code"] for c in rows) - prev_set)
 
+    n_shrink = int(dfb["缩量合格"].fillna(False).sum()) if "缩量合格" in dfb.columns else 0
     status = dict(
         updated=time.strftime("%Y-%m-%d %H:%M"),
         price_date=latest,
         n_bottom=len(dfb),
+        n_shrink_ok=n_shrink,
         bottom_codes=[c["code"] for c in rows],
         bottom_sample=dfb.head(40).to_dict("records"),
         n_r2_signals=len(sigs),

@@ -2157,6 +2157,13 @@
    "reason": "业绩预告预增≥50%公告次交易日收盘入场、无止损持有 T+60：聚类超额 +1.21pp (t=+2.56) 达冻结标准(t≥2且>0)；T+120 +0.79pp(t=1.28)未达标；带-8%止损臂全负(-1.58~-6.20pp)判死。综合=微弱短周期边际信号：不足独立入场，可作观察名单业绩确认排序因子（预增≥50%优先）。",
    "evidence": "reports/PREREG_BREADTH_COND_AND_FORECAST_20261206.md(回测二冻结) + analysis/forecast_signal_backtest_20261206.py + reports/FORECAST_SIGNAL_BACKTEST_20261206.md + SOP四百四十六",
    "failure_attribution": "样本止2026-04（预告采集器已死）；成本未计；单一阈值(≥50%)未测变体（防多重检验）"
+  },
+  "BOTTOM-SHRINK-RATIO08": {
+   "status": "PASS_ADOPTED_V2",
+   "verified_date": "2026-12-06",
+   "reason": "底部成熟(R1)状态内，成交额缩量(20日均额/250日均额≤0.8)前瞻超额显著优于不缩量组：同月配对差 r60 +1.63pp(t=+5.58)/r120 +1.96pp(t=+4.62)/r250 +3.31pp(t=+5.24)，胜月69-73%；预注册 PREREG_BOTTOM_SHRINK_VOLUME_20261206.md 冻结标准达成 → 采纳进标准V2。反向变体(20%分位口径 缩量乙)为负(-0.27~-0.74pp)不采纳。",
+   "evidence": "analysis/bottom_shrink_volume_test_20261206.py(111368个月度截面) + reports/PREREG_BOTTOM_SHRINK_VOLUME_20261206.md + SOP四百四十八",
+   "failure_attribution": "样本内单次检验；已接入 market_bottom_scan_daily.py 缩量合格标记列；乙口径(分位)与甲口径(比值)仅甲采纳"
   }
  },
  "retired_strategies": [
