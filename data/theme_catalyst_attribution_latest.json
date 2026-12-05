@@ -1,0 +1,6313 @@
+{
+ "meta": {
+  "date": "20261203",
+  "pool_n": 88,
+  "pool_source": "input合同件 theme_roles_input_20261203.json",
+  "news_window": "20261202 15:00 → 20261203 23:59",
+  "news_total": 39,
+  "news_levels": {
+   "B": 39
+  },
+  "generated_at": "2026-12-05 13:14:05",
+  "note": "描述性归因证据非交易信号; 词面命中≠因果; 新闻档案 2026-10-11 起 forward-only, 更早交易日新闻黑箱如实缺; 零交易权不接闸门"
+ },
+ "chains": [
+  {
+   "members": [
+    {
+     "ticker": "000158",
+     "name": "常山北明",
+     "continue_day_cnt": 6,
+     "limit_up_reason": "IT服务Ⅱ",
+     "seal_money": 668181062.0,
+     "limit_up_time": "092500",
+     "is_st": false,
+     "last_price": 22.36
+    },
+    {
+     "ticker": "002065",
+     "name": "东华软件",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "IT服务Ⅱ",
+     "seal_money": 175445478.0,
+     "limit_up_time": "093121",
+     "is_st": false,
+     "last_price": 7.38
+    },
+    {
+     "ticker": "002232",
+     "name": "启明信息",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "IT服务Ⅱ",
+     "seal_money": 34462683.0,
+     "limit_up_time": "093206",
+     "is_st": false,
+     "last_price": 14.23
+    },
+    {
+     "ticker": "002642",
+     "name": "荣联科技",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "IT服务Ⅱ",
+     "seal_money": 245931210.0,
+     "limit_up_time": "093221",
+     "is_st": false,
+     "last_price": 12.6
+    },
+    {
+     "ticker": "301208",
+     "name": "中亦科技",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "IT服务Ⅱ",
+     "seal_money": 4623197.0,
+     "limit_up_time": "111827",
+     "is_st": false,
+     "last_price": 32.11
+    },
+    {
+     "ticker": "000555",
+     "name": "神州信息",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "IT服务Ⅱ",
+     "seal_money": 104702159.0,
+     "limit_up_time": "112327",
+     "is_st": false,
+     "last_price": 10.73
+    }
+   ],
+   "shared_words": [
+    "IT服务Ⅱ"
+   ],
+   "chain_id": 1,
+   "catalysts": [
+    {
+     "id": 2551449,
+     "dt": "2026-12-03 09:27",
+     "level": "B",
+     "title": "竞价看龙头",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "东华软件",
+      "启明信息",
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551642,
+     "dt": "2026-12-03 11:48",
+     "level": "B",
+     "title": "12月3日午间涨停分析",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明",
+      "荣联科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158",
+      "002642"
+     ]
+    }
+   ],
+   "catalyst_score": 3.0,
+   "news_side_theme_labels": [],
+   "verdict": "催化明确(直接3+关键词0)",
+   "industry_words": [
+    "IT服务Ⅱ"
+   ],
+   "chain_name": "DeepSeek概念股",
+   "theme_kws": [
+    "DeepSeek概念股"
+   ],
+   "theme_source": "概念表(截至2026-11-06快照)",
+   "news_labels_top": [],
+   "shared_concepts": [
+    "DeepSeek概念股",
+    "云计算",
+    "人工智能"
+   ],
+   "fire_order": [
+    "常山北明 6板(首封09:25)",
+    "东华软件 2板(首封09:31)",
+    "启明信息 1板(首封09:32)",
+    "荣联科技 2板(首封09:32)",
+    "中亦科技 1板(首封11:18)",
+    "神州信息 1板(首封11:23)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 5,
+    "earliest": "2026-11-27 09:40",
+    "earliest_title": "华为算力概念反复走强 拓维信息2连板"
+   },
+   "lhb_timeline": {
+    "002642": [
+     [
+      "2026-11-25",
+      5660.0
+     ],
+     [
+      "2026-12-01",
+      -9501.0
+     ],
+     [
+      "2026-12-02",
+      -1523.0
+     ]
+    ],
+    "002232": [],
+    "301208": [
+     [
+      "2026-12-03",
+      8965.0
+     ]
+    ],
+    "002065": [
+     [
+      "2026-12-03",
+      13041.0
+     ]
+    ],
+    "000555": [],
+    "000158": [
+     [
+      "2026-11-30",
+      31887.0
+     ],
+     [
+      "2026-12-02",
+      9237.0
+     ],
+     [
+      "2026-12-03",
+      57394.0
+     ]
+    ]
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "600470",
+     "name": "六国化工",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "农化制品",
+     "seal_money": 23274367.0,
+     "limit_up_time": "093135",
+     "is_st": false,
+     "last_price": 4.76
+    },
+    {
+     "ticker": "003042",
+     "name": "中农联合",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "农化制品",
+     "seal_money": 14293149.0,
+     "limit_up_time": "095539",
+     "is_st": false,
+     "last_price": 12.68
+    },
+    {
+     "ticker": "000525",
+     "name": "红太阳",
+     "continue_day_cnt": 3,
+     "limit_up_reason": "农化制品",
+     "seal_money": 80005855.0,
+     "limit_up_time": "095721",
+     "is_st": false,
+     "last_price": 5.7
+    }
+   ],
+   "shared_words": [
+    "农化制品"
+   ],
+   "chain_id": 2,
+   "catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "红太阳"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000525"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "红太阳"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "catalyst_score": 2.0,
+   "news_side_theme_labels": [
+    "化工"
+   ],
+   "verdict": "催化明确(直接2+关键词0)",
+   "industry_words": [
+    "农化制品"
+   ],
+   "chain_name": "乡村振兴",
+   "theme_kws": [
+    "乡村振兴"
+   ],
+   "theme_source": "概念表(截至2026-11-06快照)",
+   "news_labels_top": [],
+   "shared_concepts": [
+    "乡村振兴",
+    "政府控股",
+    "农药概念"
+   ],
+   "fire_order": [
+    "六国化工 1板(首封09:31)",
+    "中农联合 1板(首封09:55)",
+    "红太阳 3板(首封09:57)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 2,
+    "earliest": "2026-12-03 10:01",
+    "earliest_title": "化工板块持续走高 十余只成分股涨停"
+   },
+   "lhb_timeline": {
+    "000525": [
+     [
+      "2026-12-02",
+      9631.0
+     ]
+    ],
+    "003042": [],
+    "600470": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "002767",
+     "name": "先锋电子",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "通用设备",
+     "seal_money": 335266844.0,
+     "limit_up_time": "093151",
+     "is_st": false,
+     "last_price": 16.42
+    },
+    {
+     "ticker": "002131",
+     "name": "利欧股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "通用设备",
+     "seal_money": 320161600.0,
+     "limit_up_time": "093733",
+     "is_st": false,
+     "last_price": 4.4
+    },
+    {
+     "ticker": "002046",
+     "name": "国机精工",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "通用设备",
+     "seal_money": 80790103.0,
+     "limit_up_time": "093903",
+     "is_st": false,
+     "last_price": 38.94
+    },
+    {
+     "ticker": "301311",
+     "name": "昆船智能",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "通用设备",
+     "seal_money": 56001810.0,
+     "limit_up_time": "111233",
+     "is_st": false,
+     "last_price": 18.48
+    }
+   ],
+   "shared_words": [
+    "通用设备"
+   ],
+   "chain_id": 3,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "通用设备"
+   ],
+   "chain_name": "华为概念",
+   "theme_kws": [
+    "华为概念"
+   ],
+   "theme_source": "概念表(截至2026-11-06快照)",
+   "news_labels_top": [],
+   "shared_concepts": [
+    "华为概念",
+    "机器人概念",
+    "芯片概念"
+   ],
+   "fire_order": [
+    "先锋电子 2板(首封09:31)",
+    "利欧股份 1板(首封09:37)",
+    "国机精工 1板(首封09:39)",
+    "昆船智能 1板(首封11:12)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "301311": [
+     [
+      "2026-12-03",
+      885.0
+     ]
+    ],
+    "002046": [],
+    "002767": [
+     [
+      "2026-12-03",
+      478.0
+     ]
+    ],
+    "002131": [
+     [
+      "2026-12-03",
+      47421.0
+     ]
+    ]
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "002104",
+     "name": "恒宝股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "通信设备",
+     "seal_money": 99428541.0,
+     "limit_up_time": "140000",
+     "is_st": false,
+     "last_price": 9.47
+    },
+    {
+     "ticker": "003040",
+     "name": "楚天龙",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "通信设备",
+     "seal_money": 45718654.0,
+     "limit_up_time": "140300",
+     "is_st": false,
+     "last_price": 13.66
+    },
+    {
+     "ticker": "002017",
+     "name": "东信和平",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "通信设备",
+     "seal_money": 61169767.0,
+     "limit_up_time": "141251",
+     "is_st": false,
+     "last_price": 13.01
+    },
+    {
+     "ticker": "688027",
+     "name": "国盾量子",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "通信设备",
+     "seal_money": 143109180.0,
+     "limit_up_time": "141752",
+     "is_st": false,
+     "last_price": 413.06
+    },
+    {
+     "ticker": "600198",
+     "name": "大唐电信",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "通信设备",
+     "seal_money": 74605440.0,
+     "limit_up_time": "141940",
+     "is_st": false,
+     "last_price": 7.28
+    }
+   ],
+   "shared_words": [
+    "通信设备"
+   ],
+   "chain_id": 4,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "通信设备"
+   ],
+   "chain_name": "量子通信",
+   "theme_kws": [
+    "量子通信"
+   ],
+   "theme_source": "概念表(截至2026-11-06快照)",
+   "news_labels_top": [],
+   "shared_concepts": [
+    "量子通信",
+    "数据安全",
+    "物联网"
+   ],
+   "fire_order": [
+    "恒宝股份 1板(首封14:00)",
+    "楚天龙 1板(首封14:03)",
+    "东信和平 1板(首封14:12)",
+    "国盾量子 1板(首封14:17)",
+    "大唐电信 2板(首封14:19)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "688027": [
+     [
+      "2026-12-03",
+      843.0
+     ],
+     [
+      "2026-12-03",
+      -12999.0
+     ]
+    ],
+    "002104": [],
+    "600198": [
+     [
+      "2026-12-03",
+      4643.0
+     ]
+    ],
+    "002017": [],
+    "003040": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "603232",
+     "name": "格尔软件",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "软件开发",
+     "seal_money": 72322509.0,
+     "limit_up_time": "093050",
+     "is_st": false,
+     "last_price": 17.61
+    },
+    {
+     "ticker": "003007",
+     "name": "直真科技",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "软件开发",
+     "seal_money": 14127946.0,
+     "limit_up_time": "104718",
+     "is_st": false,
+     "last_price": 40.7
+    },
+    {
+     "ticker": "003029",
+     "name": "吉大正元",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "软件开发",
+     "seal_money": 30413450.0,
+     "limit_up_time": "130021",
+     "is_st": false,
+     "last_price": 20.49
+    },
+    {
+     "ticker": "300520",
+     "name": "科大国创",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "软件开发",
+     "seal_money": 148383512.0,
+     "limit_up_time": "130124",
+     "is_st": false,
+     "last_price": 25.79
+    },
+    {
+     "ticker": "301153",
+     "name": "中科江南",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "软件开发",
+     "seal_money": 30592584.0,
+     "limit_up_time": "135918",
+     "is_st": false,
+     "last_price": 20.71
+    },
+    {
+     "ticker": "688651",
+     "name": "盛邦安全",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "软件开发",
+     "seal_money": 56217003.0,
+     "limit_up_time": "140650",
+     "is_st": false,
+     "last_price": 25.04
+    },
+    {
+     "ticker": "688030",
+     "name": "山石网科",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "软件开发",
+     "seal_money": 14922518.0,
+     "limit_up_time": "141138",
+     "is_st": false,
+     "last_price": 20.4
+    },
+    {
+     "ticker": "688171",
+     "name": "纬德信息",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "软件开发",
+     "seal_money": 19486956.0,
+     "limit_up_time": "143956",
+     "is_st": false,
+     "last_price": 25.06
+    }
+   ],
+   "shared_words": [
+    "软件开发"
+   ],
+   "chain_id": 5,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "软件开发"
+   ],
+   "chain_name": "信创",
+   "theme_kws": [
+    "信创"
+   ],
+   "theme_source": "概念表(截至2026-11-06快照)",
+   "news_labels_top": [],
+   "shared_concepts": [
+    "信创",
+    "华为概念",
+    "DeepSeek概念股"
+   ],
+   "fire_order": [
+    "格尔软件 2板(首封09:30)",
+    "直真科技 2板(首封10:47)",
+    "吉大正元 1板(首封13:00)",
+    "科大国创 1板(首封13:01)",
+    "中科江南 1板(首封13:59)",
+    "盛邦安全 1板(首封14:06)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "688651": [
+     [
+      "2026-12-03",
+      2509.0
+     ]
+    ],
+    "603232": [
+     [
+      "2026-12-02",
+      9759.0
+     ]
+    ],
+    "300520": [
+     [
+      "2026-12-03",
+      6459.0
+     ]
+    ],
+    "688030": [
+     [
+      "2026-12-02",
+      2119.0
+     ],
+     [
+      "2026-12-02",
+      1878.0
+     ],
+     [
+      "2026-12-03",
+      2279.0
+     ]
+    ],
+    "003007": [
+     [
+      "2026-12-03",
+      -1657.0
+     ]
+    ],
+    "301153": [
+     [
+      "2026-12-03",
+      4094.0
+     ]
+    ],
+    "003029": [
+     [
+      "2026-12-01",
+      1865.0
+     ]
+    ],
+    "688171": [
+     [
+      "2026-12-03",
+      771.0
+     ],
+     [
+      "2026-12-03",
+      770.0
+     ]
+    ]
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "000062",
+     "name": "深圳华强",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "其他电子",
+     "seal_money": 177653097.0,
+     "limit_up_time": "105809",
+     "is_st": false,
+     "last_price": 26.09
+    },
+    {
+     "ticker": "002388",
+     "name": "新亚制程",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "其他电子",
+     "seal_money": 28260491.0,
+     "limit_up_time": "143451",
+     "is_st": false,
+     "last_price": 6.18
+    }
+   ],
+   "shared_words": [
+    "其他电子"
+   ],
+   "chain_id": 6,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "其他电子"
+   ],
+   "chain_name": "人形机器人",
+   "theme_kws": [
+    "人形机器人"
+   ],
+   "theme_source": "概念表(截至2026-11-06快照)",
+   "news_labels_top": [],
+   "shared_concepts": [
+    "人形机器人",
+    "华为概念",
+    "新能源车"
+   ],
+   "fire_order": [
+    "深圳华强 2板(首封10:58)",
+    "新亚制程 2板(首封14:34)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 3,
+    "earliest": "2026-11-24 11:31",
+    "earliest_title": "午评：创业板指半日涨1.9% 人形机器人概念股走强"
+   },
+   "lhb_timeline": {
+    "000062": [
+     [
+      "2026-12-02",
+      18096.0
+     ],
+     [
+      "2026-12-03",
+      4056.0
+     ]
+    ],
+    "002388": [
+     [
+      "2026-12-03",
+      -869.0
+     ]
+    ]
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "000536",
+     "name": "华映科技",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "光学光电",
+     "seal_money": 177395710.0,
+     "limit_up_time": "093000",
+     "is_st": false,
+     "last_price": 3.61
+    },
+    {
+     "ticker": "001308",
+     "name": "康冠科技",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "光学光电",
+     "seal_money": 4261866.0,
+     "limit_up_time": "101630",
+     "is_st": false,
+     "last_price": 21.59
+    }
+   ],
+   "shared_words": [
+    "光学光电"
+   ],
+   "chain_id": 7,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "光学光电"
+   ],
+   "chain_name": "OLED",
+   "theme_kws": [
+    "OLED"
+   ],
+   "theme_source": "概念表(截至2026-11-06快照)",
+   "news_labels_top": [],
+   "shared_concepts": [
+    "OLED",
+    "消费电子产业"
+   ],
+   "fire_order": [
+    "华映科技 2板(首封09:30)",
+    "康冠科技 1板(首封10:16)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "000536": [
+     [
+      "2026-12-03",
+      11504.0
+     ]
+    ],
+    "001308": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "603206",
+     "name": "嘉环科技",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "通信服务",
+     "seal_money": 126899982.0,
+     "limit_up_time": "092502",
+     "is_st": false,
+     "last_price": 18.47
+    }
+   ],
+   "shared_words": [
+    "通信服务"
+   ],
+   "chain_id": 8,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "通信服务"
+   ],
+   "chain_name": "通信服务",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "嘉环科技 2板(首封09:25)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "603206": [
+     [
+      "2026-12-03",
+      7336.0
+     ]
+    ]
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "001223",
+     "name": "欧克科技",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "自动化设",
+     "seal_money": 30381533.0,
+     "limit_up_time": "093421",
+     "is_st": false,
+     "last_price": 33.53
+    },
+    {
+     "ticker": "603583",
+     "name": "捷昌驱动",
+     "continue_day_cnt": 2,
+     "limit_up_reason": "自动化设",
+     "seal_money": 91570704.0,
+     "limit_up_time": "095253",
+     "is_st": false,
+     "last_price": 30.64
+    }
+   ],
+   "shared_words": [
+    "自动化设"
+   ],
+   "chain_id": 9,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "自动化设"
+   ],
+   "chain_name": "机器人概念",
+   "theme_kws": [
+    "机器人概念"
+   ],
+   "theme_source": "概念表(截至2026-11-06快照)",
+   "news_labels_top": [],
+   "shared_concepts": [
+    "机器人概念"
+   ],
+   "fire_order": [
+    "欧克科技 1板(首封09:34)",
+    "捷昌驱动 2板(首封09:52)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 7,
+    "earliest": "2026-11-24 09:27",
+    "earliest_title": "竞价看龙头"
+   },
+   "lhb_timeline": {
+    "603583": [
+     [
+      "2026-12-03",
+      5723.0
+     ]
+    ],
+    "001223": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "002037",
+     "name": "保利联合",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 133739114.0,
+     "limit_up_time": "092500",
+     "is_st": false,
+     "last_price": 8.24
+    },
+    {
+     "ticker": "002226",
+     "name": "江南化工",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 893209865.0,
+     "limit_up_time": "092500",
+     "is_st": false,
+     "last_price": 6.78
+    },
+    {
+     "ticker": "002246",
+     "name": "北化股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 588136598.0,
+     "limit_up_time": "092500",
+     "is_st": false,
+     "last_price": 24.74
+    },
+    {
+     "ticker": "600378",
+     "name": "昊华科技",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 465917631.0,
+     "limit_up_time": "092501",
+     "is_st": false,
+     "last_price": 35.22
+    },
+    {
+     "ticker": "002096",
+     "name": "易普力",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 39937677.0,
+     "limit_up_time": "093000",
+     "is_st": false,
+     "last_price": 9.41
+    },
+    {
+     "ticker": "600500",
+     "name": "中化国际",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 107210520.0,
+     "limit_up_time": "093009",
+     "is_st": false,
+     "last_price": 4.32
+    },
+    {
+     "ticker": "301212",
+     "name": "联盛化学",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 21225200.0,
+     "limit_up_time": "093100",
+     "is_st": false,
+     "last_price": 22.58
+    },
+    {
+     "ticker": "300641",
+     "name": "正丹股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 97835436.0,
+     "limit_up_time": "093718",
+     "is_st": false,
+     "last_price": 13.42
+    },
+    {
+     "ticker": "603977",
+     "name": "国泰集团",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 11742024.0,
+     "limit_up_time": "094035",
+     "is_st": false,
+     "last_price": 10.36
+    },
+    {
+     "ticker": "002783",
+     "name": "凯龙股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 46535853.0,
+     "limit_up_time": "095221",
+     "is_st": false,
+     "last_price": 7.46
+    },
+    {
+     "ticker": "603227",
+     "name": "雪峰科技",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 40700892.0,
+     "limit_up_time": "095417",
+     "is_st": false,
+     "last_price": 7.13
+    },
+    {
+     "ticker": "301518",
+     "name": "长华化学",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 50599956.0,
+     "limit_up_time": "095627",
+     "is_st": false,
+     "last_price": 22.44
+    },
+    {
+     "ticker": "002909",
+     "name": "集泰股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 80369544.0,
+     "limit_up_time": "100530",
+     "is_st": false,
+     "last_price": 5.82
+    },
+    {
+     "ticker": "002549",
+     "name": "凯美特气",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 97898484.0,
+     "limit_up_time": "101833",
+     "is_st": false,
+     "last_price": 12.6
+    },
+    {
+     "ticker": "002971",
+     "name": "和远气体",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 33422617.0,
+     "limit_up_time": "101900",
+     "is_st": false,
+     "last_price": 37.27
+    },
+    {
+     "ticker": "002407",
+     "name": "多氟多",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 224108662.0,
+     "limit_up_time": "102448",
+     "is_st": false,
+     "last_price": 23.74
+    },
+    {
+     "ticker": "002915",
+     "name": "中欣氟材",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 23155869.0,
+     "limit_up_time": "102630",
+     "is_st": false,
+     "last_price": 14.92
+    },
+    {
+     "ticker": "002809",
+     "name": "红墙股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 14752889.0,
+     "limit_up_time": "102918",
+     "is_st": false,
+     "last_price": 7.18
+    },
+    {
+     "ticker": "003002",
+     "name": "壶化股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 27231913.0,
+     "limit_up_time": "103748",
+     "is_st": false,
+     "last_price": 14.04
+    },
+    {
+     "ticker": "603823",
+     "name": "百合花",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 23782478.0,
+     "limit_up_time": "104236",
+     "is_st": false,
+     "last_price": 33.12
+    },
+    {
+     "ticker": "001358",
+     "name": "兴欣新材",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 109433691.0,
+     "limit_up_time": "111024",
+     "is_st": false,
+     "last_price": 33.06
+    },
+    {
+     "ticker": "002054",
+     "name": "德美化工",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制品",
+     "seal_money": 21199996.0,
+     "limit_up_time": "132457",
+     "is_st": false,
+     "last_price": 6.74
+    }
+   ],
+   "shared_words": [
+    "化学制品"
+   ],
+   "chain_id": 10,
+   "catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "catalyst_score": 3.0,
+   "news_side_theme_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "催化明确(直接3+关键词0)",
+   "industry_words": [
+    "化学制品"
+   ],
+   "chain_name": "化学制品",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "保利联合 1板(首封09:25)",
+    "江南化工 1板(首封09:25)",
+    "北化股份 1板(首封09:25)",
+    "昊华科技 1板(首封09:25)",
+    "易普力 1板(首封09:30)",
+    "中化国际 1板(首封09:30)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 3,
+    "earliest": "2026-12-03 09:26",
+    "earliest_title": "民爆概念大面积高开 江南化工等多股一字涨停"
+   },
+   "lhb_timeline": {
+    "002783": [],
+    "301212": [],
+    "002037": [],
+    "002054": [],
+    "002096": [],
+    "002549": [],
+    "002246": [],
+    "002407": [
+     [
+      "2026-12-03",
+      -2233.0
+     ]
+    ],
+    "003002": [
+     [
+      "2026-12-03",
+      -4478.0
+     ]
+    ],
+    "002226": [],
+    "002909": [],
+    "301518": [],
+    "002915": [],
+    "600378": [],
+    "600500": [],
+    "300641": [
+     [
+      "2026-12-03",
+      6432.0
+     ]
+    ],
+    "603227": [
+     [
+      "2026-12-03",
+      778.0
+     ]
+    ],
+    "001358": [
+     [
+      "2026-11-25",
+      -743.0
+     ],
+     [
+      "2026-11-25",
+      -2977.0
+     ],
+     [
+      "2026-11-27",
+      3335.0
+     ],
+     [
+      "2026-12-02",
+      -3987.0
+     ],
+     [
+      "2026-12-03",
+      4670.0
+     ]
+    ],
+    "603823": [],
+    "603977": [],
+    "002809": [],
+    "002971": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "920304",
+     "name": "迪尔化工",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学原料",
+     "seal_money": 18550969.0,
+     "limit_up_time": "094556",
+     "is_st": false,
+     "last_price": 10.08
+    },
+    {
+     "ticker": "600328",
+     "name": "中盐化工",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学原料",
+     "seal_money": 16480800.0,
+     "limit_up_time": "095549",
+     "is_st": false,
+     "last_price": 5.4
+    },
+    {
+     "ticker": "600722",
+     "name": "金牛化工",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学原料",
+     "seal_money": 112994819.0,
+     "limit_up_time": "095625",
+     "is_st": false,
+     "last_price": 15.79
+    },
+    {
+     "ticker": "601678",
+     "name": "滨化股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学原料",
+     "seal_money": 67188995.0,
+     "limit_up_time": "095906",
+     "is_st": false,
+     "last_price": 4.64
+    },
+    {
+     "ticker": "000691",
+     "name": "亚太实业",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学原料",
+     "seal_money": 26479900.0,
+     "limit_up_time": "100439",
+     "is_st": false,
+     "last_price": 6.67
+    },
+    {
+     "ticker": "003017",
+     "name": "大洋生物",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学原料",
+     "seal_money": 13075984.0,
+     "limit_up_time": "101739",
+     "is_st": false,
+     "last_price": 20.31
+    },
+    {
+     "ticker": "000545",
+     "name": "金浦钛业",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学原料",
+     "seal_money": 9038800.0,
+     "limit_up_time": "131027",
+     "is_st": false,
+     "last_price": 2.0
+    },
+    {
+     "ticker": "002274",
+     "name": "华昌化工",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学原料",
+     "seal_money": 7558699.0,
+     "limit_up_time": "145651",
+     "is_st": false,
+     "last_price": 4.91
+    }
+   ],
+   "shared_words": [
+    "化学原料"
+   ],
+   "chain_id": 11,
+   "catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "600722"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "catalyst_score": 2.0,
+   "news_side_theme_labels": [
+    "化工"
+   ],
+   "verdict": "催化明确(直接2+关键词0)",
+   "industry_words": [
+    "化学原料"
+   ],
+   "chain_name": "化学原料概念",
+   "theme_kws": [
+    "化学原料概念"
+   ],
+   "theme_source": "概念表(截至2026-11-06快照)",
+   "news_labels_top": [],
+   "shared_concepts": [
+    "化学原料概念",
+    "锂电池概念"
+   ],
+   "fire_order": [
+    "迪尔化工 1板(首封09:45)",
+    "中盐化工 1板(首封09:55)",
+    "金牛化工 1板(首封09:56)",
+    "滨化股份 1板(首封09:59)",
+    "亚太实业 1板(首封10:04)",
+    "大洋生物 1板(首封10:17)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 2,
+    "earliest": "2026-12-03 10:01",
+    "earliest_title": "化工板块持续走高 十余只成分股涨停"
+   },
+   "lhb_timeline": {
+    "920304": [
+     [
+      "2026-12-03",
+      502.0
+     ]
+    ],
+    "600328": [],
+    "002274": [],
+    "000691": [
+     [
+      "2026-12-02",
+      -1440.0
+     ]
+    ],
+    "003017": [],
+    "601678": [],
+    "600722": [
+     [
+      "2026-11-25",
+      -909.0
+     ],
+     [
+      "2026-11-25",
+      -5070.0
+     ],
+     [
+      "2026-12-03",
+      12674.0
+     ]
+    ],
+    "000545": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "605289",
+     "name": "罗曼股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "专业工程",
+     "seal_money": 116390264.0,
+     "limit_up_time": "093029",
+     "is_st": false,
+     "last_price": 60.56
+    }
+   ],
+   "shared_words": [
+    "专业工程"
+   ],
+   "chain_id": 12,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "专业工程"
+   ],
+   "chain_name": "专业工程",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "罗曼股份 1板(首封09:30)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "605289": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "600579",
+     "name": "中化装备",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "专用设备",
+     "seal_money": 12118190.0,
+     "limit_up_time": "093037",
+     "is_st": false,
+     "last_price": 6.86
+    },
+    {
+     "ticker": "603169",
+     "name": "兰石重装",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "专用设备",
+     "seal_money": 54378894.0,
+     "limit_up_time": "093410",
+     "is_st": false,
+     "last_price": 5.18
+    },
+    {
+     "ticker": "600560",
+     "name": "金自天正",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "专用设备",
+     "seal_money": 40044671.0,
+     "limit_up_time": "093446",
+     "is_st": false,
+     "last_price": 11.08
+    },
+    {
+     "ticker": "603029",
+     "name": "天鹅股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "专用设备",
+     "seal_money": 9162648.0,
+     "limit_up_time": "130721",
+     "is_st": false,
+     "last_price": 16.56
+    }
+   ],
+   "shared_words": [
+    "专用设备"
+   ],
+   "chain_id": 13,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "专用设备"
+   ],
+   "chain_name": "政府控股",
+   "theme_kws": [
+    "政府控股"
+   ],
+   "theme_source": "概念表(截至2026-11-06快照)",
+   "news_labels_top": [],
+   "shared_concepts": [
+    "政府控股",
+    "新型工业化",
+    "机器人概念"
+   ],
+   "fire_order": [
+    "中化装备 1板(首封09:30)",
+    "兰石重装 1板(首封09:34)",
+    "金自天正 1板(首封09:34)",
+    "天鹅股份 1板(首封13:07)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "603169": [],
+    "603029": [
+     [
+      "2026-12-03",
+      -1135.0
+     ]
+    ],
+    "600560": [
+     [
+      "2026-12-03",
+      3571.0
+     ]
+    ],
+    "600579": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "688146",
+     "name": "中船特气",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "半导体",
+     "seal_money": 106882240.0,
+     "limit_up_time": "101915",
+     "is_st": false,
+     "last_price": 179.76
+    }
+   ],
+   "shared_words": [
+    "半导体"
+   ],
+   "chain_id": 14,
+   "catalysts": [
+    {
+     "id": 2551034,
+     "dt": "2026-12-02 19:09",
+     "level": "B",
+     "title": "AMD警告内存短缺或制约服务器业务增长 内存供应紧张可能持续至2030年",
+     "subjects": [
+      "环球市场情报",
+      "美股动态",
+      "半导体芯片"
+     ],
+     "hit_names": [],
+     "hit_keywords": [
+      "半导体"
+     ],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551373,
+     "dt": "2026-12-03 08:01",
+     "level": "B",
+     "title": "财联社12月3日早间新闻精选",
+     "subjects": [
+      "盘面直播",
+      "环球市场情报",
+      "半导体芯片",
+      "英伟达概念"
+     ],
+     "hit_names": [],
+     "hit_keywords": [
+      "半导体"
+     ],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "中船特气"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    },
+    {
+     "id": 2552461,
+     "dt": "2026-12-03 22:31",
+     "level": "B",
+     "title": "美股AI硬件股开盘多数上涨 闪迪、美光及SK海力士涨幅居前",
+     "subjects": [
+      "环球市场情报",
+      "美股动态",
+      "人工智能",
+      "半导体芯片"
+     ],
+     "hit_names": [],
+     "hit_keywords": [
+      "半导体"
+     ],
+     "hit_stocks": []
+    }
+   ],
+   "catalyst_score": 4.0,
+   "news_side_theme_labels": [
+    "半导体芯片",
+    "英伟达概念",
+    "人工智能"
+   ],
+   "verdict": "催化明确(直接1+关键词3)",
+   "industry_words": [
+    "半导体"
+   ],
+   "chain_name": "半导体芯片",
+   "theme_kws": [
+    "半导体芯片"
+   ],
+   "theme_source": "新闻侧(当日)",
+   "news_labels_top": [
+    "半导体芯片"
+   ],
+   "shared_concepts": [],
+   "fire_order": [
+    "中船特气 1板(首封10:19)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 1,
+    "earliest": "2026-12-03 11:31",
+    "earliest_title": "午评：深成指半日涨0.4% 化工板块持续走强"
+   },
+   "lhb_timeline": {
+    "688146": [
+     [
+      "2026-12-03",
+      -13997.0
+     ]
+    ]
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "002058",
+     "name": "紫竹高科",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "电池",
+     "seal_money": 84416432.0,
+     "limit_up_time": "094039",
+     "is_st": false,
+     "last_price": 21.45
+    }
+   ],
+   "shared_words": [
+    "电池"
+   ],
+   "chain_id": 15,
+   "catalysts": [
+    {
+     "id": 2552375,
+     "dt": "2026-12-03 20:15",
+     "level": "B",
+     "title": "先导基电：子公司签署9.72亿元SOFC金属连接体采购订单",
+     "subjects": [
+      "A股公告速递"
+     ],
+     "hit_names": [],
+     "hit_keywords": [
+      "电池"
+     ],
+     "hit_stocks": []
+    }
+   ],
+   "catalyst_score": 1.0,
+   "news_side_theme_labels": [],
+   "verdict": "催化明确(直接0+关键词1)",
+   "industry_words": [
+    "电池"
+   ],
+   "chain_name": "电池",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "紫竹高科 1板(首封09:40)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "002058": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "002152",
+     "name": "广电运通",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "计算机设",
+     "seal_money": 26535068.0,
+     "limit_up_time": "094827",
+     "is_st": false,
+     "last_price": 9.94
+    },
+    {
+     "ticker": "002268",
+     "name": "电科网安",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "计算机设",
+     "seal_money": 26133611.0,
+     "limit_up_time": "130012",
+     "is_st": false,
+     "last_price": 15.37
+    },
+    {
+     "ticker": "688489",
+     "name": "三未信安",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "计算机设",
+     "seal_money": 22249684.0,
+     "limit_up_time": "130110",
+     "is_st": false,
+     "last_price": 41.34
+    }
+   ],
+   "shared_words": [
+    "计算机设"
+   ],
+   "chain_id": 16,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "计算机设"
+   ],
+   "chain_name": "信创",
+   "theme_kws": [
+    "信创"
+   ],
+   "theme_source": "概念表(截至2026-11-06快照)",
+   "news_labels_top": [],
+   "shared_concepts": [
+    "信创",
+    "区块链",
+    "华为概念"
+   ],
+   "fire_order": [
+    "广电运通 1板(首封09:48)",
+    "电科网安 1板(首封13:00)",
+    "三未信安 1板(首封13:01)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "002152": [],
+    "002268": [],
+    "688489": [
+     [
+      "2026-12-01",
+      6825.0
+     ],
+     [
+      "2026-12-01",
+      5170.0
+     ],
+     [
+      "2026-12-03",
+      8615.0
+     ]
+    ]
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "605198",
+     "name": "安德利",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "农产品加",
+     "seal_money": 73529961.0,
+     "limit_up_time": "100853",
+     "is_st": false,
+     "last_price": 48.15
+    }
+   ],
+   "shared_words": [
+    "农产品加"
+   ],
+   "chain_id": 17,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "农产品加"
+   ],
+   "chain_name": "农产品加",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "安德利 1板(首封10:08)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "605198": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "603738",
+     "name": "泰晶科技",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "元件",
+     "seal_money": 73353828.0,
+     "limit_up_time": "094330",
+     "is_st": false,
+     "last_price": 25.98
+    }
+   ],
+   "shared_words": [
+    "元件"
+   ],
+   "chain_id": 18,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "元件"
+   ],
+   "chain_name": "元件",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "泰晶科技 1板(首封09:43)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "603738": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "000564",
+     "name": "供销大集",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "一般零售",
+     "seal_money": 58090274.0,
+     "limit_up_time": "094730",
+     "is_st": false,
+     "last_price": 1.42
+    }
+   ],
+   "shared_words": [
+    "一般零售"
+   ],
+   "chain_id": 19,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "一般零售"
+   ],
+   "chain_name": "一般零售",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "供销大集 1板(首封09:47)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "000564": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "002093",
+     "name": "国脉科技",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "教育",
+     "seal_money": 57138378.0,
+     "limit_up_time": "131657",
+     "is_st": false,
+     "last_price": 7.46
+    }
+   ],
+   "shared_words": [
+    "教育"
+   ],
+   "chain_id": 20,
+   "catalysts": [
+    {
+     "id": 2551192,
+     "dt": "2026-12-02 21:37",
+     "level": "B",
+     "title": "财联社12月2日晚间新闻精选",
+     "subjects": [],
+     "hit_names": [],
+     "hit_keywords": [
+      "教育"
+     ],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551373,
+     "dt": "2026-12-03 08:01",
+     "level": "B",
+     "title": "财联社12月3日早间新闻精选",
+     "subjects": [
+      "盘面直播",
+      "环球市场情报",
+      "半导体芯片",
+      "英伟达概念"
+     ],
+     "hit_names": [],
+     "hit_keywords": [
+      "教育"
+     ],
+     "hit_stocks": []
+    }
+   ],
+   "catalyst_score": 2.0,
+   "news_side_theme_labels": [
+    "半导体芯片",
+    "英伟达概念"
+   ],
+   "verdict": "催化明确(直接0+关键词2)",
+   "industry_words": [
+    "教育"
+   ],
+   "chain_name": "教育",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "国脉科技 1板(首封13:16)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "002093": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "000668",
+     "name": "荣丰控股",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "房地产开",
+     "seal_money": 56641024.0,
+     "limit_up_time": "094433",
+     "is_st": false,
+     "last_price": 14.08
+    }
+   ],
+   "shared_words": [
+    "房地产开"
+   ],
+   "chain_id": 21,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "房地产开"
+   ],
+   "chain_name": "房地产开",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "荣丰控股 1板(首封09:44)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "000668": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "600212",
+     "name": "绿能慧充",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "其他电源",
+     "seal_money": 36640100.0,
+     "limit_up_time": "094421",
+     "is_st": false,
+     "last_price": 4.25
+    }
+   ],
+   "shared_words": [
+    "其他电源"
+   ],
+   "chain_id": 22,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "其他电源"
+   ],
+   "chain_name": "其他电源",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "绿能慧充 1板(首封09:44)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "600212": [
+     [
+      "2026-12-03",
+      1596.0
+     ]
+    ]
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "002069",
+     "name": "獐子岛",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "渔业",
+     "seal_money": 33096681.0,
+     "limit_up_time": "100151",
+     "is_st": false,
+     "last_price": 3.74
+    }
+   ],
+   "shared_words": [
+    "渔业"
+   ],
+   "chain_id": 23,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "渔业"
+   ],
+   "chain_name": "渔业",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "獐子岛 1板(首封10:01)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "002069": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "002265",
+     "name": "建设工业",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "汽车零部",
+     "seal_money": 30690732.0,
+     "limit_up_time": "093739",
+     "is_st": false,
+     "last_price": 23.91
+    }
+   ],
+   "shared_words": [
+    "汽车零部"
+   ],
+   "chain_id": 24,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "汽车零部"
+   ],
+   "chain_name": "汽车零部",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "建设工业 1板(首封09:37)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "002265": [
+     [
+      "2026-12-03",
+      14432.0
+     ]
+    ]
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "001255",
+     "name": "博菲电气",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "塑料",
+     "seal_money": 30290082.0,
+     "limit_up_time": "104006",
+     "is_st": false,
+     "last_price": 23.19
+    }
+   ],
+   "shared_words": [
+    "塑料"
+   ],
+   "chain_id": 25,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "塑料"
+   ],
+   "chain_name": "塑料",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "博菲电气 1板(首封10:40)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "001255": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "002383",
+     "name": "合众思壮",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "军工电子",
+     "seal_money": 28815935.0,
+     "limit_up_time": "093733",
+     "is_st": false,
+     "last_price": 6.78
+    }
+   ],
+   "shared_words": [
+    "军工电子"
+   ],
+   "chain_id": 26,
+   "catalysts": [
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "合众思壮"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "catalyst_score": 1.0,
+   "news_side_theme_labels": [],
+   "verdict": "催化明确(直接1+关键词0)",
+   "industry_words": [
+    "军工电子"
+   ],
+   "chain_name": "军工电子",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "合众思壮 1板(首封09:37)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 1,
+    "earliest": "2026-12-03 11:31",
+    "earliest_title": "午评：深成指半日涨0.4% 化工板块持续走强"
+   },
+   "lhb_timeline": {
+    "002383": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "002076",
+     "name": "星光股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "照明设备",
+     "seal_money": 23896782.0,
+     "limit_up_time": "130027",
+     "is_st": false,
+     "last_price": 2.34
+    }
+   ],
+   "shared_words": [
+    "照明设备"
+   ],
+   "chain_id": 27,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "照明设备"
+   ],
+   "chain_name": "照明设备",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "星光股份 1板(首封13:00)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "002076": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "001322",
+     "name": "箭牌家居",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "家居用品",
+     "seal_money": 17826200.0,
+     "limit_up_time": "094636",
+     "is_st": false,
+     "last_price": 5.95
+    }
+   ],
+   "shared_words": [
+    "家居用品"
+   ],
+   "chain_id": 28,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "家居用品"
+   ],
+   "chain_name": "家居用品",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "箭牌家居 1板(首封09:46)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "001322": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "000788",
+     "name": "北大医药",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学制药",
+     "seal_money": 8222379.0,
+     "limit_up_time": "130003",
+     "is_st": false,
+     "last_price": 5.13
+    }
+   ],
+   "shared_words": [
+    "化学制药"
+   ],
+   "chain_id": 29,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "化学制药"
+   ],
+   "chain_name": "化学制药",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "北大医药 1板(首封13:00)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "000788": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "600810",
+     "name": "神马股份",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "化学纤维",
+     "seal_money": 7288299.0,
+     "limit_up_time": "133003",
+     "is_st": false,
+     "last_price": 4.99
+    }
+   ],
+   "shared_words": [
+    "化学纤维"
+   ],
+   "chain_id": 30,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "化学纤维"
+   ],
+   "chain_name": "化学纤维",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "神马股份 1板(首封13:30)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "600810": []
+   }
+  },
+  {
+   "members": [
+    {
+     "ticker": "002316",
+     "name": "亚联发展",
+     "continue_day_cnt": 1,
+     "limit_up_reason": "综合Ⅱ",
+     "seal_money": 6961312.0,
+     "limit_up_time": "111515",
+     "is_st": false,
+     "last_price": 4.22
+    }
+   ],
+   "shared_words": [
+    "综合Ⅱ"
+   ],
+   "chain_id": 31,
+   "catalysts": [],
+   "catalyst_score": 0.0,
+   "news_side_theme_labels": [],
+   "verdict": "未识别新闻催化",
+   "industry_words": [
+    "综合Ⅱ"
+   ],
+   "chain_name": "综合Ⅱ",
+   "theme_source": "行业词(降级)",
+   "news_labels_top": [],
+   "shared_concepts": [],
+   "fire_order": [
+    "亚联发展 1板(首封11:15)"
+   ],
+   "origin_trace": {
+    "span_days": 9,
+    "hit_count": 0,
+    "earliest": null,
+    "earliest_title": null
+   },
+   "lhb_timeline": {
+    "002316": []
+   }
+  }
+ ],
+ "stocks": [
+  {
+   "code": "000158",
+   "name": "常山北明",
+   "boards": 6,
+   "industry": "IT服务Ⅱ",
+   "chain_id": 1,
+   "chain_name": "DeepSeek概念股",
+   "order_flow_driver": "龙虎榜净买入5.74亿（日涨幅偏离值达到7%的前5只证券）",
+   "news_hits": [
+    {
+     "id": 2551449,
+     "dt": "2026-12-03 09:27",
+     "level": "B",
+     "title": "竞价看龙头",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播"
+     ]
+    },
+    {
+     "id": 2551642,
+     "dt": "2026-12-03 11:48",
+     "level": "B",
+     "title": "12月3日午间涨停分析",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551449,
+     "dt": "2026-12-03 09:27",
+     "level": "B",
+     "title": "竞价看龙头",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "东华软件",
+      "启明信息",
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551642,
+     "dt": "2026-12-03 11:48",
+     "level": "B",
+     "title": "12月3日午间涨停分析",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明",
+      "荣联科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158",
+      "002642"
+     ]
+    }
+   ],
+   "chain_subject_labels": [],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "000525",
+   "name": "红太阳",
+   "boards": 3,
+   "industry": "农化制品",
+   "chain_id": 2,
+   "chain_name": "乡村振兴",
+   "order_flow_driver": "封板资金0.80亿/炸板0次/首封09:57",
+   "news_hits": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "红太阳"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000525"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "红太阳"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "000062",
+   "name": "深圳华强",
+   "boards": 2,
+   "industry": "其他电子",
+   "chain_id": 6,
+   "chain_name": "人形机器人",
+   "order_flow_driver": "龙虎榜净买入4056万（日涨幅偏离值达到7%的前5只证券）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "000536",
+   "name": "华映科技",
+   "boards": 2,
+   "industry": "光学光电",
+   "chain_id": 7,
+   "chain_name": "OLED",
+   "order_flow_driver": "封板资金1.77亿/炸板0次/首封09:30",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002065",
+   "name": "东华软件",
+   "boards": 2,
+   "industry": "IT服务Ⅱ",
+   "chain_id": 1,
+   "chain_name": "DeepSeek概念股",
+   "order_flow_driver": "封板资金1.75亿/炸板0次/首封09:31",
+   "news_hits": [
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551449,
+     "dt": "2026-12-03 09:27",
+     "level": "B",
+     "title": "竞价看龙头",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "东华软件",
+      "启明信息",
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551642,
+     "dt": "2026-12-03 11:48",
+     "level": "B",
+     "title": "12月3日午间涨停分析",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明",
+      "荣联科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158",
+      "002642"
+     ]
+    }
+   ],
+   "chain_subject_labels": [],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "002388",
+   "name": "新亚制程",
+   "boards": 2,
+   "industry": "其他电子",
+   "chain_id": 6,
+   "chain_name": "人形机器人",
+   "order_flow_driver": "封板资金0.28亿/炸板0次/首封14:34",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002642",
+   "name": "荣联科技",
+   "boards": 2,
+   "industry": "IT服务Ⅱ",
+   "chain_id": 1,
+   "chain_name": "DeepSeek概念股",
+   "order_flow_driver": "封板资金2.46亿/炸板0次/首封09:32",
+   "news_hits": [
+    {
+     "id": 2551642,
+     "dt": "2026-12-03 11:48",
+     "level": "B",
+     "title": "12月3日午间涨停分析",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551449,
+     "dt": "2026-12-03 09:27",
+     "level": "B",
+     "title": "竞价看龙头",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "东华软件",
+      "启明信息",
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551642,
+     "dt": "2026-12-03 11:48",
+     "level": "B",
+     "title": "12月3日午间涨停分析",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明",
+      "荣联科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158",
+      "002642"
+     ]
+    }
+   ],
+   "chain_subject_labels": [],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "002767",
+   "name": "先锋电子",
+   "boards": 2,
+   "industry": "通用设备",
+   "chain_id": 3,
+   "chain_name": "华为概念",
+   "order_flow_driver": "委比+100（买盘主导）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "003007",
+   "name": "直真科技",
+   "boards": 2,
+   "industry": "软件开发",
+   "chain_id": 5,
+   "chain_name": "信创",
+   "order_flow_driver": "委比+100（买盘主导）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "600198",
+   "name": "大唐电信",
+   "boards": 2,
+   "industry": "通信设备",
+   "chain_id": 4,
+   "chain_name": "量子通信",
+   "order_flow_driver": "封板资金0.75亿/炸板0次/首封14:19",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "603206",
+   "name": "嘉环科技",
+   "boards": 2,
+   "industry": "通信服务",
+   "chain_id": 8,
+   "chain_name": "通信服务",
+   "order_flow_driver": "封板资金1.27亿/炸板0次/首封09:25",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "603232",
+   "name": "格尔软件",
+   "boards": 2,
+   "industry": "软件开发",
+   "chain_id": 5,
+   "chain_name": "信创",
+   "order_flow_driver": "封板资金0.72亿/炸板0次/首封09:30",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "603583",
+   "name": "捷昌驱动",
+   "boards": 2,
+   "industry": "自动化设",
+   "chain_id": 9,
+   "chain_name": "机器人概念",
+   "order_flow_driver": "封板资金0.92亿/炸板0次/首封09:52",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "688030",
+   "name": "山石网科",
+   "boards": 2,
+   "industry": "软件开发",
+   "chain_id": 5,
+   "chain_name": "信创",
+   "order_flow_driver": "封板资金0.15亿/炸板0次/首封14:11",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "000545",
+   "name": "金浦钛业",
+   "boards": 1,
+   "industry": "化学原料",
+   "chain_id": 11,
+   "chain_name": "化学原料概念",
+   "order_flow_driver": "封板资金0.09亿/炸板1次/首封13:10",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "600722"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "000555",
+   "name": "神州信息",
+   "boards": 1,
+   "industry": "IT服务Ⅱ",
+   "chain_id": 1,
+   "chain_name": "DeepSeek概念股",
+   "order_flow_driver": "封板资金1.05亿/炸板0次/首封11:23",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551449,
+     "dt": "2026-12-03 09:27",
+     "level": "B",
+     "title": "竞价看龙头",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "东华软件",
+      "启明信息",
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551642,
+     "dt": "2026-12-03 11:48",
+     "level": "B",
+     "title": "12月3日午间涨停分析",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明",
+      "荣联科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158",
+      "002642"
+     ]
+    }
+   ],
+   "chain_subject_labels": [],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "000564",
+   "name": "供销大集",
+   "boards": 1,
+   "industry": "一般零售",
+   "chain_id": 19,
+   "chain_name": "一般零售",
+   "order_flow_driver": "委比+100（买盘主导）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "000668",
+   "name": "荣丰控股",
+   "boards": 1,
+   "industry": "房地产开",
+   "chain_id": 21,
+   "chain_name": "房地产开",
+   "order_flow_driver": "封板资金0.57亿/炸板0次/首封09:44",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "000691",
+   "name": "亚太实业",
+   "boards": 1,
+   "industry": "化学原料",
+   "chain_id": 11,
+   "chain_name": "化学原料概念",
+   "order_flow_driver": "封板资金0.26亿/炸板1次/首封10:04",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "600722"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "000788",
+   "name": "北大医药",
+   "boards": 1,
+   "industry": "化学制药",
+   "chain_id": 29,
+   "chain_name": "化学制药",
+   "order_flow_driver": "封板资金0.08亿/炸板0次/首封13:00",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "001223",
+   "name": "欧克科技",
+   "boards": 1,
+   "industry": "自动化设",
+   "chain_id": 9,
+   "chain_name": "机器人概念",
+   "order_flow_driver": "封板资金0.30亿/炸板1次/首封09:34",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "001255",
+   "name": "博菲电气",
+   "boards": 1,
+   "industry": "塑料",
+   "chain_id": 25,
+   "chain_name": "塑料",
+   "order_flow_driver": "封板资金0.30亿/炸板1次/首封10:40",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "001308",
+   "name": "康冠科技",
+   "boards": 1,
+   "industry": "光学光电",
+   "chain_id": 7,
+   "chain_name": "OLED",
+   "order_flow_driver": "封板资金0.04亿/炸板0次/首封10:16",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "001322",
+   "name": "箭牌家居",
+   "boards": 1,
+   "industry": "家居用品",
+   "chain_id": 28,
+   "chain_name": "家居用品",
+   "order_flow_driver": "封板资金0.18亿/炸板0次/首封09:46",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "001358",
+   "name": "兴欣新材",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金1.09亿/炸板0次/首封11:10",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "002017",
+   "name": "东信和平",
+   "boards": 1,
+   "industry": "通信设备",
+   "chain_id": 4,
+   "chain_name": "量子通信",
+   "order_flow_driver": "委比+100（买盘主导）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002037",
+   "name": "保利联合",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金1.34亿/炸板0次/首封09:25",
+   "news_hits": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "002046",
+   "name": "国机精工",
+   "boards": 1,
+   "industry": "通用设备",
+   "chain_id": 3,
+   "chain_name": "华为概念",
+   "order_flow_driver": "封板资金0.81亿/炸板0次/首封09:39",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002054",
+   "name": "德美化工",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.21亿/炸板1次/首封13:24",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "002058",
+   "name": "紫竹高科",
+   "boards": 1,
+   "industry": "电池",
+   "chain_id": 15,
+   "chain_name": "电池",
+   "order_flow_driver": "封板资金0.84亿/炸板1次/首封09:40",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2552375,
+     "dt": "2026-12-03 20:15",
+     "level": "B",
+     "title": "先导基电：子公司签署9.72亿元SOFC金属连接体采购订单",
+     "subjects": [
+      "A股公告速递"
+     ],
+     "hit_names": [],
+     "hit_keywords": [
+      "电池"
+     ],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "002069",
+   "name": "獐子岛",
+   "boards": 1,
+   "industry": "渔业",
+   "chain_id": 23,
+   "chain_name": "渔业",
+   "order_flow_driver": "封板资金0.33亿/炸板0次/首封10:01",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002076",
+   "name": "星光股份",
+   "boards": 1,
+   "industry": "照明设备",
+   "chain_id": 27,
+   "chain_name": "照明设备",
+   "order_flow_driver": "封板资金0.24亿/炸板2次/首封13:00",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002093",
+   "name": "国脉科技",
+   "boards": 1,
+   "industry": "教育",
+   "chain_id": 20,
+   "chain_name": "教育",
+   "order_flow_driver": "封板资金0.57亿/炸板0次/首封13:16",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551192,
+     "dt": "2026-12-02 21:37",
+     "level": "B",
+     "title": "财联社12月2日晚间新闻精选",
+     "subjects": [],
+     "hit_names": [],
+     "hit_keywords": [
+      "教育"
+     ],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551373,
+     "dt": "2026-12-03 08:01",
+     "level": "B",
+     "title": "财联社12月3日早间新闻精选",
+     "subjects": [
+      "盘面直播",
+      "环球市场情报",
+      "半导体芯片",
+      "英伟达概念"
+     ],
+     "hit_names": [],
+     "hit_keywords": [
+      "教育"
+     ],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "半导体芯片",
+    "英伟达概念"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "002096",
+   "name": "易普力",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.40亿/炸板0次/首封09:30",
+   "news_hits": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "002104",
+   "name": "恒宝股份",
+   "boards": 1,
+   "industry": "通信设备",
+   "chain_id": 4,
+   "chain_name": "量子通信",
+   "order_flow_driver": "封板资金0.99亿/炸板1次/首封14:00",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002131",
+   "name": "利欧股份",
+   "boards": 1,
+   "industry": "通用设备",
+   "chain_id": 3,
+   "chain_name": "华为概念",
+   "order_flow_driver": "龙虎榜净买入4.74亿（日涨幅偏离值达到7%的前5只证券）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002152",
+   "name": "广电运通",
+   "boards": 1,
+   "industry": "计算机设",
+   "chain_id": 16,
+   "chain_name": "信创",
+   "order_flow_driver": "委比+100（买盘主导）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002226",
+   "name": "江南化工",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金8.93亿/炸板0次/首封09:25",
+   "news_hits": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "002232",
+   "name": "启明信息",
+   "boards": 1,
+   "industry": "IT服务Ⅱ",
+   "chain_id": 1,
+   "chain_name": "DeepSeek概念股",
+   "order_flow_driver": "封板资金0.34亿/炸板1次/首封09:32",
+   "news_hits": [
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551449,
+     "dt": "2026-12-03 09:27",
+     "level": "B",
+     "title": "竞价看龙头",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "东华软件",
+      "启明信息",
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551642,
+     "dt": "2026-12-03 11:48",
+     "level": "B",
+     "title": "12月3日午间涨停分析",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明",
+      "荣联科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158",
+      "002642"
+     ]
+    }
+   ],
+   "chain_subject_labels": [],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "002246",
+   "name": "北化股份",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金5.88亿/炸板0次/首封09:25",
+   "news_hits": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "002265",
+   "name": "建设工业",
+   "boards": 1,
+   "industry": "汽车零部",
+   "chain_id": 24,
+   "chain_name": "汽车零部",
+   "order_flow_driver": "龙虎榜净买入1.44亿（日涨幅偏离值达到7%的前5只证券）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002268",
+   "name": "电科网安",
+   "boards": 1,
+   "industry": "计算机设",
+   "chain_id": 16,
+   "chain_name": "信创",
+   "order_flow_driver": "封板资金0.26亿/炸板0次/首封13:00",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002274",
+   "name": "华昌化工",
+   "boards": 1,
+   "industry": "化学原料",
+   "chain_id": 11,
+   "chain_name": "化学原料概念",
+   "order_flow_driver": "封板资金0.08亿/炸板0次/首封14:56",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "600722"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "002316",
+   "name": "亚联发展",
+   "boards": 1,
+   "industry": "综合Ⅱ",
+   "chain_id": 31,
+   "chain_name": "综合Ⅱ",
+   "order_flow_driver": "封板资金0.07亿/炸板0次/首封11:15",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "002383",
+   "name": "合众思壮",
+   "boards": 1,
+   "industry": "军工电子",
+   "chain_id": 26,
+   "chain_name": "军工电子",
+   "order_flow_driver": "封板资金0.29亿/炸板0次/首封09:37",
+   "news_hits": [
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "合众思壮"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "002407",
+   "name": "多氟多",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金2.24亿/炸板0次/首封10:24",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "002549",
+   "name": "凯美特气",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.98亿/炸板0次/首封10:18",
+   "news_hits": [
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "002783",
+   "name": "凯龙股份",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.47亿/炸板0次/首封09:52",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "002809",
+   "name": "红墙股份",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.15亿/炸板1次/首封10:29",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "002909",
+   "name": "集泰股份",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.80亿/炸板0次/首封10:05",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "002915",
+   "name": "中欣氟材",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "委比+100（买盘主导）",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "002971",
+   "name": "和远气体",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.33亿/炸板0次/首封10:19",
+   "news_hits": [
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "003002",
+   "name": "壶化股份",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.27亿/炸板1次/首封10:37",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "003017",
+   "name": "大洋生物",
+   "boards": 1,
+   "industry": "化学原料",
+   "chain_id": 11,
+   "chain_name": "化学原料概念",
+   "order_flow_driver": "封板资金0.13亿/炸板1次/首封10:17",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "600722"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "003029",
+   "name": "吉大正元",
+   "boards": 1,
+   "industry": "软件开发",
+   "chain_id": 5,
+   "chain_name": "信创",
+   "order_flow_driver": "封板资金0.30亿/炸板0次/首封13:00",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "003040",
+   "name": "楚天龙",
+   "boards": 1,
+   "industry": "通信设备",
+   "chain_id": 4,
+   "chain_name": "量子通信",
+   "order_flow_driver": "封板资金0.46亿/炸板0次/首封14:03",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "003042",
+   "name": "中农联合",
+   "boards": 1,
+   "industry": "农化制品",
+   "chain_id": 2,
+   "chain_name": "乡村振兴",
+   "order_flow_driver": "委比+100（买盘主导）",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "红太阳"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000525"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "红太阳"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "300520",
+   "name": "科大国创",
+   "boards": 1,
+   "industry": "软件开发",
+   "chain_id": 5,
+   "chain_name": "信创",
+   "order_flow_driver": "龙虎榜净买入6459万（日涨幅达到15%的前5只证券）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "300641",
+   "name": "正丹股份",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.98亿/炸板0次/首封09:37",
+   "news_hits": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "301153",
+   "name": "中科江南",
+   "boards": 1,
+   "industry": "软件开发",
+   "chain_id": 5,
+   "chain_name": "信创",
+   "order_flow_driver": "龙虎榜净买入4094万（日涨幅达到15%的前5只证券）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "301208",
+   "name": "中亦科技",
+   "boards": 1,
+   "industry": "IT服务Ⅱ",
+   "chain_id": 1,
+   "chain_name": "DeepSeek概念股",
+   "order_flow_driver": "龙虎榜净买入8965万（日涨幅达到15%的前5只证券）",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551449,
+     "dt": "2026-12-03 09:27",
+     "level": "B",
+     "title": "竞价看龙头",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "东华软件",
+      "启明信息",
+      "常山北明"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551642,
+     "dt": "2026-12-03 11:48",
+     "level": "B",
+     "title": "12月3日午间涨停分析",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "常山北明",
+      "荣联科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000158",
+      "002642"
+     ]
+    }
+   ],
+   "chain_subject_labels": [],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "301212",
+   "name": "联盛化学",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.21亿/炸板0次/首封09:31",
+   "news_hits": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "301311",
+   "name": "昆船智能",
+   "boards": 1,
+   "industry": "通用设备",
+   "chain_id": 3,
+   "chain_name": "华为概念",
+   "order_flow_driver": "封板资金0.56亿/炸板0次/首封11:12",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "301518",
+   "name": "长华化学",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.51亿/炸板0次/首封09:56",
+   "news_hits": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "600212",
+   "name": "绿能慧充",
+   "boards": 1,
+   "industry": "其他电源",
+   "chain_id": 22,
+   "chain_name": "其他电源",
+   "order_flow_driver": "封板资金0.37亿/炸板0次/首封09:44",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "600328",
+   "name": "中盐化工",
+   "boards": 1,
+   "industry": "化学原料",
+   "chain_id": 11,
+   "chain_name": "化学原料概念",
+   "order_flow_driver": "封板资金0.16亿/炸板2次/首封09:55",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "600722"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "600378",
+   "name": "昊华科技",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金4.66亿/炸板0次/首封09:25",
+   "news_hits": [
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "600470",
+   "name": "六国化工",
+   "boards": 1,
+   "industry": "农化制品",
+   "chain_id": 2,
+   "chain_name": "乡村振兴",
+   "order_flow_driver": "封板资金0.23亿/炸板0次/首封09:31",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "红太阳"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "000525"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "红太阳"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "600500",
+   "name": "中化国际",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金1.07亿/炸板0次/首封09:30",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "600560",
+   "name": "金自天正",
+   "boards": 1,
+   "industry": "专用设备",
+   "chain_id": 13,
+   "chain_name": "政府控股",
+   "order_flow_driver": "龙虎榜净买入3571万（有价格涨跌幅限制的日收盘价格涨幅偏离值达）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "600579",
+   "name": "中化装备",
+   "boards": 1,
+   "industry": "专用设备",
+   "chain_id": 13,
+   "chain_name": "政府控股",
+   "order_flow_driver": "封板资金0.12亿/炸板1次/首封09:30",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "600722",
+   "name": "金牛化工",
+   "boards": 1,
+   "industry": "化学原料",
+   "chain_id": 11,
+   "chain_name": "化学原料概念",
+   "order_flow_driver": "封板资金1.13亿/炸板0次/首封09:56",
+   "news_hits": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "600722"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "600810",
+   "name": "神马股份",
+   "boards": 1,
+   "industry": "化学纤维",
+   "chain_id": 30,
+   "chain_name": "化学纤维",
+   "order_flow_driver": "封板资金0.07亿/炸板0次/首封13:30",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "601678",
+   "name": "滨化股份",
+   "boards": 1,
+   "industry": "化学原料",
+   "chain_id": 11,
+   "chain_name": "化学原料概念",
+   "order_flow_driver": "封板资金0.67亿/炸板0次/首封09:59",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "600722"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "603029",
+   "name": "天鹅股份",
+   "boards": 1,
+   "industry": "专用设备",
+   "chain_id": 13,
+   "chain_name": "政府控股",
+   "order_flow_driver": "封板资金0.09亿/炸板1次/首封13:07",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "603169",
+   "name": "兰石重装",
+   "boards": 1,
+   "industry": "专用设备",
+   "chain_id": 13,
+   "chain_name": "政府控股",
+   "order_flow_driver": "封板资金0.54亿/炸板0次/首封09:34",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "603227",
+   "name": "雪峰科技",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.41亿/炸板0次/首封09:54",
+   "news_hits": [],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "链题材催化"
+  },
+  {
+   "code": "603738",
+   "name": "泰晶科技",
+   "boards": 1,
+   "industry": "元件",
+   "chain_id": 18,
+   "chain_name": "元件",
+   "order_flow_driver": "封板资金0.73亿/炸板1次/首封09:43",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "603823",
+   "name": "百合花",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "封板资金0.24亿/炸板3次/首封10:42",
+   "news_hits": [
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "603977",
+   "name": "国泰集团",
+   "boards": 1,
+   "industry": "化学制品",
+   "chain_id": 10,
+   "chain_name": "化学制品",
+   "order_flow_driver": "委比+100（买盘主导）",
+   "news_hits": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "how": "stock_list标签",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551448,
+     "dt": "2026-12-03 09:26",
+     "level": "B",
+     "title": "民爆概念大面积高开 江南化工等多股一字涨停",
+     "subjects": [
+      "盘面直播",
+      "民爆"
+     ],
+     "hit_names": [
+      "保利联合",
+      "北化股份",
+      "国泰集团"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "002037",
+      "002096",
+      "002226",
+      "002246",
+      "603977"
+     ]
+    },
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "正丹股份",
+      "联盛化学",
+      "长华化学"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "300641",
+      "301212",
+      "301518"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "凯美特气",
+      "和远气体",
+      "昊华科技"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "民爆",
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "605198",
+   "name": "安德利",
+   "boards": 1,
+   "industry": "农产品加",
+   "chain_id": 17,
+   "chain_name": "农产品加",
+   "order_flow_driver": "封板资金0.74亿/炸板0次/首封10:08",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "605289",
+   "name": "罗曼股份",
+   "boards": 1,
+   "industry": "专业工程",
+   "chain_id": 12,
+   "chain_name": "专业工程",
+   "order_flow_driver": "封板资金1.16亿/炸板0次/首封09:30",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "688027",
+   "name": "国盾量子",
+   "boards": 1,
+   "industry": "通信设备",
+   "chain_id": 4,
+   "chain_name": "量子通信",
+   "order_flow_driver": "封板资金1.43亿/炸板0次/首封14:17",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "688146",
+   "name": "中船特气",
+   "boards": 1,
+   "industry": "半导体",
+   "chain_id": 14,
+   "chain_name": "半导体芯片",
+   "order_flow_driver": "封板资金1.07亿/炸板0次/首封10:19",
+   "news_hits": [
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551034,
+     "dt": "2026-12-02 19:09",
+     "level": "B",
+     "title": "AMD警告内存短缺或制约服务器业务增长 内存供应紧张可能持续至2030年",
+     "subjects": [
+      "环球市场情报",
+      "美股动态",
+      "半导体芯片"
+     ],
+     "hit_names": [],
+     "hit_keywords": [
+      "半导体"
+     ],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551373,
+     "dt": "2026-12-03 08:01",
+     "level": "B",
+     "title": "财联社12月3日早间新闻精选",
+     "subjects": [
+      "盘面直播",
+      "环球市场情报",
+      "半导体芯片",
+      "英伟达概念"
+     ],
+     "hit_names": [],
+     "hit_keywords": [
+      "半导体"
+     ],
+     "hit_stocks": []
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "中船特气"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    },
+    {
+     "id": 2552461,
+     "dt": "2026-12-03 22:31",
+     "level": "B",
+     "title": "美股AI硬件股开盘多数上涨 闪迪、美光及SK海力士涨幅居前",
+     "subjects": [
+      "环球市场情报",
+      "美股动态",
+      "人工智能",
+      "半导体芯片"
+     ],
+     "hit_names": [],
+     "hit_keywords": [
+      "半导体"
+     ],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "半导体芯片",
+    "英伟达概念",
+    "人工智能"
+   ],
+   "verdict": "直接新闻催化"
+  },
+  {
+   "code": "688171",
+   "name": "纬德信息",
+   "boards": 1,
+   "industry": "软件开发",
+   "chain_id": 5,
+   "chain_name": "信创",
+   "order_flow_driver": "封板资金0.19亿/炸板1次/首封14:39",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "688489",
+   "name": "三未信安",
+   "boards": 1,
+   "industry": "计算机设",
+   "chain_id": 16,
+   "chain_name": "信创",
+   "order_flow_driver": "龙虎榜净买入8615万（有价格涨跌幅限制的日收盘价格涨幅达到15）",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "688651",
+   "name": "盛邦安全",
+   "boards": 1,
+   "industry": "软件开发",
+   "chain_id": 5,
+   "chain_name": "信创",
+   "order_flow_driver": "封板资金0.56亿/炸板0次/首封14:06",
+   "news_hits": [],
+   "chain_catalysts": [],
+   "chain_subject_labels": [],
+   "verdict": "未识别新闻催化"
+  },
+  {
+   "code": "920304",
+   "name": "迪尔化工",
+   "boards": 1,
+   "industry": "化学原料",
+   "chain_id": 11,
+   "chain_name": "化学原料概念",
+   "order_flow_driver": "",
+   "news_hits": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "how": "文本提及",
+     "subjects": [
+      "盘面直播"
+     ]
+    }
+   ],
+   "chain_catalysts": [
+    {
+     "id": 2551488,
+     "dt": "2026-12-03 10:01",
+     "level": "B",
+     "title": "化工板块持续走高 十余只成分股涨停",
+     "subjects": [
+      "盘面直播",
+      "化工"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": [
+      "600722"
+     ]
+    },
+    {
+     "id": 2551616,
+     "dt": "2026-12-03 11:31",
+     "level": "B",
+     "title": "午评：深成指半日涨0.4% 化工板块持续走强",
+     "subjects": [
+      "盘面直播"
+     ],
+     "hit_names": [
+      "迪尔化工",
+      "金牛化工"
+     ],
+     "hit_keywords": [],
+     "hit_stocks": []
+    }
+   ],
+   "chain_subject_labels": [
+    "化工"
+   ],
+   "verdict": "直接新闻催化"
+  }
+ ]
+}

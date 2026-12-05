@@ -760,7 +760,10 @@ def check_horse_race_settle():
     for f in sorted(glob.glob(r"D:\zcodesj\data\settle_t20_report_*.json")):
         try:
             with open(f, encoding="utf-8") as fh:
-                asof_max = max(asof_max, int(json.load(fh).get("asof") or 0))
+                v = int(json.load(fh).get("asof") or 0)
+                # 2026-12-05 修: 忽略未来日期的测试残留文件(20270601 污染致探针永久假绿, 11/26 首跑漏跑一周无人知)
+                if v and v <= today:
+                    asof_max = max(asof_max, v)
         except Exception:
             continue
     mx, err = table_max_date("dragon_quant_qfq", "stock_daily_meta_qfq", "date")
@@ -813,7 +816,7 @@ def check_cron_health():
         c = sqlite3.connect("file:%s?mode=ro" % p, uri=True)
         rows = c.execute(
             "SELECT COALESCE(a.title, r.automation_id), r.dispatch_status, r.outcome, "
-            "(a.title IS NULL) AS orphan "
+            "(a.title IS NULL) AS orphan, r.scheduled_at "
             "FROM automation_runs r LEFT JOIN automations a ON r.automation_id = a.automation_id "
             "WHERE r.scheduled_at > ? AND (r.outcome = 'failed' OR r.dispatch_status LIKE '%fail%' "
             "OR r.dispatch_status = 'skipped') "
@@ -844,8 +847,39 @@ def check_cron_health():
         stuck_note = ("; 状态未收口%d条(>6h running,簿记滞留先核产物): %s"
                       % (len(stuck_rows), "; ".join(r[0][:28] for r in stuck_rows))) if stuck_rows else ""
         orphan_note = ("; 另有%d条孤儿run(已删除旧世代任务历史,不计异常)" % orphan_cnt) if orphan_cnt else ""
+        # 11/3 迭代（主人"修复、优化、迭代"令）：簿记收口失真已三次实证（10/9 两例、11/2 两条
+        # failed + 两条 running 卡滞）——功能完成、账目未收口。巡检注释一直要求"定性前先核该链
+        # 产物时间戳"，此步由人工收敛为自动标注：对每条 failed/漏派发统计其派发窗口
+        # [scheduled_at-10min, +2h] 内 reports/ 与 data/ 的产物写入数——有产物标"簿记失真嫌疑"，
+        # 无产物标"真失败嫌疑"。只加证据不降级（fails 仍 ERROR），告警级别语义不变。
+        def _prod_hint(sched_ms):
+            try:
+                lo = sched_ms / 1000.0 - 600
+                hi = sched_ms / 1000.0 + 7200
+                n = 0
+                for d in ("reports", "data"):
+                    try:
+                        with os.scandir(os.path.join(BASE, d)) as it:
+                            for e in it:
+                                try:
+                                    if e.is_file() and lo <= e.stat().st_mtime <= hi:
+                                        n += 1
+                                except OSError:
+                                    continue
+                    except OSError:
+                        continue
+                if n >= 3:
+                    return "产物健康→簿记失真嫌疑"
+                if n > 0:
+                    return "少量产物(%d)→倾向簿记失真" % n
+                return "窗口无产物→真失败嫌疑"
+            except Exception:
+                return "产物核对不可用"
+
         if fails or skips:
-            detail = "; ".join("%s[%s]" % (r[0][:36], r[2] or r[1]) for r in rows[:5]) + orphan_note + stuck_note
+            rows_h = [(r[0], r[1], r[2], r[3], r[4], _prod_hint(r[4])) for r in rows]
+            detail = ("; ".join("%s[%s|%s]" % (r[0][:36], r[2] or r[1], r[5]) for r in rows_h[:5])
+                      + orphan_note + stuck_note)
             if fails:
                 return ("ERROR", "最近24h cron 失败%d/漏派发%d: %s"
                         " || 注: failed可为簿记失真(10/9两例实证), 定性前先核该链产物时间戳"
@@ -1309,7 +1343,7 @@ def check_qfq_cell_revision_guard():
     9/13-14 型历史单元格修订（修订后值内部自洽）此前无 owner，close/amount 守卫均绿灯。
     本检查：月级特征校验和（行数+六列 SUM）vs 基线 data/qfq_cell_baseline.json；
     检测区=完整月且距 qfq_max>7 自然日（近端=合法回填窗口）；FAIL 即 ERROR（数据真相级，
-    禁消费该区间先备份 diff 审计）；BASELINE_CREATED/UNAVAILABLE→OK/WARN；异常 fail-open WARN。"""
+    禁消费该区间先行级 diff 审计(比对源=备份 或 每周刷新前快照 任一, 2026-11-22 主人裁决)）；BASELINE_CREATED/UNAVAILABLE→OK/WARN；异常 fail-open WARN。"""
     try:
         from qfq_cell_revision_guard import run_check
         r = run_check(DBS["dragon_quant_qfq"])
@@ -1319,7 +1353,7 @@ def check_qfq_cell_revision_guard():
     note = r["detail"]
     if r["status"] == "FAIL":
         return {"status": "ERROR", "note": note}, \
-            ["qfq 单元格修订守卫 FAIL: %s — 禁消费变更月，先 db_backup diff 审计" % note]
+            ["qfq 单元格修订守卫 FAIL: %s — 禁消费变更月，先行级 diff 审计(备份或每周刷新前快照任一可作比对源)" % note]
     if r["status"] == "UNAVAILABLE":
         return {"status": "WARN", "note": note}, \
             ["qfq 单元格修订守卫: 库不可用(WARN 不 ERROR，不伪健康)"]
@@ -1426,6 +1460,55 @@ def check_st_hist():
     except Exception as e:
         return {"status": "WARN", "note": "执行异常: %s" % str(e)[:80]}, \
             ["改名/ST 表检查异常(fail-open WARN): %s" % str(e)[:80]]
+
+
+def check_st_daily_v2():
+    """ST 逐日面板 st_daily_v2 新鲜度（2026-12-04 接入）。
+
+    背景: 老表 st_daily 的 code 前缀 4,855 只全部错存为 "sh."（深市亦然），消费端
+    按 "6开头=沪/其余=深" 拼前缀 → 深市查空、ST 标记恒 0（审计实证 2.24% 股票日漏标）。
+    st_daily_v2 = 修正版（纯 6 位码，深市以深交所官方简称变更表重建，11.6M 行）。
+    该表是「重建型」面板（analysis/fix_st_panel_20261204.py，约 110 秒），非日更表 →
+    探针按落后 qfq 交易日数判级，并给出重建命令；落后不会静默（这正是 10/23 断更
+    42 天无人发现的教训）。
+    """
+    try:
+        con = sqlite3.connect(r"D:\zcodesj\data\st_history.db", timeout=30)
+        mx = con.execute("SELECT MAX(date) FROM st_daily_v2").fetchone()[0]
+        nsz = con.execute(
+            "SELECT count(DISTINCT code) FROM st_daily_v2 "
+            "WHERE (code LIKE '0%' OR code LIKE '3%') AND is_st=1"
+        ).fetchone()[0]
+        con.close()
+        if not mx:
+            return {"status": "ERROR", "note": "st_daily_v2 为空"}, \
+                ["ST 逐日面板为空 → 运行 python analysis/fix_st_panel_20261204.py"]
+        # 深市 ST 覆盖为 0 = 前缀 bug 复发（这是本次修复的核心断点）
+        if nsz == 0:
+            return {"status": "ERROR", "note": "深市 ST 标记为 0（前缀 bug 复发）"}, \
+                ["ST 面板深市 ST 计数=0 → 前缀拼串 bug 复发，检查消费端/重建件"]
+
+        q = sqlite3.connect(r"D:\workbuddyspace\factor_engine\data\dragon_quant_qfq.db", timeout=30)
+        qmx = int(q.execute("SELECT MAX(date) FROM stock_daily_meta_qfq").fetchone()[0])
+        q.close()
+        # 用交易日历数落后几个交易日
+        q2 = sqlite3.connect(r"D:\workbuddyspace\factor_engine\data\dragon_quant_qfq.db", timeout=30)
+        lag = q2.execute(
+            "SELECT count(DISTINCT date) FROM stock_daily_meta_qfq WHERE date > ? AND date <= ?",
+            (str(mx), str(qmx)),
+        ).fetchone()[0]
+        q2.close()
+        note = "st_daily_v2 最新=%s qfq最新=%d 落后%d交易日" % (mx, qmx, lag)
+        if lag > 5:
+            return {"status": "ERROR", "note": note}, \
+                [f"ST 面板落后{lag}个交易日 → 运行 python analysis/fix_st_panel_20261204.py"]
+        if lag > 1:
+            return {"status": "WARN", "note": note}, \
+                [f"ST 面板落后{lag}个交易日（非日更面板，建议重建）"]
+        return {"status": "OK", "note": note}, []
+    except Exception as e:
+        return {"status": "WARN", "note": "执行异常: %s" % str(e)[:80]}, \
+            ["ST 逐日面板检查异常(fail-open WARN): %s" % str(e)[:80]]
 
 
 def check_unlock_hist():
@@ -2160,13 +2243,24 @@ def main():
         issues_warn.extend(uh_warns)
     freshness.append({"table": "unlock_hist", "status": uh_detail.get("status"), "detail": uh_detail.get("note")})
 
-    # 改名/ST 状态区间表新鲜度（2026-11-29 接入：baostock 逐日 ST 覆盖不足的新真源，5/14天自然日口径）
-    sh_detail, sh_warns = check_st_hist()
-    if sh_detail.get("status") == "ERROR":
-        issues_err.extend(sh_warns)
+    # 改名/ST 状态区间表新鲜度（2026-12-04 DEPRECATED: 已被 st_daily_v2 替代,
+    #   stock_name_change(tushare源)停留在2013年属预期; 深市ST已由深交所官方表重建进 st_daily_v2）
+    # sh_detail, sh_warns = check_st_hist()
+    # if sh_detail.get("status") == "ERROR":
+    #     issues_err.extend(sh_warns)
+    # else:
+    #     issues_warn.extend(sh_warns)
+    # freshness.append({"table": "st_hist", "status": sh_detail.get("status"), "detail": sh_detail.get("note")})
+    freshness.append({"table": "st_hist", "status": "DEPRECATED",
+                      "detail": "已废弃: tushare源停留在2013年属预期, 深市ST已由深交所官方表重建进 st_daily_v2"})
+
+    # ST 逐日面板新鲜度（2026-12-04 接入：st_daily_v2 修复前缀 bug 后的守护，防再静默断更）
+    sd_detail, sd_warns = check_st_daily_v2()
+    if sd_detail.get("status") == "ERROR":
+        issues_err.extend(sd_warns)
     else:
-        issues_warn.extend(sh_warns)
-    freshness.append({"table": "st_hist", "status": sh_detail.get("status"), "detail": sh_detail.get("note")})
+        issues_warn.extend(sd_warns)
+    freshness.append({"table": "st_daily_v2", "status": sd_detail.get("status"), "detail": sd_detail.get("note")})
 
     # 步4产物探针（2026-08-28 接入；缺失→WARN，E62 夜链缺口早发现）
     s4_detail, s4_warns = check_step4_products(now)
