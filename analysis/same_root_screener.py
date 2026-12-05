@@ -221,6 +221,36 @@ def pe_class(pe_ttm, pe):
     return "价值定价"
 
 
+def holder_num(code):
+    """筹码结构·股东户数(tushare stk_holdernumber 季报公告口径, 实测有权限):
+    {latest: n, prev: n, chg_pct} 或 {error}。无权限/超时=如实 error, 不阻断。"""
+    import os
+    from pathlib import Path
+    try:
+        token = os.environ.get("TUSHARE_TOKEN", "").strip()
+        if not token:
+            p = Path(r"D:\zcodesj\config\tushare_token.txt")
+            token = p.read_text(encoding="utf-8").strip()
+        import tushare as ts
+        pro = ts.pro_api(token)
+        end = datetime.date.today().strftime("%Y%m%d")
+        start = (datetime.date.today() - datetime.timedelta(days=400)).strftime("%Y%m%d")
+        df = pro.stk_holdernumber(ts_code=code, start_date=start, end_date=end)
+        if df is None or df.empty:
+            return {"error": "无公告数据"}
+        d = df.sort_values("end_date", ascending=False).head(2)
+        latest = int(d.iloc[0]["holder_num"])
+        prev = int(d.iloc[1]["holder_num"]) if len(d) > 1 else None
+        chg = round((latest / prev - 1) * 100, 1) if prev else None
+        return {"latest": latest, "prev": prev, "chg_pct": chg,
+                "end_date": str(d.iloc[0]["end_date"])}
+    except Exception as e:
+        msg = str(e)
+        if "频率" in msg:
+            return {"error": "tushare限频1次/分钟, 稍候重试"}
+        return {"error": msg[:60]}
+
+
 def lhb_batch(codes, d8):
     """批量龙虎榜时序: 单查询代替逐码全表扫描(240万行无代码索引, 逐码=性能陷阱)。"""
     out = {}
@@ -307,10 +337,14 @@ def base_profile(code, d8):
         tr20 = round(sum(vs) / len(vs), 1) if vs else None
     except Exception:
         pass
+    hn = holder_num(code)
+    hn_s = ("%.0f 户(%s, 环比%s%%)" % (hn["latest"], hn.get("end_date"), hn.get("chg_pct"))
+            if "latest" in hn else "人工项:" + hn.get("error", "")[:24])
     return {"code": code, "name": get_name(code) or code,
             "circ_mv_yi": round(circ, 1), "lu12": lu, "lhb12": lhb_n,
             "tr_f_now": snap.get("tr_f"), "tr_f_20d_avg": tr20,
             "pe_class": pe_class(snap.get("pe_ttm"), snap.get("pe")),
+            "holder_num": hn_s,
             "stage": stage}
 
 
@@ -369,6 +403,7 @@ def write_base_outputs(d8, p, rows, kws):
           "| 市值亿 | 12月涨停 | 12月LHB | 换手%(现/20日均) | PE底色 | 阶段 |", "|---|---|---|---|---|---|",
           "| %s | %s | %s | %s/%s | %s | %s |" % (p["circ_mv_yi"], p["lu12"], p["lhb12"],
           p["tr_f_now"], p["tr_f_20d_avg"] or "-", p["pe_class"], p["stage"]), "",
+          "- 筹码结构·股东户数: %s（机构持仓=本地无数据人工项）" % p["holder_num"],
           "> 派生参数: 市值 %.1f-%.1f 亿 | 涨停基因>=%d 次 | 换手>=5.0%% | PE底色同类(展示不过滤)" % (
               p["circ_mv_yi"] * 0.7, p["circ_mv_yi"] * 1.3, max(10, round(p["lu12"] * 0.6))), ""]
     md.append("## 初筛池（%d 只, 按12月涨停基因排序）" % len(rows))
@@ -419,6 +454,16 @@ def write_outputs(d8, results):
                     (r["evidence"] or "-")[:36]))
         else:
             md.append("- 无——稀缺纯度池已被充分定价（一网打尽型行情特征, 兑现段信号）")
+        counter = [r for r in rt["candidates"] if r["position"] == "未启动"
+                   and (r["evidence"] or "").startswith("概念")
+                   and not r.get("lhb")]
+        md.append("")
+        md.append("**反例组（同池未走出行情者——共性反证材料, 如实）**：")
+        if counter:
+            md.append("; ".join("%s %s" % (r["code"], r["name"]) for r in counter[:8])
+                      + " —— 仅概念标签零新闻零资金, 反证'标签≠同类'")
+        else:
+            md.append("- 无（本窗口无未启动且零证据者）")
         md.append("")
     md.append("> 边界: 词面级筛选非业务纯度终判; 大市值(>200亿)=弹性不足; 位置比纯度更优先; 判读权主人。")
     open(os.path.join(OUT_REPORT, "same_root_screen_%s.md" % d8), "w", encoding="utf-8").write("\n".join(md) + "\n")
@@ -449,17 +494,152 @@ def auto_roots(d8):
     return roots[:8]
 
 
+def history_mode(code, d8):
+    """双轨·纵向机器层: 近24个月波段全景+每波涨幅/板数/LHB/新闻对齐(档案窗口内)。
+    词面级机器层, 根源定性归会话层。输出 data/same_root_history_<code>.json
+    + reports/same_root_history_<code>.md。"""
+    name = get_name(code) or code
+    rows = qfq_path([code], days=760).get(code, [])
+    if len(rows) < 30:
+        print("[history][ERROR] %s 行情数据不足" % code)
+        return 2
+    closes = [(r[0], r[1]) for r in rows if r[1]]
+    chg_by_date = {r[0]: (r[2] if r[2] is not None else 0) for r in rows}
+    thr = 19.8 if code.startswith(("30", "68")) else 9.8
+    n = len(closes)
+    wave_days = [j for j in range(5, n) if closes[j][1] / closes[j - 5][1] - 1 >= 0.25]
+    waves = []
+    for j in wave_days:
+        if waves and j - waves[-1]["end"] <= 5:
+            waves[-1]["end"] = j
+        else:
+            waves.append({"start": max(0, j - 5), "end": j})
+    out_waves = []
+    for w in waves:
+        s, e = w["start"], w["end"]
+        d_s, d_e = closes[s][0], closes[e][0]
+        base_close = closes[s - 1][1] if s > 0 else closes[s][1]
+        ret = round((closes[e][1] / base_close - 1) * 100, 1)
+        boards = sum(1 for j in range(s, e + 1)
+                     if chg_by_date.get(closes[j][0], 0) >= thr)
+        out_waves.append({"start": d_s, "end": d_e, "ret_pct": ret, "boards": boards})
+    lhb_events = []
+    try:
+        con = sqlite3.connect(FUND_DB, uri=True)
+        for day, net in con.execute("SELECT 上榜日, 龙虎榜净买额 FROM longhubang_daily "
+                                    "WHERE 代码=? AND 上榜日>=? ORDER BY 上榜日",
+                                    (code, (datetime.date.today() - datetime.timedelta(days=760)
+                                            ).strftime("%Y-%m-%d"))):
+            lhb_events.append({"date": day, "net_wan": round((net or 0) / 1e4, 0)})
+        con.close()
+    except Exception:
+        pass
+    news_align = []
+    try:
+        p = os.path.join(ROOT, "data", "cls_news_archive.jsonl")
+        for w in out_waves:
+            if w["end"] < "2026-10-11":
+                continue
+            hits = []
+            with open(p, encoding="utf-8") as f:
+                for line in f:
+                    try:
+                        r = json.loads(line)
+                    except Exception:
+                        continue
+                    dt = (r.get("dt") or "")[:10]
+                    if w["start"] <= dt <= w["end"]:
+                        text = (r.get("title") or "") + (r.get("brief") or "")
+                        if name in text or name.replace(" ", "") in text:
+                            hits.append((r.get("dt"), (r.get("title") or "")[:36]))
+            w["news_hits"] = len(hits)
+            w["news_sample"] = hits[:2]
+            news_align.append(w)
+    except Exception:
+        pass
+    doc = {"code": code, "name": name, "asof": d8, "waves": out_waves,
+           "lhb_events": lhb_events, "note": "词面级机器层; 档案 10-11 前波段新闻不可考(如实); 根源定性=会话层"}
+    json.dump(doc, open(os.path.join(OUT_DATA, "same_root_history_%s.json" % code),
+                        "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    md = ["# 纵向回溯 %s(%s)（近24个月波段全景·零交易权·词面级）" % (name, code), "",
+          "| 波段 | 涨幅 | 板数 | 新闻对齐(档案内) |", "|---|---|---|---|"]
+    for w in out_waves:
+        nh = ("命中%d条: " % w.get("news_hits", 0) + ";".join(t for _, t in w.get("news_sample") or [])) if "news_hits" in w else "档案外(不可考)"
+        md.append("| %s → %s | %s%% | %s | %s |" % (w["start"], w["end"], w["ret_pct"], w["boards"], nh))
+    md += ["", "## LHB 时序（近24个月 %d 次）" % len(lhb_events),
+           " ".join("%s(%s万)" % (e["date"], ("+" if e["net_wan"] >= 0 else "") + str(int(e["net_wan"])))
+                    for e in lhb_events) or "无", "",
+           "## 边界（如实）", "- 5日累计≥25% 判波段; 词面级机器层, 波段根源定性=会话层按本模板执行;",
+           "- 新闻对齐仅覆盖档案窗口(2026-10-11 起), 更早波段如实标不可考。"]
+    open(os.path.join(OUT_REPORT, "same_root_history_%s.md" % code), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    print("[history][OK] %s(%s) %d 个波段 %d 次 LHB -> same_root_history_%s.md" % (
+        name, code, len(out_waves), len(lhb_events), code))
+    return 0
+
+
+POOL = os.path.join(OUT_DATA, "same_root_pool.json")
+
+
+def update_pool(d8, results):
+    """动态跟踪池(双轨步骤5): 低位候选跨日流转。入池=未启动/中段×域内; 7 日不见=移出(aged);
+    连续≥2 日在池=【复现】标。池文件 data/same_root_pool.json。零交易权。"""
+    try:
+        pool = json.load(open(POOL, encoding="utf-8")) if os.path.exists(POOL) else {}
+    except Exception:
+        pool = {}
+    today = datetime.datetime.strptime(d8, "%Y%m%d").date()
+    seen = {}
+    for rt in results:
+        for r in rt["candidates"]:
+            if r["position"] in ("未启动", "中段") and "域外" not in r["board"]:
+                seen[r["code"]] = {"name": r["name"], "root": rt["root"],
+                                   "stage": r["position"], "cap_yi": r["cap_yi"]}
+    aged = []
+    for code, e in list(pool.items()):
+        last = e.get("last_seen")
+        try:
+            gap = (today - datetime.datetime.strptime(last, "%Y%m%d").date()).days
+        except Exception:
+            gap = 99
+        if gap > 7:
+            aged.append(code)
+            del pool[code]
+    for code, e in seen.items():
+        if code in pool:
+            pool[code]["days"] += 1
+            pool[code]["stage"] = e["stage"]
+            pool[code]["root"] = e["root"]
+            if pool[code]["days"] >= 2 and not pool[code].get("recurred"):
+                pool[code]["recurred"] = True
+        else:
+            pool[code] = {"name": e["name"], "root": e["root"], "first_seen": d8,
+                          "last_seen": d8, "days": 1, "stage": e["stage"],
+                          "cap_yi": e["cap_yi"], "recurred": False}
+    for code, e in pool.items():
+        e["last_seen"] = d8
+    json.dump(pool, open(POOL, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    active = [(c, e) for c, e in pool.items() if e.get("recurred")]
+    print("[pool][OK] 池%d只(移出%d) 复现%d只: %s" % (
+        len(pool), len(aged), len(active),
+        ", ".join("%s %s[%s日]" % (c, e["name"], e["days"]) for c, e in active[:6]) or "无"))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="同根源标的横向筛选器（零交易权）")
     ap.add_argument("--date", default=None, help="YYYYMMDD 缺省=最新")
     ap.add_argument("--kws", default=None, help="逗号分隔根源关键词(缺省=自动取最新归因产物链标签)")
     ap.add_argument("--root-name", default=None, help="根源名(配合 --kws)")
     ap.add_argument("--base", default=None, help="基准股 6 位码(基准画像模式, 三层收敛第一层)")
+    ap.add_argument("--history", default=None, help="个股纵向回溯: 6位码(双轨·纵向机器层)")
     a = ap.parse_args()
     d8 = resolve_date(a.date)
     if not d8 or len(d8) != 8:
         print("[screen][ERROR] 交易日不可得")
         return 2
+    if a.history:
+        rc = history_mode(a.history.zfill(6), d8)
+        return rc
     if a.base:
         code = a.base.zfill(6)
         p, rows = base_mode(code, d8, a.kws.split(",") if a.kws else None)
@@ -476,6 +656,7 @@ def main():
         return 0
     results = screen_roots(roots, d8)
     write_outputs(d8, results)
+    update_pool(d8, results)
     total = sum(len(r["candidates"]) for r in results)
     print("[screen][OK] %s 根源%d个 候选%d只 -> same_root_screen_%s.md" % (
         d8, len(results), total, d8))

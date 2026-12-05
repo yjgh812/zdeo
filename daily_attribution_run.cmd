@@ -5,6 +5,8 @@ rem Output: log + data\daily_attribution_YYYYMMDD.json + theme_catalyst_attribut
 set PYTHONUTF8=1
 "C:\Program Files\Python313\python.exe" -u "D:\zcodesj\log_rotate.py" "D:\zcodesj\data\daily_attribution_run.log" >> "D:\zcodesj\data\daily_attribution_run.log" 2>&1
 "C:\Program Files\Python313\python.exe" -u "D:\zcodesj\analysis\daily_attribution_pipeline.py" >> "D:\zcodesj\data\daily_attribution_run.log" 2>&1
+rem 2026-12-05: daily full name refresh (stale-rename root fix, SOP 364 bu-17)
+"C:\Program Files\Python313\python.exe" -u "D:\zcodesj\analysis\name_full_refresh_daily.py" >> "D:\zcodesj\data\daily_attribution_run.log" 2>&1
 rem 2026-12-05: theme catalyst attribution (theme label to news evidence chain, zero trade rights)
 "C:\Program Files\Python313\python.exe" -u "D:\zcodesj\analysis\theme_catalyst_attribution_daily.py" >> "D:\zcodesj\data\daily_attribution_run.log" 2>&1
 rem 2026-12-05: same-root candidate screener (lateral extrapolation, zero trade rights)

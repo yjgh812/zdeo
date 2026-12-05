@@ -84,9 +84,27 @@ def _load() -> None:
             ).fetchall()
         for code, name in rows:
             _cache[code] = name
+    _load_name_full()   # 2026-12-05 补记十七: 全量名称日刷新件(滞后根修复, 优先于静态快照)
     _load_bj92()
     _load_overrides()
     _loaded = True
+
+
+def _load_name_full() -> None:
+    """全量名称日刷新件 data/name_full_latest.json(analysis/name_full_refresh_daily.py 落盘,
+    akshare 全量表 5582 只, 实测含 11 只滞后更名正确现名)。优先级: overrides > name_full
+    > bj92 > stock_info —— overrides=人工核验最高, name_full=每日自动新于静态快照。
+    失败不阻断(降级为旧行为)。"""
+    import json
+    import os
+    p = r'D:\zcodesj\data\name_full_latest.json'
+    try:
+        if os.path.exists(p):
+            doc = json.load(open(p, encoding='utf-8'))
+            for code, name in (doc.get("names") or {}).items():
+                _cache[str(code)] = name
+    except Exception:
+        pass
 
 
 def _norm(code: str) -> str:
