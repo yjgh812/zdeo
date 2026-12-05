@@ -1,472 +1,302 @@
 {
- "300386": {
-  "name": "飞天诚信",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+ "000409": {
+  "name": "云鼎科技",
+  "root": "机器人概念",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
-  "cap_yi": 51.3,
-  "recurred": true
+  "cap_yi": 71.0,
+  "recurred": false
+ },
+ "300541": {
+  "name": "先进数通",
+  "root": "人形机器人",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 51.8,
+  "recurred": false
+ },
+ "002065": {
+  "name": "东华软件",
+  "root": "人形机器人",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 235.6,
+  "recurred": false
+ },
+ "301062": {
+  "name": "上海艾录",
+  "root": "DeepSeek概念股",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 28.8,
+  "recurred": false
  },
  "600571": {
   "name": "信雅达",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+  "root": "人形机器人",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
   "cap_yi": 49.8,
-  "recurred": true
+  "recurred": false
  },
- "002017": {
-  "name": "东信和平",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+ "300873": {
+  "name": "海晨股份",
+  "root": "机器人概念",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
-  "cap_yi": 80.6,
-  "recurred": true
+  "cap_yi": 42.7,
+  "recurred": false
+ },
+ "300339": {
+  "name": "润和软件",
+  "root": "机器人概念",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 337.7,
+  "recurred": false
  },
  "000066": {
   "name": "中国长城",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+  "root": "OLED",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
   "cap_yi": 457.1,
-  "recurred": true
- },
- "002222": {
-  "name": "福晶科技",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "中段",
-  "cap_yi": 270.6,
-  "recurred": true
+  "recurred": false
  },
  "300659": {
   "name": "中孚信息",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+  "root": "量子通信",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
   "cap_yi": 28.4,
-  "recurred": true
+  "recurred": false
+ },
+ "003007": {
+  "name": "直真科技",
+  "root": "DeepSeek概念股",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 46.2,
+  "recurred": false
+ },
+ "002037": {
+  "name": "保利联合",
+  "root": "乡村振兴",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 39.1,
+  "recurred": false
+ },
+ "002226": {
+  "name": "江南化工",
+  "root": "机器人概念",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 197.6,
+  "recurred": false
+ },
+ "600895": {
+  "name": "张江高科",
+  "root": "乡村振兴",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 486.6,
+  "recurred": false
+ },
+ "603169": {
+  "name": "兰石重装",
+  "root": "机器人概念",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 74.5,
+  "recurred": false
+ },
+ "002017": {
+  "name": "东信和平",
+  "root": "OLED",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 80.6,
+  "recurred": false
+ },
+ "002222": {
+  "name": "福晶科技",
+  "root": "信创",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 270.6,
+  "recurred": false
  },
  "002439": {
   "name": "启明星辰",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+  "root": "机器人概念",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
   "cap_yi": 182.8,
-  "recurred": true
+  "recurred": false
+ },
+ "002857": {
+  "name": "三晖电气",
+  "root": "机器人概念",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 21.5,
+  "recurred": false
+ },
+ "300386": {
+  "name": "飞天诚信",
+  "root": "量子通信",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 51.3,
+  "recurred": false
+ },
+ "603496": {
+  "name": "恒为科技",
+  "root": "机器人概念",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 72.9,
+  "recurred": false
+ },
+ "002436": {
+  "name": "兴森科技",
+  "root": "机器人概念",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 547.0,
+  "recurred": false
+ },
+ "300567": {
+  "name": "精测电子",
+  "root": "OLED",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 342.0,
+  "recurred": false
+ },
+ "002909": {
+  "name": "集泰股份",
+  "root": "OLED",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
+  "stage": "中段",
+  "cap_yi": 23.0,
+  "recurred": false
  },
  "002104": {
   "name": "恒宝股份",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+  "root": "OLED",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
   "cap_yi": 72.5,
-  "recurred": true
+  "recurred": false
  },
- "002212": {
-  "name": "天融信",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+ "603186": {
+  "name": "华正新材",
+  "root": "OLED",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
-  "cap_yi": 75.1,
-  "recurred": true
+  "cap_yi": 235.0,
+  "recurred": false
  },
- "601869": {
-  "name": "长飞光纤",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+ "300843": {
+  "name": "胜蓝股份",
+  "root": "OLED",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
-  "cap_yi": 2161.7,
-  "recurred": true
+  "cap_yi": 188.4,
+  "recurred": false
  },
- "003040": {
-  "name": "楚天龙",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+ "002855": {
+  "name": "捷荣技术",
+  "root": "OLED",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
-  "cap_yi": 66.2,
-  "recurred": true
+  "cap_yi": 29.4,
+  "recurred": false
  },
- "600850": {
-  "name": "电科数字",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+ "002947": {
+  "name": "恒铭达",
+  "root": "OLED",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
-  "cap_yi": 116.8,
-  "recurred": true
+  "cap_yi": 128.8,
+  "recurred": false
  },
- "300546": {
-  "name": "雄帝科技",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+ "002036": {
+  "name": "联创电子",
+  "root": "OLED",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
-  "cap_yi": 31.0,
-  "recurred": true
+  "cap_yi": 64.5,
+  "recurred": false
  },
- "600120": {
-  "name": "浙江东方",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
+ "603926": {
+  "name": "铁流股份",
+  "root": "机器人概念",
+  "first_seen": "20261203",
+  "last_seen": "20261203",
+  "days": 1,
   "stage": "中段",
-  "cap_yi": 157.1,
-  "recurred": true
- },
- "300077": {
-  "name": "国民技术",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "中段",
-  "cap_yi": 119.1,
-  "recurred": true
- },
- "000988": {
-  "name": "华工科技",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "中段",
-  "cap_yi": 736.5,
-  "recurred": true
- },
- "300752": {
-  "name": "隆利科技",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 36.3,
-  "recurred": true
- },
- "300227": {
-  "name": "光韵达",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 45.5,
-  "recurred": true
- },
- "002583": {
-  "name": "海能达",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 158.7,
-  "recurred": true
- },
- "301638": {
-  "name": "南网数字",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 603.5,
-  "recurred": true
- },
- "300667": {
-  "name": "必创科技",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 28.0,
-  "recurred": true
- },
- "603025": {
-  "name": "大豪科技",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 139.0,
-  "recurred": true
- },
- "300465": {
-  "name": "高伟达",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 45.0,
-  "recurred": true
- },
- "300634": {
-  "name": "彩讯股份",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 86.7,
-  "recurred": true
- },
- "600658": {
-  "name": "电子城",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 36.2,
-  "recurred": true
- },
- "603019": {
-  "name": "中科曙光",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 1171.3,
-  "recurred": true
- },
- "300895": {
-  "name": "铜牛信息",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 60.7,
-  "recurred": true
- },
- "300349": {
-  "name": "金卡智能",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 35.3,
-  "recurred": true
- },
- "000521": {
-  "name": "长虹美菱",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "中段",
-  "cap_yi": 51.7,
-  "recurred": true
- },
- "002179": {
-  "name": "中航光电",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 760.3,
-  "recurred": true
- },
- "002335": {
-  "name": "科华数据",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 181.6,
-  "recurred": true
- },
- "002935": {
-  "name": "天奥电子",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 58.1,
-  "recurred": true
- },
- "600131": {
-  "name": "国网信通",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 159.9,
-  "recurred": true
- },
- "603803": {
-  "name": "瑞斯康达",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 35.2,
-  "recurred": true
- },
- "300397": {
-  "name": "天和防务",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 44.9,
-  "recurred": true
- },
- "601789": {
-  "name": "宁波建工",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 58.2,
-  "recurred": true
- },
- "002967": {
-  "name": "广电计量",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 111.0,
-  "recurred": true
- },
- "002230": {
-  "name": "科大讯飞",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 874.1,
-  "recurred": true
- },
- "601179": {
-  "name": "中国西电",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 526.4,
-  "recurred": true
- },
- "301628": {
-  "name": "强达电路",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 59.5,
-  "recurred": true
- },
- "600522": {
-  "name": "中天科技",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 786.3,
-  "recurred": true
- },
- "601728": {
-  "name": "中国电信",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 6368.9,
-  "recurred": true
- },
- "600406": {
-  "name": "国电南瑞",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 1977.4,
-  "recurred": true
- },
- "000063": {
-  "name": "中兴通讯",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 1289.2,
-  "recurred": true
- },
- "600941": {
-  "name": "中国移动",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 22464.0,
-  "recurred": true
- },
- "600764": {
-  "name": "中国海防",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 113.1,
-  "recurred": true
- },
- "600050": {
-  "name": "中国联通",
-  "root": "抗量子密码/量子科技",
-  "first_seen": "20261204",
-  "last_seen": "20261204",
-  "days": 2,
-  "stage": "未启动",
-  "cap_yi": 1356.9,
-  "recurred": true
+  "cap_yi": 52.7,
+  "recurred": false
  }
 }

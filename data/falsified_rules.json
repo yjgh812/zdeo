@@ -2107,6 +2107,26 @@
     "data/PREREG_MARGIN_WEAK_CHASE_FILTER_20261128.json"
    ],
    "trial_budget": "exhausted; 翻案须新指纹+新前提"
+  },
+  "SHRINKVOL-LURK-V1": {
+   "status": "falsified",
+   "date": "2026-12-05",
+   "reason": "缩量潜伏型v1(低位250日分位<=30%+缩量5/60量比<=0.7+未启动5%+申万一级点火3%事件,T+1开盘入场持20交易日) 事件研究 G1 主判据 FAIL(冻结口径, m7独立盲算复核确认): 聚日超额主实现-0.18%(t=-0.44)/盲算-0.52%(t=-1.78) 均为负且不显著; 散点+0.44%(t=4.64)为事件聚类假显著(同日信号一荣俱荣灌水); G2/G3/G4 PASS(分年8/11正、2018+1.39%反优、与BOX/SCOUT两证伪档案零重叠=差异化真实但未转化为正边际); 风险声明兑现: 低位动量宇宙系统性负选择威胁未被推翻, 族整体关闭",
+   "evidence": [
+    "data/PREREG_SHRINKVOL_LURK_V1_20261205.json (指纹2c48c136ff5acd37)",
+    "reports/SHRINKVOL_LURK_EVENT_STUDY_20261205.md",
+    "data/shrinkvol_lurk_eventstudy_result_20261205.json",
+    "reports/shrinkvol_lurk_m7_check_result.json (m7盲算: 判决CONFIRMED, 2026尾部约定敏感性±0.7pp不翻转任何闸门)",
+    "reports/shrinkvol_lurk_m7_independent_check.py (独立实现可复跑)"
+   ],
+   "boundary_refs": [
+    "PROJECT_BOUNDARY §6 (2026-12-05 补登)"
+   ],
+   "related_falsified": [
+    "BOX-BREAKOUT-LOWPOS (9/4)",
+    "BREAKOUT-SCOUT-TRADEABLE (9/6)"
+   ],
+   "ban": "低位缩量潜伏族整体关闭禁复活, trial_budget=1已耗; 翻案须新指纹+新前提(如概念板块点火粒度/更严缩量定义/不同持有期), 且须引用本档案与两份同族证伪档案"
   }
  },
  "retired_strategies": [

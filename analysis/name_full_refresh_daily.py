@@ -33,7 +33,7 @@ def main():
     prev_n = 0
     if os.path.exists(OUT):
         try:
-            prev_n = len(json.load(open(OUT, encoding="utf-8")))
+            prev_n = len(json.load(open(OUT, encoding="utf-8")).get("names") or {})
         except Exception:
             prev_n = 0
     doc = {"updated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),

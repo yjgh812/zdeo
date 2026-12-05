@@ -1,0 +1,78 @@
+{
+  "name": "PREREG_SHRINKVOL_LURK_V1",
+  "display_name": "缩量潜伏型 v1（低位+缩量+行业点火事件的 T+20 事件研究）",
+  "version": 1,
+  "draft_date": "20261205",
+  "frozen_date": "20261205",
+  "status": "prereg_frozen_test_pending",
+  "owner": "D:\\zcodesj 主会话起草，待主人裁决冻结",
+  "status_history": [
+    "2026-12-05 起草: 主人框架审计后「继续」令走推荐主线=预注册立项, 判据呈主人冻结"
+  ],
+  "motivating_sample": {
+    "stock": "万向德农(600371)",
+    "note": "主人复盘样本; 波段全景表=reports/same_root_history_600371.md (24个月3波段: +45.1%/+67.7%/+36.2%, 龙虎榜时序36次)",
+    "attribution_boundary": "新闻档案仅覆盖2026-10-11后, 更早波段催化不可考; 归因止步于中层(种业题材+情绪+龙虎榜资金面), 判据不依赖未证实的催化假设"
+  },
+  "hypothesis": "合格宇宙个股处于低位缩量潜伏态(未启动)时, 其所属申万一级行业当日点火(涨幅>=3%), 次日开盘买入潜伏股, 持有20交易日, 相对同期同宇宙等权基准超额为正且统计显著",
+  "boundary_vs_falsified": {
+    "falsified_refs": [
+      {
+        "ref": "BOX-BREAKOUT-LOWPOS",
+        "date": "2026-09-04",
+        "summary": "低位横盘放量突破: 22215信号日聚簇-0.83%/t-3.70, 池内增量t-7.31, 正贡献全靠2019+2024两个V型反转年, 2018胜率28.9%, 三闸全FAIL禁复活"
+      },
+      {
+        "ref": "BREAKOUT-SCOUT-TRADEABLE",
+        "date": "2026-09-06",
+        "summary": "首板蓄势二波: 全历史5950笔均值-3.48% vs 基线+0.64%, 9/9年全负超额, 机理归因=确认日即情绪最热日追入买在动量衰竭点, 交易命题关闭禁接线"
+      }
+    ],
+    "key_differences": [
+      "入场时点本质不同: 彼=突破/涨停确认当日或次日追入(动量段), 此=点火事件前个股仍处缩量潜伏态(未启动段), 买的是'尚未涨'而非'正在涨'",
+      "彼两档案的负选择归因(确认日=情绪最热日/动量衰竭点)对此构不成直接打击: 此入场的时点风险特征(潜伏期波动收缩)与追入段(动量衰竭)机制相反",
+      "此以行业点火事件为触发(板块β驱动), 彼以个股自身涨停结构为触发(个股α追动)",
+      "如实风险声明: 低位动量宇宙可能系统性负选择(两档案共同指向), 此研究的第一使命=证伪这个威胁; 若池内增量不达闸, 该族整体关闭"
+    ],
+    "overlap_check_required": "回测须报告与BOX-BREAKOUT-LOWPOS信号日重叠率(判据要求<30%), 与BREAKOUT-SCOUT-TRADEABLE信号日重叠率同报; 任一>=30%视为同族翻案违反宪法§10-7"
+  },
+  "data_protocol": {
+    "price_source": "dragon_quant_qfq.db stock_daily_meta_qfq (qfq复权唯一价格源)",
+    "industry_source": "申万一级行业映射(系统既有行业映射表, 执行时冻结所用表名与快照日期)",
+    "event_day_T": "申万一级行业当日涨幅>=3%(板块点火) 且个股自身未涨停(潜伏确认)",
+    "stock_conditions_at_T": {
+      "low_position": "收盘价250交易日分位<=30%",
+      "shrink_volume": "近5日均量/近60日均量<=0.7",
+      "not_launched": "近5日收盘累计涨跌幅绝对值<=5%",
+      "tradeable": "非停牌, 非ST/科创/北交(宇宙过滤), 上市满60日"
+    },
+    "entry": "T+1开盘(next-bar, 禁用T日当日价防前视); T+1开盘涨停(开盘价=当日最高价且涨停)则视为不可成交剔除",
+    "exit": "持有20交易日收盘(T+20)",
+    "benchmark": "同期同宇宙等权基准(剔除同日停牌不可交易)",
+    "cost": "双边千三(系统真实口径回测器约定: 佣金万2.5+过户费万0.1+印花0.05%卖出, 预注册从简以双边千三保守计)",
+    "sample_window": "2016-01-01 ~ 2026-12-04 全历史(qfq库覆盖范围)"
+  },
+  "decision_rule_locked": {
+    "pass_all_required": [
+      "G1 主判据: T+20超额均值>=0 且 t>=2(按事件聚类稳健t)",
+      "G2 分年稳健: 正超额年份占比>=50% 且 剔除最佳年后整体超额仍>=0(防box死因=单年集中)",
+      "G3 2018针对性闸: 2018年超额>-2% 且 2018胜率>40%(box-breakout死于2018胜率28.9%)",
+      "G4 信号重叠: 与BOX-BREAKOUT-LOWPOS及BREAKOUT-SCOUT-TRADEABLE信号日重叠率各<30%"
+    ],
+    "fail_branch": "任一不过→FALSIFIED登记(SHRINKVOL-LURK-V1), trial_budget=1不重试, 低位缩量潜伏族整体关闭禁复活, 翻案须新指纹+新前提",
+    "pass_branch": "PASS_CANDIDATE不等于接线; 接线须主人裁决+wfa_gate独立验证(与combo-c同流程), 入表method_registry后 executor 接线"
+  },
+  "execution_plan": {
+    "step1": "冻结后一次性扫描全历史信号(qfq库2016-2026), 信号定义代码跑前写死并随判据指纹存档",
+    "step2": "事件研究+同宇宙等权基准对照+真实费用, 产出reports/SHRINKVOL_LURK_EVENT_STUDY_*.md",
+    "step3": "按decision_rule_locked四判据逐条出PASS/FAIL, 报告含与两份证伪档案的信号重叠率计算",
+    "step4": "三段式: m1供数(本步)→m2/m4/m6分析→m7校验官B1-B6核对→结论入档"
+  },
+  "trial_budget": 1,
+  "notes": [
+    "本prereg为草案(status=draft_pending_owner_freeze): 主人可改判据/阈值后冻结; 冻结时写入frozen_date+fingerprint_sha256(对冻结JSON规范化序列化取sha256), 之后判据不可改",
+    "申万一级点火阈值3%为v1草案值: 冻结后不可调参, 避免事后调优指控",
+    "板块粒度选择申万一级(31个, 稳健)而非概念板块(632个, 细但漂移): 概念粒度留给v2探索, 不入本次冻结"
+  ],
+  "fingerprint_sha256": "2c48c136ff5acd374c5d233b60eb4774159f59b157a8946824645dc1fbf7f355"
+}

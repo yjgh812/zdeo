@@ -247,7 +247,7 @@ def holder_num(code):
     except Exception as e:
         msg = str(e)
         if "频率" in msg:
-            return {"error": "tushare限频1次/分钟, 稍候重试"}
+            return {"error": "tushare限频1次/小时, 稍候重试"}
         return {"error": msg[:60]}
 
 
@@ -590,10 +590,11 @@ def update_pool(d8, results):
     today = datetime.datetime.strptime(d8, "%Y%m%d").date()
     seen = {}
     for rt in results:
-        for r in rt["candidates"]:
-            if r["position"] in ("未启动", "中段") and "域外" not in r["board"]:
-                seen[r["code"]] = {"name": r["name"], "root": rt["root"],
-                                   "stage": r["position"], "cap_yi": r["cap_yi"]}
+        low = [r for r in rt["candidates"] if r["position"] in ("未启动", "中段")
+               and "域外" not in r["board"]]
+        for r in low[:10]:  # 上界: 每根源入池≤10只(与md展示口径一致, 防池面无界膨胀)
+            seen[r["code"]] = {"name": r["name"], "root": rt["root"],
+                               "stage": r["position"], "cap_yi": r["cap_yi"]}
     aged = []
     for code, e in list(pool.items()):
         last = e.get("last_seen")
