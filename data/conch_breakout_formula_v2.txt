@@ -1,0 +1,24 @@
+{海螺式四段结构·高质量底部+突破确认选股 V2（2026-12-06，标准V2同步升级——新增缩量合格条件）}
+{V2 变更：新增 SHRINK 缩量合格（20日均额/250日均额≤0.8，预注册采纳 BOTTOM-SHRINK-RATIO08：
+ 底部成熟∧缩量 前瞻配对差 +1.63/+1.96/+3.31pp t=+5.6/+4.6/+5.2，胜月69-73%）}
+{两种用法：
+ 用法一（高质量底部池=榜单同源）：SHRINK AND MATURE AND POS<=0.7 AND C<=30 → 底部观察池
+ 用法二（突破确认信号=V1 口径+底部缩量背景）：SEL 行不变，可另加 AND SHRINK 收紧}
+{触发=确认日收盘后选股；实盘入场仍须：市场宽度≥40% + R37情绪闸 + executor全流程}
+{铁律：信号≠买入——21987入场实证无条件突破入场负超额；缩量是排序证据不是入场证据}
+AMOUNT20:=MA(AMOUNT,20);
+AMOUNT250:=MA(AMOUNT,250);
+SHRINK:=AMOUNT20/AMOUNT250<=0.8;
+MA250:=MA(C,250);
+V20:=MA(V,20);
+LOW250:=LLV(C,250);
+LOW40:=LLV(C,40);
+HIGH250:=HHV(C,250);
+CROSSUP:=CROSS(C,MA250);
+VOL1:=V>=1.5*V20;
+STAND3:=EVERY(C>MA250,3);
+MATURE:=LOW250<LOW40;
+POS:=(C-LOW250)/(HIGH250-LOW250);
+POOL: SHRINK AND MATURE AND POS<=0.7 AND C<=30;
+SEL: REF(CROSSUP,2) AND EVERY(C>MA250,3) AND REF(VOL1,2)
+     AND MATURE AND POS<=0.7 AND C<=30;
