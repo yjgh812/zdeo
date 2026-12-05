@@ -2164,6 +2164,38 @@
    "reason": "底部成熟(R1)状态内，成交额缩量(20日均额/250日均额≤0.8)前瞻超额显著优于不缩量组：同月配对差 r60 +1.63pp(t=+5.58)/r120 +1.96pp(t=+4.62)/r250 +3.31pp(t=+5.24)，胜月69-73%；预注册 PREREG_BOTTOM_SHRINK_VOLUME_20261206.md 冻结标准达成 → 采纳进标准V2。反向变体(20%分位口径 缩量乙)为负(-0.27~-0.74pp)不采纳。",
    "evidence": "analysis/bottom_shrink_volume_test_20261206.py(111368个月度截面) + reports/PREREG_BOTTOM_SHRINK_VOLUME_20261206.md + SOP四百四十八",
    "failure_attribution": "样本内单次检验；已接入 market_bottom_scan_daily.py 缩量合格标记列；乙口径(分位)与甲口径(比值)仅甲采纳"
+  },
+  "FOURSTAGE-COMBO-BREAKOUT-A": {
+   "status": "FALSIFIED",
+   "verified_date": "2026-12-06",
+   "reason": "材料硬性条件表完整组合(R1成熟∧年线下∧分位≤0.7∧回撤≥30%∧缩量≤0.8∧突破确认站稳3日+量1.5x∧板块共振≥40%∧日成交≥0.3亿) T+1收盘入场: T+120超额 -10.01pp(t=-2.98, n=2931, 胜率32.5%), T+60 -6.25pp(t=-2.99); 共振+回撤+流动性三条件未把已判死的突破入场拉正, 反而比裸R1+R2(-2.6~-5.2pp)更差; 宽度≥40%条件化不改善(-10.08 vs -9.82); 带-8%止损臂 -7.38pp 亦负。预注册 PREREG_FOURSTAGE_COMBO_20261206.md 冻结判定=FAIL。",
+   "evidence": {
+    "n_t60": 2926,
+    "n_t120": 2931,
+    "ex_t120_med": -10.01,
+    "t120_nw_t": -2.98,
+    "ex_t60_med": -6.25,
+    "t60_nw_t": -2.99,
+    "split_width40_med": -10.08,
+    "split_width_lt40_med": -9.82,
+    "stop_t120_med": -7.38
+   }
+  },
+  "FOURSTAGE-LEFTSIDE-B": {
+   "status": "FALSIFIED",
+   "verified_date": "2026-12-06",
+   "reason": "底部末期左侧埋伏组合(R1成熟∧缩量≤0.8∧年线下∧分位≤0.7∧流动性) 条件首现日次日收盘入场: T+120超额 -5.91pp(t=-3.57, n=51441, 胜率37.2%), T+60 -3.42pp(t=-2.31); 材料'高盈亏比在底部'的主张被5.1万入场实测否定; 宽度条件化不改善(-6.93 vs -5.60); 注意与已采纳的缩量V2配对差(+1.96pp)不矛盾: 缩量是'缩量组优于不缩量组'的排序证据, 不是'底部组合整体有正超额'的入场证据——成熟底部组合整体仍显著负。",
+   "evidence": {
+    "n_t60": 51524,
+    "n_t120": 51441,
+    "ex_t120_med": -5.91,
+    "t120_nw_t": -3.57,
+    "ex_t60_med": -3.42,
+    "t60_nw_t": -2.31,
+    "split_width40_med": -6.93,
+    "split_width_lt40_med": -5.6,
+    "stop_t120_med": -5.22
+   }
   }
  },
  "retired_strategies": [

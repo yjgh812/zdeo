@@ -53,6 +53,10 @@ def universe_daily_returns():
     q["code"] = q["code"].astype(str).str.zfill(6)
     q = q[q.close > 0].drop_duplicates(["code", "date"])
     q = q[~q.apply(lambda r: (r.code, r.date) in stset or "ST" in str(nmap.get(r.code, "")).upper(), axis=1)]
+    if q.empty:
+        idx = (1 + bm["ret"].astype(float)).cumprod()
+        bm = bm.assign(idx=idx.values)
+        return bm
     pv = q.pivot_table(index="date", columns="code", values="close", aggfunc="last").sort_index()
     ret = pv.pct_change().mean(axis=1, skipna=True).dropna()
     new = pd.DataFrame({"date": ret.index, "ret": ret.values})
