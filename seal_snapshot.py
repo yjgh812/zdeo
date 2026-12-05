@@ -129,19 +129,23 @@ def main() -> None:
     con0 = sqlite3.connect(f"file:{MAIN_DB}?mode=ro", uri=True)
     # 归属日修复(8/22)：14:57 抓的是"今天"的实时五档，但 hsj 当天数据要等晚班才入库，
     # 用 MAX(hsj) 会把实时数据错标成上一交易日并反复覆盖同一天。
-    # 正确口径：工作日(周一~五)运行 → 归属日=今天；周末/节假日或手动跑 → 归属日=hsj 最新交易日。
+    # 正确口径：工作日(周一~五)运行 → 归属日=今天；周末/节假日或手动跑 → 归属日=最新已过交易日。
     if a.date:
         trade_date = a.date
     elif date.today().weekday() < 5:
         _today_s = date.today().strftime("%Y%m%d")
         # 2026-08-24 修复: 节假日工作日休市时曾把上一交易日快照写入幽灵日期行;
-        # 与 hsj 交易日历核验, 非交易日回退 MAX(date)
-        if con0.execute("SELECT 1 FROM stock_daily_hsj WHERE date=? LIMIT 1", (_today_s,)).fetchone():
+        # 2026-12-06 修复: hsj 串码口径已作废停更(宪法§7, 停在20261203) → 12/4 起所有交易日
+        # 被误判非交易日→封单快照永久拒写。交易日核验改用 trading_calendar(覆盖至2026-12-31)。
+        if con0.execute("SELECT 1 FROM trading_calendar WHERE trade_date=?", (_today_s,)).fetchone():
             trade_date = _today_s
         else:
-            trade_date = str(con0.execute("SELECT MAX(date) FROM stock_daily_hsj").fetchone()[0])
+            trade_date = str(con0.execute(
+                "SELECT MAX(trade_date) FROM trading_calendar WHERE trade_date<=?", (_today_s,)).fetchone()[0])
     else:
-        trade_date = str(con0.execute("SELECT MAX(date) FROM stock_daily_hsj").fetchone()[0])
+        trade_date = str(con0.execute(
+            "SELECT MAX(trade_date) FROM trading_calendar WHERE trade_date<=?",
+            (date.today().strftime("%Y%m%d"),)).fetchone()[0])
     con0.close()
     # 2026-09-23 覆写守卫: rebuild 态(非盘中窗口)或归属日≠今天时, 禁止覆盖已有 live 实拍行。
     # 实证链: ①9/23 凌晨 03:45 重跑以旧判定(<15:30 即 live)身份把 9/22 实拍 93 行(7真封)
