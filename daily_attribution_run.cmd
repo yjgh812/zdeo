@@ -15,3 +15,5 @@ rem 2026-12-05: same-root candidate screener (lateral extrapolation, zero trade 
 "C:\Program Files\Python313\python.exe" -u "D:\zcodesj\nextday_buy_list.py" >> "D:\zcodesj\data\daily_attribution_run.log" 2>&1
 "C:\Program Files\Python313\python.exe" -u "D:\zcodesj\shadow_track_20261109.py" --update >> "D:\zcodesj\data\daily_attribution_run.log" 2>&1
 "C:\Program Files\Python313\python.exe" -u "D:\zcodesj\experiment_scorecard.py" >> "D:\zcodesj\data\daily_attribution_run.log" 2>&1
+rem 2026-12-05: holdings stage sentinel (MA250 stage watch, read-only, zero trade rights)
+"C:\Program Files\Python313\python.exe" -u "D:\zcodesj\stage_holdings_daily.py" >> "D:\zcodesj\data\daily_attribution_run.log" 2>&1

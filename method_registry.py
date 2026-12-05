@@ -15,6 +15,15 @@ import json
 
 # 四法对照实验臂（名称来源: 主人定谳 + bt_full_2016_2026.py 四法定义 + 周一12只计划注记）
 REGISTRY = {
+    "stage_pb_v1": {
+        "name": "上涨段回调企稳 v1",
+        "aliases": ["阶段回调企稳", "海螺方向v1"],
+        "family": "阶段识别族",
+        "verified": False,
+        "verified_by": "主人 2026-12-05 令「看样子像对的，还需模拟盘买入后验证，但是要标注选股方法」授权入表；首验=2026-12-07 模拟盘买入批前瞻表现，标记未验证",
+        "evidence": "analysis/screen_for_master_20261205.py 八层判据冻结（上涨段+回调区+企稳等，出处=当日阶段侦察与规律库）；呈报=reports/SCREEN3_FINAL_20261205.md",
+    },
+
     "dip_fb_v1": {
         "name": "探底修复 v1",
         "aliases": ["底部反转首板", "底反首板"],
@@ -74,6 +83,18 @@ REGISTRY = {
         "evidence": "主人令 2026-11-15「四川成渝，明天模拟盘买入100股，并标注买入方法」; "
                     "方法产物 scan_slow_bull.py + slow_bull_scan.csv + slow_bull_report.md "
                     "（工作区 draft-522e3a2f-c708-4d24-9c37-952e099c43ad, 基准20261113收盘）",
+    },
+    "quiet_accum_v1": {
+        "name": "缩量潜伏型 v1",
+        "aliases": ["缩量潜伏型", "Q6", "策略六", "quiet_accum"],
+        "family": "前向验证六套（PREREG v6）",
+        "verified": False,
+        "verified_by": "主人 2026-12-05 令「先办注册」授权入表；前向验证进行中（首批 2026-12-07，判决 2027-02-05），标记未验证",
+        "evidence": "PREREG_v6_quiet_accum_20261204.md（规则冻结五条：20日均额≤0.5亿+位置250日<0.7+"
+                    "行业当日>1.5%+近5日>5% A档/>0% B档；买入=次日开盘；-8%止损；持20交易日）；"
+                    "回测基线 A档 +6.43%/65.5%，正超额 8/8 年（test_v6_final.py，2017-2026，n=1,704）；"
+                    "前向台账 forward_test_v6_ledger.jsonl（12/03 批 134 条 quasi_forward，f1 -5.08%；"
+                    "正式前向自 12/07 起）",
     },
 }
 
