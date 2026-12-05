@@ -57,7 +57,15 @@ def load_ledger():
     if bad:
         print('[FAIL] 台账坏行 %d 条（fail-loud）' % bad, file=sys.stderr)
         sys.exit(2)
-    return rows
+    # 20261205 口径修复: 台账为 UPSERT 追加式(同一 PD 多行, 最新行为准)。
+    # 旧行为按行不去重 → 已销账条目(PD-012/050/052/053/054)的历史 open 行被计入,
+    # 日报 open 虚高(12 vs 真值 7)。且状态值大小写混乱(open/OPEN 26 种键结构并存),
+    # `== 'open'` 精确比较存在漏报面。修复=按 id 去重取最新行 + status 归一小写。
+    dedup = {}
+    for r in rows:
+        dedup[r['id']] = r
+        dedup[r['id']]['status'] = str(dedup[r['id']]['status']).strip().lower()
+    return list(dedup.values())
 
 
 def load_trade_dates(min_date):

@@ -123,8 +123,17 @@ def step3_quality_check():
 def step4_universe_portrait():
     """宇宙画像三件套(snapshot/brief/双门影子) — 2026-10-02 接入, 详见 universe_portrait_daily.py"""
     import subprocess as sp
-    r = sp.run([sys.executable, os.path.join(ROOT, "universe_portrait_daily.py")],
-               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=2400)
+    # 2026-12-05: 2400s 已被链长增长顶到(12/3 全链2283.9s贴限, 12/4 超时rc=1) → 3600s 留余量;
+    # 超时不再裸异常掀链, 改结构化诊断输出(fail-loud 保持rc!=0 可被失败探针看见)
+    UP_TIMEOUT = 3600
+    t0 = time.time()
+    try:
+        r = sp.run([sys.executable, os.path.join(ROOT, "universe_portrait_daily.py")],
+                   capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=UP_TIMEOUT)
+    except sp.TimeoutExpired:
+        print(f"  [4-UP:TIMEOUT] step4 子链超时被杀(>{UP_TIMEOUT}s, 实跑{time.time()-t0:.0f}s); "
+              "链长增长趋势需中期治理(拆步/降频), 产物可能部分落盘, 以产物mtime为准")
+        raise  # 保持非零退出: 失败探针必须看得见
     for line in (r.stdout or "").strip().splitlines()[-6:]:
         print("  [4-UP]", line)
     if r.returncode != 0:
