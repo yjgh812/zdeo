@@ -219,6 +219,11 @@ def main():
     #     结算=防过拟合的前向证据链。零交易权, 失败不阻断。约1分钟。
     run("每日候选榜单", [sys.executable, "-u", r"D:\zcodesj\candidate_rank_daily.py"],
         cwd=r"D:\zcodesj")
+    # 4l) 候选榜单前向结算器(2026-12-06 接入): 读榜单台账, 对已满 60/120 交易日的 cohort
+    #     结算 个股qfq收益-全市场等权收益(剔ST,与历史回测同口径) → 超额中位/胜率落盘 JSON。
+    #     只如实结算报告, 判定须未来预注册。基准序列缓存在 parquet 每日增量。零交易权, 失败不阻断。
+    run("候选榜单前向结算", [sys.executable, "-u", r"D:\zcodesj\candidate_rank_settle.py"],
+        cwd=r"D:\zcodesj")
     # 5) 22:00 链产物台账对账+断点自愈(2026-09-10 接管原 02:00 凌晨三合一第零步——
     #    该 automation 已从 CronList 消失且两职能断供; 审计上一工作日 22:00 链产物
     #    齐全性+automation_runs 台账, 缺失幂等断点 --resume 续跑; 失败不阻断)

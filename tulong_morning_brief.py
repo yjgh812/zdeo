@@ -387,8 +387,22 @@ def candidate_line() -> str:
             return f"⚪ 候选榜单：空池（{s.get('note','')}） ｜ 数据日 {s.get('price_date')}"
         head = "、".join("%s(%s)" % (x.get("name", ""), x.get("code", "")) for x in top[:5])
         nfc = s.get("n_forecast_mark") or 0
+        # 前向结算摘要（如已满窗口的 cohort 存在）
+        stxt = ""
+        try:
+            with open(r"D:\zcodesj\data\candidate_rank_settle_latest.json", encoding="utf-8") as f2:
+                st = json.load(f2)
+            done = st.get("settle") or []
+            if done:
+                last60 = [x for x in done if x.get("horizon") == "r60"]
+                if last60:
+                    z = last60[-1]
+                    stxt = " ｜ 前向已结算 %d 项(最近 %s: 超额%+.1fpp 胜率%.0f%%)" % (
+                        len(done), z.get("date"), z.get("med_ex", 0), (z.get("win") or 0) * 100)
+        except Exception:
+            pass
         return (f"📋 候选榜单：池{s.get('n_pool')}→排序域{s.get('n_universe')}，Top20"
-                f"（预增标记{nfc}） ｜ 前五：{head} ｜ 数据日 {s.get('price_date')}")
+                f"（预增标记{nfc}）{stxt} ｜ 前五：{head} ｜ 数据日 {s.get('price_date')}")
     except Exception as e:
         return f"⚪ 候选榜单：N/A({type(e).__name__}) ｜ 夜链 4k 产出后自动出现"
 
