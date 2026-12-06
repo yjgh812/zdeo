@@ -47,9 +47,13 @@ def main():
     above = (pv > ma250).where(ma250.notna(), False)
     cross = above & ~above.shift(1).fillna(True)
     vv = q.pivot_table(index="date", columns="code", values="volume", aggfunc="last").astype("float32").reindex(dates)
-    volok = vv >= 1.5 * vv.rolling(20, min_periods=20).mean()
-    stand3 = above.rolling(20, min_periods=20).min() == 1   # V1.3(2026-12-06): 站稳3→20日, 全市场实证跌回率79.5%→60.9%/超额-5.67→-4.52pp(数据支持的最优口径)
-    confirm = cross.shift(2).fillna(False) & volok.shift(2).fillna(False) & stand3
+    # V1.4(2026-12-06 数据反转): 量比阈值实验显示温和上穿优于爆量上穿(量比>=1.5 T60 -4.36pp vs 无要求 -3.88pp)
+    # → 突破确认不再要求上穿日放量, 上穿日量比作为披露列并按温和优先排序
+    volr_mat = vv / vv.rolling(20, min_periods=20).mean()
+    stand_d = 20                                            # V1.3: 站稳20日(数据支持最优:跌回率79.5→60.9%/超额-5.67→-4.52pp)
+    aboveN = above.rolling(stand_d, min_periods=stand_d).min() == 1
+    firstN = aboveN & ~aboveN.shift(1).fillna(True)          # 首次达成连续stand_d日=确认日
+    confirm = firstN                                          # V1.4: 量能不再作为确认条件(温和上穿优于爆量,数据反转)
     fail_x = cross & ~(above.rolling(10, min_periods=1).min().shift(-9).fillna(0).astype(bool))
     fb = fail_x.fillna(False).values
     fc = np.zeros(pv.shape, dtype="int32")
@@ -57,7 +61,7 @@ def main():
         fc[i] = (fc[i-1] if i > 0 else 0) + fb[i] - (fb[i-90] if i >= 90 else 0)
     fail_90 = pd.DataFrame(fc, index=pv.index, columns=pv.columns)
     valid_counts = pv.notna().sum()
-    ok, drop_break, drop_vol, drop_fall = [], 0, 0, 0
+    ok, drop_break, drop_vol, drop_fall, drop_weak = [], 0, 0, 0, 0
     cb = confirm.fillna(False).values
     A = above.fillna(False).values
     M = ma250.values
@@ -76,12 +80,11 @@ def main():
         dist = (px / ma_c - 1) * 100
         if not (0 <= dist <= 30): continue
         volr = float(vv.iloc[ic, j] / max(float(vv[c].rolling(20, min_periods=20).mean().iloc[ic]), 1e-9))
-        if volr < 1.2:
-            drop_vol += 1
-            continue
+        # V1.4: 量能不再作为排雷条件(数据反转:温和上穿优于爆量,量比仅作披露列)
         f90 = int(fail_90[c].iloc[ic - 1]) if ic > 0 else 0
         if f90 >= 2:
             continue
+        days_since = T - ic
         seg = pv[c].iloc[ic:T + 1].dropna()
         seg_ma = ma250[c].iloc[ic:T + 1].reindex(seg.index)
         if len(seg_ma) == 0 or seg_ma.isna().any() or not bool((seg.values > seg_ma.values).all()):
@@ -93,9 +96,17 @@ def main():
         if px < up_close:
             drop_fall += 1
             continue
+        # V1.5 新增排雷（2026-12-06 主人指正四川成渝）: 转弱剔除——
+        # 确认后高点回撤≥10% = 突破段已走完转弱（四川成渝型）, 移出确认区
+        if len(seg) and px < float(seg.max()) * 0.90:
+            drop_weak += 1
+            continue
+        # V1.3.1 语义修正（2026-12-06）: 确认后不足20td = 观察中（站稳检验未到期, 非淘汰）
+        state = "观察中(站稳检验%d/20天)" % min(days_since, 20) if days_since < 20 else "已满20天检验"
         ok.append(dict(code=c, name=nm, 行业="", 现价=round(px, 2), 确认日=dates[ic],
                        距年线=round(dist, 1), 突破量比=round(volr, 2),
-                       前90日假上穿=f90, 突破后天数=int(T - ic)))
+                       前90日假上穿=f90, 突破后天数=int(T - ic), 状态=state,
+                       高点回撤=round((px / float(seg.max()) - 1) * 100, 1)))
     ok.sort(key=lambda x: (x["前90日假上穿"], x["距年线"]))
     status = dict(updated=time.strftime("%Y-%m-%d %H:%M"), price_date=dates[T],
                   方法="CONCH-BREAKOUT-METHOD-V1.1宽口径(冻结口径见data/breakout_v11_method_frozen.md)",
