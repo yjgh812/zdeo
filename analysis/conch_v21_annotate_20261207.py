@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """conch_v21_annotate_20261207.py -- V2.1 全池标注层（概念双源+热点行业/动量+全池独立校验）。"""
-import json, os, sqlite3, sys
+import json, os, sqlite3, sys, datetime
 import numpy as np, pandas as pd
 
 for _s in (sys.stdout, sys.stderr):
@@ -17,6 +17,29 @@ OUT = os.environ.get("CONCH_V21_ANNOT_OUT") or r"D:/zcodesj/data/conch_v21_annot
 
 d = json.load(open(SCAN, encoding="utf-8"))
 pdate = d["price_date"]
+
+# 业绩预告（PD-057：yjyg_forecast.db，akshare 东财源；取价格数据日前180天内最新一期归母净利润预告）
+POS_TYPES = ("预增", "略增", "扭亏", "续盈", "减亏")
+forecast_mark = {}
+try:
+    cut = (datetime.datetime.strptime(pdate, "%Y%m%d") - datetime.timedelta(days=180)).strftime("%Y%m%d")
+    yc = sqlite3.connect(r"file:D:/zcodesj/data/yjyg_forecast.db?mode=ro", uri=True)
+    yf = pd.read_sql(
+        "SELECT code,end_date,ann_date,type,change_pct,growth_min,growth_max FROM forecast_v2 "
+        "WHERE indicator LIKE '%净利润%' AND indicator NOT LIKE '%扣除%' AND ann_date>=? "
+        "ORDER BY code,ann_date", yc, params=(cut,))
+    yc.close()
+    for code, g in yf.groupby("code"):
+        r = g.iloc[-1]   # 最新公告一条
+        t = str(r["type"])
+        if t in POS_TYPES:
+            pct = r["change_pct"]
+            if pd.isna(pct) and pd.notna(r["growth_max"]):
+                pct = r["growth_max"]
+            forecast_mark[code] = dict(type=t, pct=(round(float(pct), 0) if pd.notna(pct) else None),
+                                       ann=str(r["ann_date"]), end=str(r["end_date"]))
+except Exception as e:
+    print("业绩预告标记不可用(%s)" % str(e)[:80])
 
 cf = sqlite3.connect(f"file:{FDB}?mode=ro", uri=True)
 cm = pd.read_sql("SELECT code,concept FROM concept_map", cf)
@@ -67,6 +90,13 @@ def annotate(x):
         elif mp <= 0.2:
             tags.append("短期弱势")
     x["热点"] = "+".join(tags)
+    fm = forecast_mark.get(c)
+    if fm:
+        x["业绩预告"] = "%s%s%%(%s公告,期%s)" % (
+            fm["type"], ("%+.0f" % fm["pct"] if fm["pct"] is not None else ""),
+            fm["ann"][4:], fm["end"][4:6] + "月")
+    else:
+        x["业绩预告"] = ""
     return x
 
 

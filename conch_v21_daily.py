@@ -11,6 +11,7 @@
 import os, subprocess, sys, time
 
 ROOT = r"D:\zcodesj"
+YJYG_PY = os.path.join(ROOT, "yjyg_collector_daily.py")
 SCAN_PY = os.path.join(ROOT, "analysis", "conch_v21_scan_20261207.py")
 ANNOT_PY = os.path.join(ROOT, "analysis", "conch_v21_annotate_20261207.py")
 SCAN_OUT = os.path.join(ROOT, "data", "conch_v21_scan_latest.json")
@@ -45,6 +46,9 @@ def run(name, py):
 
 
 def main():
+    # 第0步：业绩预告采集（PD-057）。失败只告警不阻断——标注层对预告库缺失有容错，清单照常产出。
+    if not run("业绩预告采集", YJYG_PY):
+        log("⚠ 业绩预告采集失败，本轮清单业绩预告列将沿用旧数据/留空（不阻断）")
     if not run("V2.1扫描", SCAN_PY):
         return 1
     if not run("V2.1标注", ANNOT_PY):
