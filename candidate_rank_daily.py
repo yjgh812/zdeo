@@ -3,7 +3,8 @@
 
 管线: 4j 全市场成熟底部池 → 缩量合格子集 → PIT 排序层 → Top20 落盘 + 前向台账。
 因子全部为本地已验证排序证据: 缩量V2(+1.96pp t=+4.62) / 行业内相对低PB(+3.22pp t=4.55) /
-利润改善(+0.88pp t=7.56) / 预告确认(+1.21pp T+60, 数据止2026-04仅作标记列)。
+利润改善(+0.88pp t=7.56) / 预告确认(+1.21pp T+60, 仅作标记列；2026-12-07 数据源切至
+yjyg_forecast.db，老 forecast 表止 2026-04 曾致该列静默全空两个月)。
 排序 = 三因子 pct-rank 等权均值（透明不拍权重）；排雷 = 现价>30 剔除（铁律3）。
 前向台账 jsonl 记录上榜价，未来 T+60/120 结算 = 防过拟合的前向证据链。
 """
@@ -22,6 +23,7 @@ QFQ = r"D:\workbuddyspace\factor_engine\data\dragon_quant_qfq.db"
 SCAN = r"D:\zcodesj\data\market_bottom_scan_latest.json"
 IND = r"D:\zcodesj\data\industry_group_map_snapshot.db"
 FDB = r"D:\workbuddyspace\databases\fundamental_data.db"
+YJYG_DB = r"D:\zcodesj\data\yjyg_forecast.db"
 OUT = r"D:\zcodesj\data\candidate_rank_latest.json"
 LEDGER = r"D:\zcodesj\data\candidate_rank_ledger.jsonl"
 PRICE_CAP = 30.0
@@ -67,17 +69,24 @@ def main():
     try:
         import datetime as _dt
         cutoff = (_dt.date.today() - _dt.timedelta(days=180)).strftime("%Y%m%d")
-        con = sqlite3.connect(f"file:{FDB}?mode=ro", uri=True)
-        f = pd.read_sql("SELECT ts_code, type, p_change_max, ann_date FROM forecast "
-                        "WHERE type IN ('预增','略增','扭亏') AND ann_date>=?", con, params=(cutoff,))
+        # 2026-12-07 切源(PD-057 落地): 老 fundamental_data.forecast 止 2026-04-01，
+        # 180 天窗口内自 2026-06 起恒 0 行=本列静默失效两个月；改读 yjyg_forecast.db
+        # (akshare 东财源，每晚 4n 第0步刷新)。只取归母净利润行，避免扣非/营收串指标。
+        con = sqlite3.connect(f"file:{YJYG_DB}?mode=ro", uri=True)
+        f = pd.read_sql("SELECT code, type, change_pct, growth_max, ann_date FROM forecast_v2 "
+                        "WHERE type IN ('预增','略增','扭亏') AND ann_date>=? "
+                        "AND indicator LIKE '%净利润%' AND indicator NOT LIKE '%扣除%'",
+                        con, params=(cutoff,))
         con.close()
-        log("预告标记窗口: ann_date>=%s (数据止2026-04, 陈旧预告不标记)" % cutoff)
+        log("预告标记窗口: ann_date>=%s (yjyg_forecast.db, 命中%d行)" % (cutoff, len(f)))
         for _, r in f.iterrows():
-            c = str(r.ts_code)[:6]
-            if c in cset and (c not in fmark or (r.p_change_max or 0) > fmark[c][0]):
-                fmark[c] = (float(r.p_change_max or 0), str(r.type))
+            c = str(r["code"]).zfill(6)
+            pct = r["change_pct"] if pd.notna(r["change_pct"]) else r["growth_max"]
+            pct = float(pct) if pd.notna(pct) else 0.0
+            if c in cset and (c not in fmark or pct > fmark[c][0]):
+                fmark[c] = (pct, str(r["type"]))
     except Exception as e:
-        log("预告表不可用(%s) → 标记列空" % str(e)[:50])
+        log("预告库不可用(%s) → 标记列空" % str(e)[:50])
 
     # H-B: 大周期低点（500 交易日窗口）批量查询
     lo500 = {}

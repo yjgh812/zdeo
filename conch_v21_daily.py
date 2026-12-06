@@ -15,6 +15,7 @@ YJYG_PY = os.path.join(ROOT, "yjyg_collector_daily.py")
 SCAN_PY = os.path.join(ROOT, "analysis", "conch_v21_scan_20261207.py")
 ANNOT_PY = os.path.join(ROOT, "analysis", "conch_v21_annotate_20261207.py")
 SETTLE_PY = os.path.join(ROOT, "conch_v21_settle.py")
+DOC_CHECK_PY = os.path.join(ROOT, "analysis", "conch_v21_doc_check_20261207.py")
 SCAN_OUT = os.path.join(ROOT, "data", "conch_v21_scan_latest.json")
 ANNOT_OUT = os.path.join(ROOT, "data", "conch_v21_annotated_latest.json")
 
@@ -57,6 +58,9 @@ def main():
     # 第3步：前向结算（已满60/120日的cohort才结算；新台账不满期→如实空，不阻断）
     if not run("V2.1前向结算", SETTLE_PY):
         log("⚠ 前向结算失败（不阻断，不影响清单）")
+    # 第4步：口径守卫（冻结文档 vs 代码 逐项一致，毫秒级；FAIL 只告警不阻断）
+    if not run("口径文档守卫", DOC_CHECK_PY):
+        log("⚠ 口径文档与代码不一致！请先改 data/conch_v21_method_frozen.md 再改代码（本次清单仍产出）")
     log("=== 海螺双法V2.1每日刷新完成（纯观察，零交易权）===")
     return 0
 
