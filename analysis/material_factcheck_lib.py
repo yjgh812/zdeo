@@ -93,6 +93,7 @@ def _load_vipdoc_ohlc(code: str, start: str, end: str):
         "high": raw["high"] / 100.0,
         "low": raw["low"] / 100.0,
         "close": raw["close"] / 100.0,
+        "amount": raw["amount"],       # 原始单位（量比=比率，量纲抵消）
     })
     df = df[(df.date >= start) & (df.date <= end) & (df.close > 0)]
     if df.empty:
@@ -258,13 +259,54 @@ def longest_stand_above(s: pd.Series, d0: str, d1: str, price: float):
     return dict(days=best, start_date=best_start)
 
 
+def vol_ratio(code: str, date: str, adjust: str = "raw"):
+    """单日量比 = 当日成交额 ÷ 含当日的前 20 个交易日均额（对齐项目冻结口径，台账四百八十七）。
+    数据源：vipdoc amount（元）→ baostock amount。"""
+    ts = pd.Timestamp(date)
+    pre = (ts - pd.Timedelta(days=40)).strftime("%Y%m%d")
+    if adjust == "raw":
+        df = _load_vipdoc_ohlc(code, pre, date)
+        if df is not None:
+            # 量比=比率：分子分母同源同量纲（vipdoc amount=f4 原始单位），量纲抵消
+            am = df["amount"]
+            i = df.index.get_loc(date)
+            win = am.iloc[max(0, i - 19):i + 1]
+            return dict(ratio=float(am.iloc[i] / win.mean()), source="vipdoc_raw",
+                        day_amount=float(am.iloc[i]), win_mean=float(win.mean()))
+    import baostock as bs
+    m = _market(code)
+    lg = bs.login()
+    if lg.error_code != "0":
+        raise RuntimeError(f"baostock login 失败: {lg.error_msg}")
+    try:
+        rs = bs.query_history_k_data_plus(f"{m}.{_fmt_code(code)}", "date,amount",
+                                          start_date=f"{pre[:4]}-{pre[4:6]}-{pre[6:]}",
+                                          end_date=f"{date[:4]}-{date[4:6]}-{date[6:]}",
+                                          frequency="d", adjustflag="3")
+        rows = []
+        while rs.error_code == "0" and rs.next():
+            rows.append(rs.get_row_data())
+    finally:
+        bs.logout()
+    df = pd.DataFrame(rows, columns=["date", "amount"])
+    if df.empty:
+        raise RuntimeError(f"{code} {date}: 量比数据源无数据")
+    df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
+    df = df.dropna().set_index("date")
+    df.index = df.index.str.replace("-", "")
+    i = df.index.get_loc(date)
+    win = df["amount"].iloc[max(0, i - 19):i + 1]
+    return dict(ratio=float(df["amount"].iloc[i] / win.mean()), source="baostock_raw",
+                day_amount=float(df["amount"].iloc[i]), win_mean=float(win.mean()))
+
+
 # ---------------------------------------------------------------- CLI
 def main():
     if "--selftest" in sys.argv:
         return selftest()
     ap = argparse.ArgumentParser(description="外部材料个股事实断言核验工具")
     ap.add_argument("code")
-    ap.add_argument("action", choices=["mdd", "range", "cross_ma250", "stand_days", "extreme", "day_pct"])
+    ap.add_argument("action", choices=["mdd", "range", "cross_ma250", "stand_days", "extreme", "day_pct", "vol_ratio"])
     ap.add_argument("--start", required=True)
     ap.add_argument("--end", required=True)
     ap.add_argument("--price", type=float, default=None)
@@ -283,6 +325,12 @@ def main():
             ap.error("day_pct 需要 --date YYYYMMDD")
         r = day_pct(a.code, a.date, a.adjust)
         print(f"[数据源] {r['source']} | {a.date} 收盘 {r['close']:.2f}，较前收 {r['prev_close']:.2f} 涨幅 {r['pct']:+.2f}%")
+        return
+    if a.action == "vol_ratio":
+        if a.date is None:
+            ap.error("vol_ratio 需要 --date YYYYMMDD")
+        r = vol_ratio(a.code, a.date, a.adjust)
+        print(f"[数据源] {r['source']} | {a.date} 量比 {r['ratio']:.2f}（当日额 {r['day_amount']/1e8:.3f}亿 ÷ 含当日前20日均 {r['win_mean']/1e8:.3f}亿）")
         return
     need_pre = a.action == "cross_ma250"
     s, src = load_close(a.code, (a.start if not need_pre else _shift_back(a.start, PRE_MA250)),
@@ -360,9 +408,11 @@ def selftest():
     r = extreme("000977", "20240201", "20240229", "low", "raw")
     chk("低=26.62", abs(r["price"] - 26.62) < 0.02, f"实测 {r['price']:.2f}@{r['date']} src={r['source']}")
 
-    print("自测 9/9：运达 300440 单日涨幅 2025-04-09（raw）— 期望 +11.62%")
+    print("自测 9/9：运达 300440 单日涨幅+量比 2025-04-09（raw）— 期望涨幅 +11.62%、量比 ≈1.49（材料称超2倍，实测不符）")
     r = day_pct("300440", "20250409", "raw")
     chk("涨幅 +11.62%", abs(r["pct"] - 11.62) < 0.05, f"实测 {r['pct']:+.2f}% src={r['source']}")
+    r2 = vol_ratio("300440", "20250409", "raw")
+    chk("量比 ≈1.49", abs(r2["ratio"] - 1.49) < 0.05, f"实测 {r2['ratio']:.2f} src={r2['source']}")
 
     print("SELFTEST:", "ALL PASS" if ok_all else "FAIL — 禁止用于核验，先修")
 
