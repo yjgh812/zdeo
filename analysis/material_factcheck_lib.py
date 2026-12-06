@@ -414,6 +414,10 @@ def selftest():
     r2 = vol_ratio("300440", "20250409", "raw")
     chk("量比 ≈1.49", abs(r2["ratio"] - 1.49) < 0.05, f"实测 {r2['ratio']:.2f} src={r2['source']}")
 
+    print("附测：三一重工 600031 盘中最高 2021-02-18（raw）— 期望 50.30（二十批唯一成立案例，历史大顶）")
+    r = extreme("600031", "20210215", "20210222", "high", "raw")
+    chk("高=50.30", abs(r["price"] - 50.30) < 0.02, f"实测 {r['price']:.2f}@{r['date']} src={r['source']}")
+
     print("SELFTEST:", "ALL PASS" if ok_all else "FAIL — 禁止用于核验，先修")
 
 
