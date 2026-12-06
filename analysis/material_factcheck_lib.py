@@ -300,18 +300,48 @@ def vol_ratio(code: str, date: str, adjust: str = "raw"):
                 day_amount=float(df["amount"].iloc[i]), win_mean=float(win.mean()))
 
 
+# ---------------------------------------------------------------- v2.1 新增：结构类断言原语（低点序列/周期振幅，源自五百零四）
+def _period_key(d: str, freq: str) -> str:
+    if freq == "Y":
+        return d[:4]
+    if freq == "M":
+        return d[:6]
+    return f"{d[:4]}Q{(int(d[4:6]) - 1) // 3 + 1}"  # Q
+
+
+def lows_by_period(code: str, d0: str, d1: str, freq: str = "Q", adjust: str = "raw"):
+    """按周期分段的盘中低点序列——核验「底部抬高/降低」类结构断言。
+    返回 DataFrame[period, low]（按周期升序）。"""
+    df = _load_ohlc_any(code, d0, d1, adjust)[0]
+    df = df.copy()
+    df["p"] = [_period_key(d, freq) for d in df.index]
+    return df.groupby("p")["low"].min().to_frame()
+
+
+def amp_by_period(code: str, d0: str, d1: str, freq: str = "Y", adjust: str = "raw"):
+    """按周期分段的振幅序列——核验「收敛/发散」类结构断言。
+    返回 DataFrame[period, hi, lo, amp_pct]（amp_pct=(hi/lo-1)*100）。"""
+    df = _load_ohlc_any(code, d0, d1, adjust)[0]
+    df = df.copy()
+    df["p"] = [_period_key(d, freq) for d in df.index]
+    g = df.groupby("p").agg(hi=("high", "max"), lo=("low", "min"))
+    g["amp_pct"] = ((g["hi"] / g["lo"] - 1) * 100).round(1)
+    return g.round(2)
+
+
 # ---------------------------------------------------------------- CLI
 def main():
     if "--selftest" in sys.argv:
         return selftest()
     ap = argparse.ArgumentParser(description="外部材料个股事实断言核验工具")
     ap.add_argument("code")
-    ap.add_argument("action", choices=["mdd", "range", "cross_ma250", "stand_days", "extreme", "day_pct", "vol_ratio"])
+    ap.add_argument("action", choices=["mdd", "range", "cross_ma250", "stand_days", "extreme", "day_pct", "vol_ratio", "lows_seq", "amp_seq"])
     ap.add_argument("--start", required=True)
     ap.add_argument("--end", required=True)
     ap.add_argument("--price", type=float, default=None)
     ap.add_argument("--kind", choices=["high", "low"], default=None)
     ap.add_argument("--date", default=None)
+    ap.add_argument("--freq", choices=["Q", "M", "Y"], default="Q")
     ap.add_argument("--adjust", choices=["qfq", "raw"], default="qfq")
     a = ap.parse_args()
     if a.action == "extreme":
@@ -331,6 +361,14 @@ def main():
             ap.error("vol_ratio 需要 --date YYYYMMDD")
         r = vol_ratio(a.code, a.date, a.adjust)
         print(f"[数据源] {r['source']} | {a.date} 量比 {r['ratio']:.2f}（当日额 {r['day_amount']/1e8:.3f}亿 ÷ 含当日前20日均 {r['win_mean']/1e8:.3f}亿）")
+        return
+    if a.action == "lows_seq":
+        print(f"[数据源] vipdoc/baostock | {a.code} {a.start}~{a.end} 按{a.freq}分段盘中低点序列：")
+        print(lows_by_period(a.code, a.start, a.end, a.freq, a.adjust).to_string())
+        return
+    if a.action == "amp_seq":
+        print(f"[数据源] vipdoc/baostock | {a.code} {a.start}~{a.end} 按{a.freq}分段振幅序列：")
+        print(amp_by_period(a.code, a.start, a.end, a.freq, a.adjust).to_string())
         return
     need_pre = a.action == "cross_ma250"
     s, src = load_close(a.code, (a.start if not need_pre else _shift_back(a.start, PRE_MA250)),
@@ -417,6 +455,16 @@ def selftest():
     print("附测：三一重工 600031 盘中最高 2021-02-18（raw）— 期望 50.30（二十批唯一成立案例，历史大顶）")
     r = extreme("600031", "20210215", "20210222", "high", "raw")
     chk("高=50.30", abs(r["price"] - 50.30) < 0.02, f"实测 {r['price']:.2f}@{r['date']} src={r['source']}")
+
+    print("自测 10（结构低点序列）：浪潮 000977 2023-08~2024-09 季度低点 — 期望 2024Q1=26.62（五百零四实测，V型底非抬高）")
+    seq = lows_by_period("000977", "20230801", "20240930", "Q", "raw")
+    v = float(seq.loc["2024Q1", "low"])
+    chk("2024Q1 低=26.62", abs(v - 26.62) < 0.05, f"实测 {v:.2f}")
+    chk("序列首值 2023Q3=34.33", abs(float(seq.iloc[0, 0]) - 34.33) < 0.05, f"实测 {seq.iloc[0, 0]:.2f}")
+
+    print("自测 11（周期振幅序列）：兆易 603986 2024 年振幅 — 期望 ≈112.9%（五百零四实测，发散非收敛）")
+    g = amp_by_period("603986", "20240101", "20241231", "Y", "raw")
+    chk("2024 振幅≈112.9%", abs(float(g.loc["2024", "amp_pct"]) - 112.9) < 0.5, f"实测 {g.loc['2024', 'amp_pct']}%")
 
     print("SELFTEST:", "ALL PASS" if ok_all else "FAIL — 禁止用于核验，先修")
 
