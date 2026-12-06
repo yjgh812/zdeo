@@ -24,4 +24,4 @@
 - reports/zone_engine_events_20261003.csv
 
 ## 同步方式
-本地收口后：archive 导出覆盖镜像目录（保留 .git 与本 README）-> **`xargs -a /d/zcodesj/data/_mirror_excludes_20261206.txt rm -f` 删大件（勿手打列表——2026-12-06 曾手打幽灵路径 `reports/x1_industry_group_map_snapshot.db`，幸该文件不存在+对齐验证兜底零损失）** -> `git add -A -f` -> 对齐验证 `git ls-files` 数 = 主仓 `ls-tree -r HEAD` 数 − 13 -> commit -> push（ServerAliveInterval=15 保活；SSH 真实 IP 已钉死 ~/.ssh/config）。
+本地收口后：archive 导出覆盖镜像目录（保留 .git 与本 README）-> **`tr -d '\r' < /d/zcodesj/data/_mirror_excludes_20261206.txt | xargs rm -f` 删大件（清单工作树为 CRLF——autocrlf 检出转换，直接 xargs 会把 \r 并入路径致 rm 静默跳过 12 条，引发 2026-12-06 大件残留+GitHub 100MB 拒收事故；另勿手打列表——同日曾手打幽灵路径零损失但暴露风险）** -> `git add -A -f` -> 对齐验证 `git ls-files` 数 = 主仓 `ls-tree -r HEAD` 数 − 13 -> commit -> push（ServerAliveInterval=15 保活；SSH 真实 IP 已钉死 ~/.ssh/config）。
