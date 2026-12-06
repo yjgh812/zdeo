@@ -114,7 +114,7 @@ def main():
     age_lo = None  # 距低点交易日：向量化复杂，用 min40 比较（<40 则 min40==min250）
     base_ok = mature_T & (pos_T <= 0.7) & below_T
 
-    cand = base_ok[cur.notna()]
+    cand = base_ok[base_ok & cur.notna()]
     codes = list(cand.index)
     # ST 剔除
     codes = [c for c in codes if (c, latest) not in stset
