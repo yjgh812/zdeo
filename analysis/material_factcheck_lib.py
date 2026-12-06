@@ -235,7 +235,9 @@ def first_cross_above_ma250(s: pd.Series, d0: str, d1: str):
 
 
 def longest_stand_above(s: pd.Series, d0: str, d1: str, price: float):
-    """窗口 [d0,d1] 内最长连续收盘站上 price 的天数与起始日（按交易日相邻计连续）。"""
+    """窗口 [d0,d1] 内最长连续收盘站上 price 的天数与起始日（按交易日相邻计连续）。
+    中断（收盘≤price）必须清零——否则"最长连续"会变成链式累加的总站上天数
+    （2026-12-06 十九批核验揪出：百亚 2024 夏段 bug 值 54 日 → 修复后真值见 selftest 4）。"""
     win = s.loc[d0:d1]
     best = cur = 0
     best_start = cur_start = None
@@ -249,6 +251,9 @@ def longest_stand_above(s: pd.Series, d0: str, d1: str, price: float):
                 cur_start = d
             if cur > best:
                 best, best_start = cur, cur_start
+        else:
+            cur = 0
+            cur_start = None
         prev_d = d
     return dict(days=best, start_date=best_start)
 
@@ -331,10 +336,10 @@ def selftest():
     r = range_stats(s)
     chk("2023 最高≈20.01", abs(r["high"] - 20.01) < 0.15, f"实测 {r['high']:.2f} src={src}")
 
-    print("自测 4/9：百亚 003006 stand_days 2024 夏（raw）— 期望最长连续站上 21.12 ≈54 日（始 20240603）")
+    print("自测 4/9：百亚 003006 stand_days 2024 夏（raw）— 期望最长连续站上 21.12 =35 日（始 20240603，十九批修复后真值）")
     s, src = load_close("003006", "20240601", "20240901", "raw")
     r = longest_stand_above(s, "20240601", "20240901", 21.12)
-    chk("连续≈54 日", abs(r["days"] - 54) <= 2, f"实测 {r['days']} 日 始 {r['start_date']} src={src}")
+    chk("连续=35 日", abs(r["days"] - 35) <= 1, f"实测 {r['days']} 日 始 {r['start_date']} src={src}")
 
     print("自测 5/9：百亚 003006 mdd 2022 年内（raw 收盘口径）— 期望 ≈55.2%（峰 20220104 → 谷 20221011）")
     s, src = load_close("003006", "20220101", "20221231", "raw")
