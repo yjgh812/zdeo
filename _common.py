@@ -201,6 +201,11 @@ EXPERIMENTAL_SOURCES = frozenset({
     # 2026-11-02 终审补注册(盈利法扩容批9源, 原计划短标签未注册会被闸门拒单+日报无法归组):
     "tandi",                  # 探底缩量企稳(扩容批)
     "breakout",               # 突破共振(扩容批)
+    # 2026-12-07 主人令「海螺双法V2.1 明早开盘各买100股」+「拦截…废除」: 登记为灰度实验源。
+    # 口径真源=data/conch_v21_method_frozen.md(A区底部突破=年线站稳20日+长期承压0.60+刚离底0.45;
+    # B区埋伏=成熟底+缩量+深跌+承压+离底)。血统回测月度超额+1pp但t<2=仍属实验档非PROVEN。
+    # 回退=从本集合移除本源(conch_v21 立即回到"未登记源"被 admit 闸拒绝)。
+    "conch_v21",
     "dibo",                   # 低波修复(扩容批)
     "manxian",                # 满弦蓄势(扩容批)
     "shuangyou",              # 蓄势双优(扩容批)
@@ -367,6 +372,11 @@ METHOD_ADMISSION_INTERIM_SOURCES = frozenset({
     #  持仓46只清仓主人11/05凌晨令暂缓(保留在仓), 准入先行摘除; 恢复须主人再批或模拟盘赛马过关。
     # 2026-11-05 主人令(晚)「这个实验源模拟盘能买」单源特批准入(非七领跑组, 例外在册):
     "upprob_ab",             # 上涨概率实验(10/8 12只A/B批; 10/13退役→11/5主人令不退役+标注先涨、后跌→同日特批模拟盘可买)
+    # 2026-11-21 主人令「ML胜率排名为什么不在准入集, 准入」恢复准入(覆盖11-05撤出令):
+    #  依据=新规则与被验考口径不同(新=20日窗口胜率×盈亏比复合+流动性闸, 旧=250日上涨天数占比纯排名);
+    #  falsified_rules ML-WINRATE-UP250-NO-EDGE 条目同步移除ml_signal源(留history沿革), T2两集不重叠合同保持;
+    #  复审点=11/26赛马首考 + 11/30 PROVEN回退复核点不变; 模拟盘实判为最终权威。
+    "ml_signal",             # ML胜率排名(新规则口径, 20261121主人令准入恢复)
 })
 SIGNATURE_ONLY_SOURCES = frozenset({
     "full_market_scan", "daily_pipeline", "dip_mode",  # t28 签名层通道名，非生产信号源
@@ -618,6 +628,87 @@ def is_excluded_board(code: str) -> bool:
     """屠龙标准v1.0 标的池过滤：剔除科创/北交所/ST（由调用方判ST）。"""
     b = board_of(code)
     return b in ("科创板", "北交所", "未知")
+
+
+# ───────────────────────── 唯一可交易宇宙（2026-12-04 新增） ─────────────────────────
+# 背景: 此前"可交易宇宙"散落在 5 处且口径不一致（qlib_bin_rebuild.A_PAT 含688；
+#   is_excluded_board 不含ST；strategy_gate 用当前名称判ST；daily_signal_production_v4
+#   只在排完 Top 后剔 SH688）。全市场模型要立项，必须先有单一真源。
+# 本函数 = 唯一入口: 剔 科创板/北交所/未知 + PIT ST + 次新(<60交易日)。
+ST_PANEL_DB = r"D:\zcodesj\data\st_history.db"
+QFQ_DAILY_DB = r"D:\workbuddyspace\factor_engine\data\dragon_quant_qfq.db"
+
+_UV_CACHE: dict = {}
+
+
+def _tradable_universe_conn():
+    import sqlite3
+
+    return sqlite3.connect(f"file:{QFQ_DAILY_DB}?mode=ro", uri=True, timeout=30)
+
+
+def tradable_universe(date: str, min_listing_days: int = 60) -> list[str]:
+    """唯一可交易宇宙（6位代码，升序）。date=YYYYMMDD(str/int 均可)。
+
+    剔除口径（全部为 T 日可知，无前视）:
+      1. 科创板 688/689、北交所 8/920/430、未知板块  → is_excluded_board()
+      2. PIT ST: 当日 st_daily_v2.is_st=1（深市走深交所官方简称变更表重建）
+      3. 次新: 上市不足 min_listing_days 个交易日（按交易日历计数）
+    口径说明: 只返回当日实际有行情的股票（停牌/退市自然不在其中）。
+    """
+    import sqlite3
+
+    d = str(date).replace("-", "")[:8]
+    key = ("uv", d, min_listing_days)
+    if key in _UV_CACHE:
+        return list(_UV_CACHE[key])
+
+    con = _tradable_universe_conn()
+    try:
+        codes = [r[0] for r in con.execute(
+            "SELECT DISTINCT code FROM stock_daily_meta_qfq WHERE date = ? ORDER BY code", (d,))]
+        if not codes:
+            return []
+        # 次新: 每只股票首次交易日 → 到 d 之间的交易日数
+        if "cal" not in _UV_CACHE:
+            _UV_CACHE["cal"] = [r[0] for r in con.execute(
+                "SELECT DISTINCT date FROM stock_daily_meta_qfq WHERE date >= '20150101' "
+                "ORDER BY date")]
+        if "first" not in _UV_CACHE:
+            _UV_CACHE["first"] = dict(con.execute(
+                "SELECT code, MIN(date) FROM stock_daily_meta_qfq GROUP BY code"))
+    finally:
+        con.close()
+
+    cal = _UV_CACHE["cal"]
+    first = _UV_CACHE["first"]
+    import bisect
+
+    idx = bisect.bisect_left(cal, d)
+
+    # PIT ST
+    st_con = sqlite3.connect(f"file:{ST_PANEL_DB}?mode=ro", uri=True, timeout=30)
+    try:
+        st_set = {r[0] for r in st_con.execute(
+            "SELECT code FROM st_daily_v2 WHERE date = ? AND is_st = 1", (int(d),))}
+    finally:
+        st_con.close()
+
+    out = []
+    for c in codes:
+        c6 = str(c).zfill(6)[-6:]
+        if is_excluded_board(c6) or c6 in st_set:
+            continue
+        fd = first.get(c) or first.get(c6)
+        if fd:
+            j = bisect.bisect_left(cal, fd)
+            if idx - j < min_listing_days:
+                continue
+        out.append(c6)
+    out.sort()
+    _UV_CACHE[key] = out
+    return list(out)
+
 
 
 def ladder_take_profit(pnl_pct: float) -> str | None:

@@ -386,6 +386,9 @@ def run_gate(a, holdings: int, total_cash: float, quote: dict, ws=None) -> dict:
             cmd += [flag, str(attr_v)]
     # R25大盘择时指数取数: 已退役（2026-11-06 主人令废除 R25——崩盘日买入不再有大盘级拦截）。
     # 原 do_buy 自动获取上证/创业板涨跌幅传入闸门段整块移除(判定块侧同批退役, 该取数段零消费者)。
+    # R22双口径闸特批透传(2026-12-07主人令废除该拦截): 仅当显式旗标时转发
+    if getattr(a, "owner_approve_r22", False):
+        cmd += ["--owner-approve-r22"]
     if a.intent:
         cmd += ["--intent", a.intent]
     if a.allow_add_position:
@@ -1526,7 +1529,9 @@ def do_buy_batch(path: str, ws: WeStockClient, execute: bool,
                  owner_approve_r30a: bool = False,
                  owner_approve_r31: bool = False,
                  owner_approve_crash_dip: bool = False,
-                 owner_hang_open_pct: float | None = None) -> dict:
+                 owner_hang_open_pct: float | None = None,
+                 owner_approve_no_trade: bool = False,
+                 owner_approve_r22: bool = False) -> dict:
     """O1 批量买入强制 executor 循环（2026-08-26 自省 E31 收口）。
 
     背景: 8/24-25 批量买入经"另一条链路"完成——名单/闸门语义合规但 executor 未参与,
@@ -1655,7 +1660,16 @@ def do_buy_batch(path: str, ws: WeStockClient, execute: bool,
             _v = _eef.make_verdict(_s)
             _act = str(_v.get("action", ""))
             if _act in ("NO_TRADE", "WAIT"):
-                _eef_skip_reason = "判定层=%s, 主人令『过了才能买』: 不下单" % _act
+                if owner_approve_no_trade:
+                    # 2026-12-07 主人令「判定层NO_TRADE…废除」: 特批放行, 限价=结构价
+                    # (有 --owner-high-hang-pct 时按结构价×pct); P1-1 市价×1.005 封顶照常兜底。
+                    _sp = float((_s or {}).get("price") or 0)
+                    if _sp > 0:
+                        _px = round(_sp * owner_high_hang_pct, 2) if owner_high_hang_pct else round(_sp, 2)
+                    else:
+                        _eef_skip_reason = ("判定层=%s 已主人特批但结构价缺失 -> fail-safe跳过" % _act)
+                else:
+                    _eef_skip_reason = "判定层=%s, 主人令『过了才能买』: 不下单" % _act
             elif owner_high_hang_pct:
                 # 2026-11-06 盘中修正: 基准价优先取实时现价(ws.quote), qfq结构价盘中=昨收会
                 # 产生过时挂价(stale_ref熔断同族); quote不可用时回退结构价。
@@ -1734,6 +1748,7 @@ def do_buy_batch(path: str, ws: WeStockClient, execute: bool,
             ns.owner_approve_paper_obs = owner_approve_paper_obs  # 2026-11-07 模拟盘观察闸特批透传(method_picks/manual_confirmed)
             ns.owner_approve_admission = owner_approve_admission  # 2026-11-06: P0-A准入特批透传(两集不重叠合同下黑名单源的合规买入通道)
             ns.owner_approve_r37 = owner_approve_r37  # 2026-11-07: R37弱档特批批量透传(补齐10/16半截落地, 与admission同构)
+            ns.owner_approve_r22 = owner_approve_r22  # 2026-12-07: R22双口径特批批量透传(主人令废除该拦截)
             ns.owner_hang_open_pct = owner_hang_open_pct  # 2026-11-06 主人令: 开盘价×pct高挂+开盘涨停剔除, P1-1豁免同高挂批
             # ns.owner_approve_r39/r25 透传已退役(2026-11-06 主人令废除两闸)。
             ns.owner_approve_r30a = owner_approve_r30a    # 2026-11-06 主人令: R30a行业集中度特批透传
@@ -1894,6 +1909,10 @@ def main() -> int:
     sub.choices["buy"].add_argument("--owner-approve-r37", action="store_true",
                                     help="主人特批豁免R37情绪档弱档禁买(涨停<40家逆风日; "
                                          "闸门降WARN留痕; 默认关; ddgate/r38/r39同构)")
+    # 2026-12-07 主人令「R22双口径资金流矛盾…废除」: 单笔入口同构特批(降WARN留痕, 默认关)
+    sub.choices["buy"].add_argument("--owner-approve-r22", action="store_true",
+                                    help="主人特批豁免R22双口径资金闸(EM vs THS 方向相反; "
+                                         "闸门降WARN留痕; 默认关; 两源矛盾风险自知)")
     # 2026-10-08: R38期望闸豁免(主人授权「修复优化迭代」落地; 闸门侧降WARN留痕已内置)
     sub.choices["buy"].add_argument("--owner-approve-r38", action="store_true",
                                     help="主人特批豁免R38期望闸(LOW_VOL弱档×gauge组级负期望; "
@@ -1986,6 +2005,12 @@ def main() -> int:
     bb.add_argument("--owner-approve-r37", action="store_true",
                     help="R37情绪档弱档豁免批量透传(2026-11-07补齐10/16半截落地: "
                          "单笔/检查器已就绪, 批量argparse缺失=拒绝文案指挥用户用不存在的标志)")
+    bb.add_argument("--owner-approve-no-trade", action="store_true",
+                    help="判定层NO_TRADE/WAIT主人特批豁免(2026-12-07主人令「判定层NO_TRADE…废除」: "
+                         "跳过判定层的观望结论, 限价=结构价, P1-1照常兜底, 逐笔WARN留痕)")
+    bb.add_argument("--owner-approve-r22", action="store_true",
+                    help="R22双口径资金闸主人特批豁免批量透传(2026-12-07主人令「R22…废除」: "
+                         "EM/THS 方向相反降WARN留痕, 两源矛盾风险自知)")
     bb.add_argument("--owner-direct-buy", action="store_true",
                     help="主人裁决2026-11-09(SOP三百一十二): 选股夜已过全部筛选的实验臂票"
                          "(dip_*_v1), 交易日开盘直通零阻拦(跳过盘中判定层与重判, 保留执行安全)")
@@ -2001,6 +2026,8 @@ def main() -> int:
                            owner_approve_paper_obs=getattr(a, "owner_approve_paper_obs", False),
                            owner_approve_admission=getattr(a, "owner_approve_admission", False),
                            owner_approve_r37=getattr(a, "owner_approve_r37", False),
+                           owner_approve_no_trade=getattr(a, "owner_approve_no_trade", False),
+                           owner_approve_r22=getattr(a, "owner_approve_r22", False),
                            owner_direct_buy=getattr(a, "owner_direct_buy", False),
                            owner_approve_r30a=getattr(a, "owner_approve_r30a", False),
                            owner_approve_r31=getattr(a, "owner_approve_r31", False),

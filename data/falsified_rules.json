@@ -2222,6 +2222,31 @@
    "evidence": "同月配对增量 vs MA0基线: x60 -0.25pp t-0.69 / x120 -1.37pp t-2.88(显著负); 6705事件。深跌池多价值陷阱/下跌中继。有效血统=长期承压(前250日年线下≥60%)+刚离底(距500日低点≤45%): MA_BR x60+0.95 t1.22/x120+1.79 t1.21, 配对+1.12 t1.73/+1.81 t1.77优于三血统MA1。",
    "date": "2026-12-07",
    "source": "conch_bloodline_backtest_20261207.py / PREREG_CONCH_BLOODLINE_20261207.md"
+  },
+  "FUTURE-HOT-MOMENTUM": {
+   "status": "FALSIFIED",
+   "verified_date": "2026-12-07",
+   "reason": "概念层面『资金先至+动量拐点』猜未来热点: 判据=20日涨幅分位≤0.40∧r5>0∧r5>r20×0.4∧近5日均额/60日均额≥1.15, 376概念2020-2026共1679日。未来20日超额日均-0.07pp/中位-0.21pp/月度-0.20pp NW t=-0.46; 对照『追热(r20前10%)』+0.09pp t=+0.32 同样无效。→ A股概念层面价格动量对未来热点无预测力(与行业择时判死同构)。",
+   "evidence": {
+    "n_concepts": 376,
+    "n_days": 1679,
+    "ex_daily_pp": -0.07,
+    "nw_t": -0.46,
+    "control_t": 0.32
+   },
+   "source": "analysis/future_hot_validation_20261207.py"
+  },
+  "FUTURE-HOT-BREADTH": {
+   "status": "FALSIFIED",
+   "verified_date": "2026-12-07",
+   "reason": "概念层面『预增广度领先股价』猜未来热点: 判据=概念成分近180天预增占比全概念前20% ∧ 概念20日涨幅分位≤0.60, 73个月度采样点(2016-2026)。未来20日超额日均-0.30pp/中位-0.58pp/胜率37% NW t=-1.48, 逐年6/7年为负。→ 基本面转暖在概念层面不领先股价(预告+1.21pp的正边际仅存在于个股入场口径, 不可上推至概念择时)。",
+   "evidence": {
+    "n_samples": 73,
+    "ex_daily_pp": -0.3,
+    "win": 37,
+    "nw_t": -1.48
+   },
+   "source": "analysis/future_hot_v2_validation_20261207.py"
   }
  },
  "retired_strategies": [

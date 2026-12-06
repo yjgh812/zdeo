@@ -1531,9 +1531,15 @@ def check(args) -> dict:
     # fail-open → PASS_WITH_WARN 通胀; clear 不入 warnings
 
     # ---- R22 双口径资金闸（EM vs 同花顺，方向相反→REJECT；无双口径不输出"资金强"结论）----
+    # 2026-12-07 主人令「R22双口径资金流矛盾…废除」: 增设主人特批通道 --owner-approve-r22
+    # (沿用 --owner-approve-zone/r37/admission 既有特批架构, 规则本体不删; 特批=降 WARN 留痕)。
     r22 = check_r22_dual_caliber(code)
+    _r22_waived = bool(getattr(args, "owner_approve_r22", False))
     if r22["status"] == "reject":
-        rejects.append(f"R22双口径闸: {r22['note']}")
+        if _r22_waived:
+            warns.append(f"R22双口径闸[owner-approve]: {r22['note']} 主人特批放行(两源矛盾风险自知)")
+        else:
+            rejects.append(f"R22双口径闸: {r22['note']}")
     elif r22["status"] in ("warn", "stale"):
         warns.append(f"R22双口径闸: {r22['note']}")
     elif r22["status"] == "no_data":
@@ -1688,6 +1694,10 @@ def main() -> int:
     p.add_argument("--owner-approve-r37", action="store_true",
                    help="R37情绪档择时门主人特批豁免(2026-10-15落地: 弱档(涨停<40家)REJECT降WARN留痕, "
                         "默认关; PD-034弱档禁买闸本体不变, 供l0冒烟/单测确定性; ddgate/r38/r39同构先例)")
+    p.add_argument("--owner-approve-r22", action="store_true",
+                   help="R22双口径资金闸主人特批豁免(2026-12-07主人令「R22双口径资金流矛盾…废除」: "
+                        "EM vs THS 方向相反 REJECT降WARN留痕, 默认关; 闸本体保留, "
+                        "两源矛盾风险由主人自知)")
     p.add_argument("--owner-approve-p2", action="store_true",
                    help="P2弱开局窗口闸主人特批豁免(深成/创业板<=-0.5%且未过10:30 REJECT降WARN留痕, "
                         "默认关; 闸本体与文案豁免指引齐备但argparse缺失=半截改动补齐, "
