@@ -87,14 +87,12 @@ def main():
         if len(seg_ma) == 0 or seg_ma.isna().any() or not bool((seg.values > seg_ma.values).all()):
             drop_break += 1
             continue
-        # V1.2 新增排雷（2026-12-06 主人指正）: 涨幅回吐剔除——
-        # 确认后曾涨≥15%(走出过突破段)而现价已跌回上穿日收盘下方 = 突破行情走完回落, 剔除
-        if len(seg) >= 3:
-            up_close = float(pv[c].iloc[ic - 2])
-            seg_hi = float(seg.max())
-            if seg_hi / up_close >= 1.15 and px < up_close:
-                drop_fall += 1
-                continue
+        # V1.2 新增排雷（2026-12-06 主人指正+自查完善）: 涨幅回吐剔除——
+        # 现价已跌回上穿日收盘下方 = 突破行情失败（无论期间曾涨多少）, 剔除
+        up_close = float(pv[c].iloc[ic - 2])
+        if px < up_close:
+            drop_fall += 1
+            continue
         ok.append(dict(code=c, name=nm, 行业="", 现价=round(px, 2), 确认日=dates[ic],
                        距年线=round(dist, 1), 突破量比=round(volr, 2),
                        前90日假上穿=f90, 突破后天数=int(T - ic)))
