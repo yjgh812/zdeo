@@ -14,6 +14,7 @@ ROOT = r"D:\zcodesj"
 YJYG_PY = os.path.join(ROOT, "yjyg_collector_daily.py")
 SCAN_PY = os.path.join(ROOT, "analysis", "conch_v21_scan_20261207.py")
 ANNOT_PY = os.path.join(ROOT, "analysis", "conch_v21_annotate_20261207.py")
+SETTLE_PY = os.path.join(ROOT, "conch_v21_settle.py")
 SCAN_OUT = os.path.join(ROOT, "data", "conch_v21_scan_latest.json")
 ANNOT_OUT = os.path.join(ROOT, "data", "conch_v21_annotated_latest.json")
 
@@ -53,6 +54,9 @@ def main():
         return 1
     if not run("V2.1标注", ANNOT_PY):
         return 2
+    # 第3步：前向结算（已满60/120日的cohort才结算；新台账不满期→如实空，不阻断）
+    if not run("V2.1前向结算", SETTLE_PY):
+        log("⚠ 前向结算失败（不阻断，不影响清单）")
     log("=== 海螺双法V2.1每日刷新完成（纯观察，零交易权）===")
     return 0
 
