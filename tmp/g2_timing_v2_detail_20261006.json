@@ -1,0 +1,4743 @@
+{
+ "pairs": [
+  {
+   "date": "20260107",
+   "leader": [
+    "603598",
+    3
+   ],
+   "second": [
+    "600775",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260108",
+   "leader": [
+    "600775",
+    4
+   ],
+   "second": [
+    "600337",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260109",
+   "leader": [
+    "300986",
+    5
+   ],
+   "second": [
+    "002931",
+    5
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260112",
+   "leader": [
+    "300986",
+    6
+   ],
+   "second": [
+    "002931",
+    6
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260113",
+   "leader": [
+    "002931",
+    7
+   ],
+   "second": [
+    "600783",
+    6
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260114",
+   "leader": [
+    "002131",
+    4
+   ],
+   "second": [
+    "002115",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260115",
+   "leader": [
+    "603000",
+    4
+   ],
+   "second": [
+    "001255",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260116",
+   "leader": [
+    "001255",
+    5
+   ],
+   "second": [
+    "603056",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260119",
+   "leader": [
+    "002931",
+    8
+   ],
+   "second": [
+    "600785",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260120",
+   "leader": [
+    "002931",
+    9
+   ],
+   "second": [
+    "601616",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260121",
+   "leader": [
+    "002931",
+    10
+   ],
+   "second": [
+    "601616",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260122",
+   "leader": [
+    "002931",
+    11
+   ],
+   "second": [
+    "601212",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260123",
+   "leader": [
+    "002931",
+    12
+   ],
+   "second": [
+    "601212",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260126",
+   "leader": [
+    "601212",
+    5
+   ],
+   "second": [
+    "601615",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260127",
+   "leader": [
+    "601212",
+    6
+   ],
+   "second": [
+    "600531",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260128",
+   "leader": [
+    "601212",
+    7
+   ],
+   "second": [
+    "600531",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260129",
+   "leader": [
+    "601212",
+    8
+   ],
+   "second": [
+    "600531",
+    5
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260130",
+   "leader": [
+    "002155",
+    5
+   ],
+   "second": [
+    "002455",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260202",
+   "leader": [
+    "603172",
+    3
+   ],
+   "second": [
+    "603103",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260203",
+   "leader": [
+    "603172",
+    4
+   ],
+   "second": [
+    "603103",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260204",
+   "leader": [
+    "603618",
+    4
+   ],
+   "second": [
+    "301362",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260205",
+   "leader": [
+    "301362",
+    4
+   ],
+   "second": [
+    "603616",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260206",
+   "leader": [
+    "603616",
+    4
+   ],
+   "second": [
+    "600814",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260209",
+   "leader": [
+    "603616",
+    5
+   ],
+   "second": [
+    "300912",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260210",
+   "leader": [
+    "002455",
+    3
+   ],
+   "second": [
+    "605287",
+    2
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260211",
+   "leader": [
+    "002455",
+    4
+   ],
+   "second": [
+    "605287",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260212",
+   "leader": [
+    "605287",
+    4
+   ],
+   "second": [
+    "603533",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260213",
+   "leader": [
+    "603533",
+    5
+   ],
+   "second": [
+    "002951",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260224",
+   "leader": [
+    "001896",
+    4
+   ],
+   "second": [
+    "605033",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260225",
+   "leader": [
+    "001896",
+    5
+   ],
+   "second": [
+    "002498",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260226",
+   "leader": [
+    "001896",
+    6
+   ],
+   "second": [
+    "000890",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260227",
+   "leader": [
+    "001896",
+    7
+   ],
+   "second": [
+    "002470",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260302",
+   "leader": [
+    "603950",
+    3
+   ],
+   "second": [
+    "600498",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260303",
+   "leader": [
+    "603318",
+    3
+   ],
+   "second": [
+    "600108",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260304",
+   "leader": [
+    "603318",
+    4
+   ],
+   "second": [
+    "600108",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260306",
+   "leader": [
+    "605268",
+    3
+   ],
+   "second": [
+    "600545",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260309",
+   "leader": [
+    "605268",
+    4
+   ],
+   "second": [
+    "000533",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260310",
+   "leader": [
+    "605268",
+    5
+   ],
+   "second": [
+    "601789",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260311",
+   "leader": [
+    "601789",
+    4
+   ],
+   "second": [
+    "002445",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260312",
+   "leader": [
+    "002445",
+    4
+   ],
+   "second": [
+    "600726",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260313",
+   "leader": [
+    "002445",
+    5
+   ],
+   "second": [
+    "600726",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260316",
+   "leader": [
+    "600370",
+    3
+   ],
+   "second": [
+    "000890",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260317",
+   "leader": [
+    "600370",
+    4
+   ],
+   "second": [
+    "000890",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260318",
+   "leader": [
+    "600370",
+    5
+   ],
+   "second": [
+    "600396",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260319",
+   "leader": [
+    "600396",
+    4
+   ],
+   "second": [
+    "000020",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260320",
+   "leader": [
+    "600396",
+    5
+   ],
+   "second": [
+    "000020",
+    5
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260323",
+   "leader": [
+    "600396",
+    6
+   ],
+   "second": [
+    "603687",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260324",
+   "leader": [
+    "600396",
+    7
+   ],
+   "second": [
+    "002309",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260325",
+   "leader": [
+    "600396",
+    8
+   ],
+   "second": [
+    "600758",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260326",
+   "leader": [
+    "603538",
+    3
+   ],
+   "second": [
+    "002192",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260327",
+   "leader": [
+    "603538",
+    4
+   ],
+   "second": [
+    "002192",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260330",
+   "leader": [
+    "603538",
+    5
+   ],
+   "second": [
+    "603272",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260331",
+   "leader": [
+    "002361",
+    4
+   ],
+   "second": [
+    "600488",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260401",
+   "leader": [
+    "600488",
+    4
+   ],
+   "second": [
+    "002821",
+    2
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260402",
+   "leader": [
+    "600488",
+    5
+   ],
+   "second": [
+    "002560",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260403",
+   "leader": [
+    "600488",
+    6
+   ],
+   "second": [
+    "000950",
+    2
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260407",
+   "leader": [
+    "600488",
+    7
+   ],
+   "second": [
+    "000720",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260408",
+   "leader": [
+    "000586",
+    4
+   ],
+   "second": [
+    "600654",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260409",
+   "leader": [
+    "000586",
+    5
+   ],
+   "second": [
+    "600743",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260410",
+   "leader": [
+    "600743",
+    4
+   ],
+   "second": [
+    "603950",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260413",
+   "leader": [
+    "600743",
+    5
+   ],
+   "second": [
+    "603950",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260414",
+   "leader": [
+    "600743",
+    6
+   ],
+   "second": [
+    "002580",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260415",
+   "leader": [
+    "002580",
+    5
+   ],
+   "second": [
+    "002297",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260416",
+   "leader": [
+    "002580",
+    6
+   ],
+   "second": [
+    "002297",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260417",
+   "leader": [
+    "002580",
+    7
+   ],
+   "second": [
+    "002297",
+    5
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260420",
+   "leader": [
+    "002297",
+    6
+   ],
+   "second": [
+    "603052",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260421",
+   "leader": [
+    "600961",
+    4
+   ],
+   "second": [
+    "603178",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260422",
+   "leader": [
+    "003018",
+    4
+   ],
+   "second": [
+    "605365",
+    2
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260423",
+   "leader": [
+    "600736",
+    3
+   ],
+   "second": [
+    "600396",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260424",
+   "leader": [
+    "603318",
+    3
+   ],
+   "second": [
+    "001234",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260427",
+   "leader": [
+    "603318",
+    4
+   ],
+   "second": [
+    "600726",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260428",
+   "leader": [
+    "603318",
+    5
+   ],
+   "second": [
+    "600726",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260429",
+   "leader": [
+    "603095",
+    3
+   ],
+   "second": [
+    "605168",
+    2
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260430",
+   "leader": [
+    "603095",
+    4
+   ],
+   "second": [
+    "603399",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260506",
+   "leader": [
+    "603399",
+    4
+   ],
+   "second": [
+    "600379",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260507",
+   "leader": [
+    "002081",
+    5
+   ],
+   "second": [
+    "000066",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260508",
+   "leader": [
+    "603618",
+    3
+   ],
+   "second": [
+    "603278",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260511",
+   "leader": [
+    "601991",
+    4
+   ],
+   "second": [
+    "605006",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260512",
+   "leader": [
+    "601991",
+    5
+   ],
+   "second": [
+    "002552",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260513",
+   "leader": [
+    "601991",
+    6
+   ],
+   "second": [
+    "600530",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260514",
+   "leader": [
+    "002918",
+    5
+   ],
+   "second": [
+    "001259",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260515",
+   "leader": [
+    "001259",
+    5
+   ],
+   "second": [
+    "603779",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260518",
+   "leader": [
+    "001259",
+    6
+   ],
+   "second": [
+    "603779",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260519",
+   "leader": [
+    "001259",
+    7
+   ],
+   "second": [
+    "603779",
+    5
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260520",
+   "leader": [
+    "001259",
+    8
+   ],
+   "second": [
+    "603779",
+    6
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260521",
+   "leader": [
+    "603779",
+    7
+   ],
+   "second": [
+    "603316",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260522",
+   "leader": [
+    "600611",
+    3
+   ],
+   "second": [
+    "300069",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260525",
+   "leader": [
+    "000518",
+    4
+   ],
+   "second": [
+    "603661",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260526",
+   "leader": [
+    "600172",
+    3
+   ],
+   "second": [
+    "002585",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260527",
+   "leader": [
+    "600726",
+    3
+   ],
+   "second": [
+    "600162",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260528",
+   "leader": [
+    "600726",
+    4
+   ],
+   "second": [
+    "600162",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260529",
+   "leader": [
+    "600726",
+    5
+   ],
+   "second": [
+    "600162",
+    5
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260601",
+   "leader": [
+    "603011",
+    4
+   ],
+   "second": [
+    "000539",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260602",
+   "leader": [
+    "603890",
+    3
+   ],
+   "second": [
+    "600280",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260603",
+   "leader": [
+    "603330",
+    3
+   ],
+   "second": [
+    "600403",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260604",
+   "leader": [
+    "603330",
+    4
+   ],
+   "second": [
+    "600403",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260605",
+   "leader": [
+    "600403",
+    5
+   ],
+   "second": [
+    "603135",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260608",
+   "leader": [
+    "600403",
+    6
+   ],
+   "second": [
+    "603135",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260609",
+   "leader": [
+    "002354",
+    3
+   ],
+   "second": [
+    "002254",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260610",
+   "leader": [
+    "002354",
+    4
+   ],
+   "second": [
+    "002636",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260611",
+   "leader": [
+    "603065",
+    3
+   ],
+   "second": [
+    "600500",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260612",
+   "leader": [
+    "603065",
+    4
+   ],
+   "second": [
+    "600500",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260615",
+   "leader": [
+    "000510",
+    3
+   ],
+   "second": [
+    "000032",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260616",
+   "leader": [
+    "000032",
+    4
+   ],
+   "second": [
+    "301176",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260617",
+   "leader": [
+    "603618",
+    3
+   ],
+   "second": [
+    "603186",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260618",
+   "leader": [
+    "600353",
+    4
+   ],
+   "second": [
+    "603989",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260622",
+   "leader": [
+    "600353",
+    5
+   ],
+   "second": [
+    "603989",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260623",
+   "leader": [
+    "600397",
+    5
+   ],
+   "second": [
+    "603407",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260624",
+   "leader": [
+    "603407",
+    4
+   ],
+   "second": [
+    "002674",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260625",
+   "leader": [
+    "002674",
+    5
+   ],
+   "second": [
+    "605366",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260626",
+   "leader": [
+    "002674",
+    6
+   ],
+   "second": [
+    "605366",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260629",
+   "leader": [
+    "603956",
+    3
+   ],
+   "second": [
+    "603928",
+    2
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260630",
+   "leader": [
+    "603928",
+    3
+   ],
+   "second": [
+    "603983",
+    2
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260701",
+   "leader": [
+    "600113",
+    3
+   ],
+   "second": [
+    "002808",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260702",
+   "leader": [
+    "002808",
+    4
+   ],
+   "second": [
+    "000566",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260703",
+   "leader": [
+    "000004",
+    5
+   ],
+   "second": [
+    "603137",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260706",
+   "leader": [
+    "603137",
+    5
+   ],
+   "second": [
+    "600793",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260707",
+   "leader": [
+    "603137",
+    6
+   ],
+   "second": [
+    "600793",
+    5
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260708",
+   "leader": [
+    "603137",
+    7
+   ],
+   "second": [
+    "600288",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260709",
+   "leader": [
+    "603137",
+    8
+   ],
+   "second": [
+    "002841",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260713",
+   "leader": [
+    "600992",
+    3
+   ],
+   "second": [
+    "003020",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260714",
+   "leader": [
+    "600664",
+    3
+   ],
+   "second": [
+    "600491",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260715",
+   "leader": [
+    "600664",
+    4
+   ],
+   "second": [
+    "603137",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260716",
+   "leader": [
+    "600664",
+    5
+   ],
+   "second": [
+    "603580",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260717",
+   "leader": [
+    "603580",
+    4
+   ],
+   "second": [
+    "600162",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260720",
+   "leader": [
+    "001258",
+    3
+   ],
+   "second": [
+    "600744",
+    2
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260721",
+   "leader": [
+    "001258",
+    4
+   ],
+   "second": [
+    "600744",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260722",
+   "leader": [
+    "001258",
+    5
+   ],
+   "second": [
+    "600744",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260723",
+   "leader": [
+    "001258",
+    6
+   ],
+   "second": [
+    "000815",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260724",
+   "leader": [
+    "002879",
+    4
+   ],
+   "second": [
+    "301234",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260727",
+   "leader": [
+    "002879",
+    5
+   ],
+   "second": [
+    "301234",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260728",
+   "leader": [
+    "000533",
+    4
+   ],
+   "second": [
+    "002388",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260729",
+   "leader": [
+    "605068",
+    3
+   ],
+   "second": [
+    "003032",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260730",
+   "leader": [
+    "605068",
+    4
+   ],
+   "second": [
+    "003032",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260731",
+   "leader": [
+    "003032",
+    5
+   ],
+   "second": [
+    "605179",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260803",
+   "leader": [
+    "003032",
+    6
+   ],
+   "second": [
+    "605179",
+    5
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260804",
+   "leader": [
+    "003032",
+    7
+   ],
+   "second": [
+    "002827",
+    5
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260805",
+   "leader": [
+    "003032",
+    8
+   ],
+   "second": [
+    "002963",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260806",
+   "leader": [
+    "002963",
+    5
+   ],
+   "second": [
+    "601700",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260807",
+   "leader": [
+    "603773",
+    4
+   ],
+   "second": [
+    "600721",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260810",
+   "leader": [
+    "600721",
+    5
+   ],
+   "second": [
+    "002552",
+    5
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260811",
+   "leader": [
+    "600721",
+    6
+   ],
+   "second": [
+    "600272",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260812",
+   "leader": [
+    "600721",
+    7
+   ],
+   "second": [
+    "600272",
+    5
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260813",
+   "leader": [
+    "603758",
+    5
+   ],
+   "second": [
+    "605286",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260814",
+   "leader": [
+    "603330",
+    3
+   ],
+   "second": [
+    "002172",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260817",
+   "leader": [
+    "603330",
+    4
+   ],
+   "second": [
+    "002172",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260818",
+   "leader": [
+    "600613",
+    4
+   ],
+   "second": [
+    "603089",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260819",
+   "leader": [
+    "603395",
+    3
+   ],
+   "second": [
+    "600127",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260820",
+   "leader": [
+    "600127",
+    4
+   ],
+   "second": [
+    "603801",
+    2
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260821",
+   "leader": [
+    "002667",
+    3
+   ],
+   "second": [
+    "002412",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260824",
+   "leader": [
+    "002412",
+    4
+   ],
+   "second": [
+    "603958",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260825",
+   "leader": [
+    "002412",
+    5
+   ],
+   "second": [
+    "000017",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260826",
+   "leader": [
+    "000017",
+    5
+   ],
+   "second": [
+    "003040",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260827",
+   "leader": [
+    "000017",
+    6
+   ],
+   "second": [
+    "003040",
+    5
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260828",
+   "leader": [
+    "000017",
+    7
+   ],
+   "second": [
+    "002084",
+    5
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260831",
+   "leader": [
+    "002084",
+    6
+   ],
+   "second": [
+    "600371",
+    5
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260901",
+   "leader": [
+    "002084",
+    7
+   ],
+   "second": [
+    "600371",
+    6
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260902",
+   "leader": [
+    "600540",
+    5
+   ],
+   "second": [
+    "601086",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260903",
+   "leader": [
+    "601086",
+    5
+   ],
+   "second": [
+    "605577",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260904",
+   "leader": [
+    "605577",
+    5
+   ],
+   "second": [
+    "605580",
+    2
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260907",
+   "leader": [
+    "605577",
+    6
+   ],
+   "second": [
+    "600865",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260908",
+   "leader": [
+    "600865",
+    4
+   ],
+   "second": [
+    "600108",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260909",
+   "leader": [
+    "600865",
+    5
+   ],
+   "second": [
+    "603042",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260910",
+   "leader": [
+    "000978",
+    4
+   ],
+   "second": [
+    "600792",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260911",
+   "leader": [
+    "002790",
+    4
+   ],
+   "second": [
+    "603421",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260914",
+   "leader": [
+    "000993",
+    4
+   ],
+   "second": [
+    "600876",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260915",
+   "leader": [
+    "000993",
+    5
+   ],
+   "second": [
+    "002912",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260916",
+   "leader": [
+    "000993",
+    6
+   ],
+   "second": [
+    "605058",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260917",
+   "leader": [
+    "605058",
+    5
+   ],
+   "second": [
+    "603248",
+    3
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260918",
+   "leader": [
+    "603248",
+    4
+   ],
+   "second": [
+    "001216",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260921",
+   "leader": [
+    "001216",
+    5
+   ],
+   "second": [
+    "603230",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260922",
+   "leader": [
+    "001216",
+    6
+   ],
+   "second": [
+    "603230",
+    5
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260923",
+   "leader": [
+    "601811",
+    4
+   ],
+   "second": [
+    "000910",
+    4
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260924",
+   "leader": [
+    "601811",
+    5
+   ],
+   "second": [
+    "600825",
+    4
+   ],
+   "promo": false
+  },
+  {
+   "date": "20260928",
+   "leader": [
+    "600825",
+    5
+   ],
+   "second": [
+    "603949",
+    3
+   ],
+   "promo": true
+  },
+  {
+   "date": "20260929",
+   "leader": [
+    "600825",
+    6
+   ],
+   "second": [
+    "603949",
+    4
+   ],
+   "promo": true
+  }
+ ],
+ "detail": [
+  {
+   "date": "20260107",
+   "leader": [
+    "603598",
+    3
+   ],
+   "second": [
+    "600775",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 576,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260108",
+   "leader": [
+    "600775",
+    4
+   ],
+   "second": [
+    "600337",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 603,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260109",
+   "leader": [
+    "300986",
+    5
+   ],
+   "second": [
+    "002931",
+    5
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260112",
+   "leader": [
+    "300986",
+    6
+   ],
+   "second": [
+    "002931",
+    6
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260113",
+   "leader": [
+    "002931",
+    7
+   ],
+   "second": [
+    "600783",
+    6
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 680,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260114",
+   "leader": [
+    "002131",
+    4
+   ],
+   "second": [
+    "002115",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260115",
+   "leader": [
+    "603000",
+    4
+   ],
+   "second": [
+    "001255",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 572,
+   "order": "tie"
+  },
+  {
+   "date": "20260119",
+   "leader": [
+    "002931",
+    8
+   ],
+   "second": [
+    "600785",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260120",
+   "leader": [
+    "002931",
+    9
+   ],
+   "second": [
+    "601616",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260121",
+   "leader": [
+    "002931",
+    10
+   ],
+   "second": [
+    "601616",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 573,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260122",
+   "leader": [
+    "002931",
+    11
+   ],
+   "second": [
+    "601212",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 781,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260123",
+   "leader": [
+    "002931",
+    12
+   ],
+   "second": [
+    "601212",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260126",
+   "leader": [
+    "601212",
+    5
+   ],
+   "second": [
+    "601615",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 603,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260127",
+   "leader": [
+    "601212",
+    6
+   ],
+   "second": [
+    "600531",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 638,
+   "second_touch": 576,
+   "order": "second_first"
+  },
+  {
+   "date": "20260128",
+   "leader": [
+    "601212",
+    7
+   ],
+   "second": [
+    "600531",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 602,
+   "second_touch": 616,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260129",
+   "leader": [
+    "601212",
+    8
+   ],
+   "second": [
+    "600531",
+    5
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 575,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260130",
+   "leader": [
+    "002155",
+    5
+   ],
+   "second": [
+    "002455",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 572,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260202",
+   "leader": [
+    "603172",
+    3
+   ],
+   "second": [
+    "603103",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260203",
+   "leader": [
+    "603172",
+    4
+   ],
+   "second": [
+    "603103",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260204",
+   "leader": [
+    "603618",
+    4
+   ],
+   "second": [
+    "301362",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260205",
+   "leader": [
+    "301362",
+    4
+   ],
+   "second": [
+    "603616",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260206",
+   "leader": [
+    "603616",
+    4
+   ],
+   "second": [
+    "600814",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260209",
+   "leader": [
+    "603616",
+    5
+   ],
+   "second": [
+    "300912",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 882,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260210",
+   "leader": [
+    "002455",
+    3
+   ],
+   "second": [
+    "605287",
+    2
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260211",
+   "leader": [
+    "002455",
+    4
+   ],
+   "second": [
+    "605287",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260212",
+   "leader": [
+    "605287",
+    4
+   ],
+   "second": [
+    "603533",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 853,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260213",
+   "leader": [
+    "603533",
+    5
+   ],
+   "second": [
+    "002951",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260224",
+   "leader": [
+    "001896",
+    4
+   ],
+   "second": [
+    "605033",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260225",
+   "leader": [
+    "001896",
+    5
+   ],
+   "second": [
+    "002498",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 660,
+   "second_touch": 589,
+   "order": "second_first"
+  },
+  {
+   "date": "20260226",
+   "leader": [
+    "001896",
+    6
+   ],
+   "second": [
+    "000890",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 572,
+   "second_touch": 584,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260227",
+   "leader": [
+    "001896",
+    7
+   ],
+   "second": [
+    "002470",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260302",
+   "leader": [
+    "603950",
+    3
+   ],
+   "second": [
+    "600498",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 852,
+   "second_touch": 573,
+   "order": "second_first"
+  },
+  {
+   "date": "20260303",
+   "leader": [
+    "603318",
+    3
+   ],
+   "second": [
+    "600108",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260304",
+   "leader": [
+    "603318",
+    4
+   ],
+   "second": [
+    "600108",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 599,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260306",
+   "leader": [
+    "605268",
+    3
+   ],
+   "second": [
+    "600545",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260309",
+   "leader": [
+    "605268",
+    4
+   ],
+   "second": [
+    "000533",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260310",
+   "leader": [
+    "605268",
+    5
+   ],
+   "second": [
+    "601789",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260311",
+   "leader": [
+    "601789",
+    4
+   ],
+   "second": [
+    "002445",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 573,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260312",
+   "leader": [
+    "002445",
+    4
+   ],
+   "second": [
+    "600726",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 576,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260313",
+   "leader": [
+    "002445",
+    5
+   ],
+   "second": [
+    "600726",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 607,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260316",
+   "leader": [
+    "600370",
+    3
+   ],
+   "second": [
+    "000890",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 849,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260317",
+   "leader": [
+    "600370",
+    4
+   ],
+   "second": [
+    "000890",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 575,
+   "second_touch": 647,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260318",
+   "leader": [
+    "600370",
+    5
+   ],
+   "second": [
+    "600396",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 575,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260319",
+   "leader": [
+    "600396",
+    4
+   ],
+   "second": [
+    "000020",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 572,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260320",
+   "leader": [
+    "600396",
+    5
+   ],
+   "second": [
+    "000020",
+    5
+   ],
+   "promo": true,
+   "leader_touch": 574,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260323",
+   "leader": [
+    "600396",
+    6
+   ],
+   "second": [
+    "603687",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260324",
+   "leader": [
+    "600396",
+    7
+   ],
+   "second": [
+    "002309",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 576,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260325",
+   "leader": [
+    "600396",
+    8
+   ],
+   "second": [
+    "600758",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260326",
+   "leader": [
+    "603538",
+    3
+   ],
+   "second": [
+    "002192",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 574,
+   "second_touch": 580,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260327",
+   "leader": [
+    "603538",
+    4
+   ],
+   "second": [
+    "002192",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 572,
+   "second_touch": 641,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260330",
+   "leader": [
+    "603538",
+    5
+   ],
+   "second": [
+    "603272",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 815,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260331",
+   "leader": [
+    "002361",
+    4
+   ],
+   "second": [
+    "600488",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260401",
+   "leader": [
+    "600488",
+    4
+   ],
+   "second": [
+    "002821",
+    2
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 625,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260402",
+   "leader": [
+    "600488",
+    5
+   ],
+   "second": [
+    "002560",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260403",
+   "leader": [
+    "600488",
+    6
+   ],
+   "second": [
+    "000950",
+    2
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 572,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260407",
+   "leader": [
+    "600488",
+    7
+   ],
+   "second": [
+    "000720",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260408",
+   "leader": [
+    "000586",
+    4
+   ],
+   "second": [
+    "600654",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 582,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260409",
+   "leader": [
+    "000586",
+    5
+   ],
+   "second": [
+    "600743",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 788,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260410",
+   "leader": [
+    "600743",
+    4
+   ],
+   "second": [
+    "603950",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260413",
+   "leader": [
+    "600743",
+    5
+   ],
+   "second": [
+    "603950",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 594,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260414",
+   "leader": [
+    "600743",
+    6
+   ],
+   "second": [
+    "002580",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 624,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260415",
+   "leader": [
+    "002580",
+    5
+   ],
+   "second": [
+    "002297",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260416",
+   "leader": [
+    "002580",
+    6
+   ],
+   "second": [
+    "002297",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 575,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260417",
+   "leader": [
+    "002580",
+    7
+   ],
+   "second": [
+    "002297",
+    5
+   ],
+   "promo": false,
+   "leader_touch": 573,
+   "second_touch": 573,
+   "order": "tie"
+  },
+  {
+   "date": "20260420",
+   "leader": [
+    "002297",
+    6
+   ],
+   "second": [
+    "603052",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 575,
+   "second_touch": 633,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260421",
+   "leader": [
+    "600961",
+    4
+   ],
+   "second": [
+    "603178",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 580,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260422",
+   "leader": [
+    "003018",
+    4
+   ],
+   "second": [
+    "605365",
+    2
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 613,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260423",
+   "leader": [
+    "600736",
+    3
+   ],
+   "second": [
+    "600396",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 824,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260424",
+   "leader": [
+    "603318",
+    3
+   ],
+   "second": [
+    "001234",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 586,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260427",
+   "leader": [
+    "603318",
+    4
+   ],
+   "second": [
+    "600726",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 648,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260428",
+   "leader": [
+    "603318",
+    5
+   ],
+   "second": [
+    "600726",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 851,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260429",
+   "leader": [
+    "603095",
+    3
+   ],
+   "second": [
+    "605168",
+    2
+   ],
+   "promo": true,
+   "leader_touch": 797,
+   "second_touch": 574,
+   "order": "second_first"
+  },
+  {
+   "date": "20260430",
+   "leader": [
+    "603095",
+    4
+   ],
+   "second": [
+    "603399",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260506",
+   "leader": [
+    "603399",
+    4
+   ],
+   "second": [
+    "600379",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260507",
+   "leader": [
+    "002081",
+    5
+   ],
+   "second": [
+    "000066",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 647,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260508",
+   "leader": [
+    "603618",
+    3
+   ],
+   "second": [
+    "603278",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 589,
+   "second_touch": 616,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260511",
+   "leader": [
+    "601991",
+    4
+   ],
+   "second": [
+    "605006",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 572,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260512",
+   "leader": [
+    "601991",
+    5
+   ],
+   "second": [
+    "002552",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 574,
+   "second_touch": 848,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260513",
+   "leader": [
+    "601991",
+    6
+   ],
+   "second": [
+    "600530",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260514",
+   "leader": [
+    "002918",
+    5
+   ],
+   "second": [
+    "001259",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260515",
+   "leader": [
+    "001259",
+    5
+   ],
+   "second": [
+    "603779",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260518",
+   "leader": [
+    "001259",
+    6
+   ],
+   "second": [
+    "603779",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260519",
+   "leader": [
+    "001259",
+    7
+   ],
+   "second": [
+    "603779",
+    5
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260520",
+   "leader": [
+    "001259",
+    8
+   ],
+   "second": [
+    "603779",
+    6
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260521",
+   "leader": [
+    "603779",
+    7
+   ],
+   "second": [
+    "603316",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 667,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260522",
+   "leader": [
+    "600611",
+    3
+   ],
+   "second": [
+    "300069",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260525",
+   "leader": [
+    "000518",
+    4
+   ],
+   "second": [
+    "603661",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 873,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260526",
+   "leader": [
+    "600172",
+    3
+   ],
+   "second": [
+    "002585",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 581,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260527",
+   "leader": [
+    "600726",
+    3
+   ],
+   "second": [
+    "600162",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 576,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260528",
+   "leader": [
+    "600726",
+    4
+   ],
+   "second": [
+    "600162",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 574,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260529",
+   "leader": [
+    "600726",
+    5
+   ],
+   "second": [
+    "600162",
+    5
+   ],
+   "promo": false,
+   "leader_touch": 573,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260601",
+   "leader": [
+    "603011",
+    4
+   ],
+   "second": [
+    "000539",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260602",
+   "leader": [
+    "603890",
+    3
+   ],
+   "second": [
+    "600280",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 596,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260603",
+   "leader": [
+    "603330",
+    3
+   ],
+   "second": [
+    "600403",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260604",
+   "leader": [
+    "603330",
+    4
+   ],
+   "second": [
+    "600403",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 581,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260605",
+   "leader": [
+    "600403",
+    5
+   ],
+   "second": [
+    "603135",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 577,
+   "second_touch": 644,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260608",
+   "leader": [
+    "600403",
+    6
+   ],
+   "second": [
+    "603135",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 573,
+   "second_touch": 589,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260609",
+   "leader": [
+    "002354",
+    3
+   ],
+   "second": [
+    "002254",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 574,
+   "second_touch": 667,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260610",
+   "leader": [
+    "002354",
+    4
+   ],
+   "second": [
+    "002636",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 574,
+   "second_touch": 572,
+   "order": "second_first"
+  },
+  {
+   "date": "20260611",
+   "leader": [
+    "603065",
+    3
+   ],
+   "second": [
+    "600500",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260612",
+   "leader": [
+    "603065",
+    4
+   ],
+   "second": [
+    "600500",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 572,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260615",
+   "leader": [
+    "000510",
+    3
+   ],
+   "second": [
+    "000032",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 668,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260616",
+   "leader": [
+    "000032",
+    4
+   ],
+   "second": [
+    "301176",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 598,
+   "second_touch": 623,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260617",
+   "leader": [
+    "603618",
+    3
+   ],
+   "second": [
+    "603186",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 577,
+   "second_touch": 573,
+   "order": "second_first"
+  },
+  {
+   "date": "20260618",
+   "leader": [
+    "600353",
+    4
+   ],
+   "second": [
+    "603989",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 572,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260622",
+   "leader": [
+    "600353",
+    5
+   ],
+   "second": [
+    "603989",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 576,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260623",
+   "leader": [
+    "600397",
+    5
+   ],
+   "second": [
+    "603407",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260624",
+   "leader": [
+    "603407",
+    4
+   ],
+   "second": [
+    "002674",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 579,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260625",
+   "leader": [
+    "002674",
+    5
+   ],
+   "second": [
+    "605366",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260626",
+   "leader": [
+    "002674",
+    6
+   ],
+   "second": [
+    "605366",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 572,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260629",
+   "leader": [
+    "603956",
+    3
+   ],
+   "second": [
+    "603928",
+    2
+   ],
+   "promo": false,
+   "leader_touch": 576,
+   "second_touch": 578,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260630",
+   "leader": [
+    "603928",
+    3
+   ],
+   "second": [
+    "603983",
+    2
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 607,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260701",
+   "leader": [
+    "600113",
+    3
+   ],
+   "second": [
+    "002808",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 573,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260702",
+   "leader": [
+    "002808",
+    4
+   ],
+   "second": [
+    "000566",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260703",
+   "leader": [
+    "000004",
+    5
+   ],
+   "second": [
+    "603137",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 591,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260706",
+   "leader": [
+    "603137",
+    5
+   ],
+   "second": [
+    "600793",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 577,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260707",
+   "leader": [
+    "603137",
+    6
+   ],
+   "second": [
+    "600793",
+    5
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 572,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260708",
+   "leader": [
+    "603137",
+    7
+   ],
+   "second": [
+    "600288",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 677,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260709",
+   "leader": [
+    "603137",
+    8
+   ],
+   "second": [
+    "002841",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 604,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260713",
+   "leader": [
+    "600992",
+    3
+   ],
+   "second": [
+    "003020",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260714",
+   "leader": [
+    "600664",
+    3
+   ],
+   "second": [
+    "600491",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 581,
+   "second_touch": 670,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260715",
+   "leader": [
+    "600664",
+    4
+   ],
+   "second": [
+    "603137",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 851,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260716",
+   "leader": [
+    "600664",
+    5
+   ],
+   "second": [
+    "603580",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260717",
+   "leader": [
+    "603580",
+    4
+   ],
+   "second": [
+    "600162",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 575,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260720",
+   "leader": [
+    "001258",
+    3
+   ],
+   "second": [
+    "600744",
+    2
+   ],
+   "promo": true,
+   "leader_touch": 572,
+   "second_touch": 574,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260721",
+   "leader": [
+    "001258",
+    4
+   ],
+   "second": [
+    "600744",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 803,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260722",
+   "leader": [
+    "001258",
+    5
+   ],
+   "second": [
+    "600744",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 573,
+   "second_touch": 848,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260723",
+   "leader": [
+    "001258",
+    6
+   ],
+   "second": [
+    "000815",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 576,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260724",
+   "leader": [
+    "002879",
+    4
+   ],
+   "second": [
+    "301234",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260727",
+   "leader": [
+    "002879",
+    5
+   ],
+   "second": [
+    "301234",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 578,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260728",
+   "leader": [
+    "000533",
+    4
+   ],
+   "second": [
+    "002388",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 575,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260729",
+   "leader": [
+    "605068",
+    3
+   ],
+   "second": [
+    "003032",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260730",
+   "leader": [
+    "605068",
+    4
+   ],
+   "second": [
+    "003032",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260731",
+   "leader": [
+    "003032",
+    5
+   ],
+   "second": [
+    "605179",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 573,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260803",
+   "leader": [
+    "003032",
+    6
+   ],
+   "second": [
+    "605179",
+    5
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 885,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260804",
+   "leader": [
+    "003032",
+    7
+   ],
+   "second": [
+    "002827",
+    5
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260805",
+   "leader": [
+    "003032",
+    8
+   ],
+   "second": [
+    "002963",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 572,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260806",
+   "leader": [
+    "002963",
+    5
+   ],
+   "second": [
+    "601700",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260807",
+   "leader": [
+    "603773",
+    4
+   ],
+   "second": [
+    "600721",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260810",
+   "leader": [
+    "600721",
+    5
+   ],
+   "second": [
+    "002552",
+    5
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260811",
+   "leader": [
+    "600721",
+    6
+   ],
+   "second": [
+    "600272",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 572,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260812",
+   "leader": [
+    "600721",
+    7
+   ],
+   "second": [
+    "600272",
+    5
+   ],
+   "promo": false,
+   "leader_touch": 572,
+   "second_touch": 897,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260813",
+   "leader": [
+    "603758",
+    5
+   ],
+   "second": [
+    "605286",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260814",
+   "leader": [
+    "603330",
+    3
+   ],
+   "second": [
+    "002172",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260817",
+   "leader": [
+    "603330",
+    4
+   ],
+   "second": [
+    "002172",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 590,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260818",
+   "leader": [
+    "600613",
+    4
+   ],
+   "second": [
+    "603089",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260819",
+   "leader": [
+    "603395",
+    3
+   ],
+   "second": [
+    "600127",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260820",
+   "leader": [
+    "600127",
+    4
+   ],
+   "second": [
+    "603801",
+    2
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 572,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260821",
+   "leader": [
+    "002667",
+    3
+   ],
+   "second": [
+    "002412",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260824",
+   "leader": [
+    "002412",
+    4
+   ],
+   "second": [
+    "603958",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 572,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260825",
+   "leader": [
+    "002412",
+    5
+   ],
+   "second": [
+    "000017",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 586,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260826",
+   "leader": [
+    "000017",
+    5
+   ],
+   "second": [
+    "003040",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 601,
+   "second_touch": 627,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260827",
+   "leader": [
+    "000017",
+    6
+   ],
+   "second": [
+    "003040",
+    5
+   ],
+   "promo": true,
+   "leader_touch": 573,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260828",
+   "leader": [
+    "000017",
+    7
+   ],
+   "second": [
+    "002084",
+    5
+   ],
+   "promo": false,
+   "leader_touch": 574,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260831",
+   "leader": [
+    "002084",
+    6
+   ],
+   "second": [
+    "600371",
+    5
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260901",
+   "leader": [
+    "002084",
+    7
+   ],
+   "second": [
+    "600371",
+    6
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 572,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260902",
+   "leader": [
+    "600540",
+    5
+   ],
+   "second": [
+    "601086",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260903",
+   "leader": [
+    "601086",
+    5
+   ],
+   "second": [
+    "605577",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 573,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260904",
+   "leader": [
+    "605577",
+    5
+   ],
+   "second": [
+    "605580",
+    2
+   ],
+   "promo": true,
+   "leader_touch": 572,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260907",
+   "leader": [
+    "605577",
+    6
+   ],
+   "second": [
+    "600865",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260908",
+   "leader": [
+    "600865",
+    4
+   ],
+   "second": [
+    "600108",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260909",
+   "leader": [
+    "600865",
+    5
+   ],
+   "second": [
+    "603042",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 573,
+   "second_touch": 571,
+   "order": "second_first"
+  },
+  {
+   "date": "20260910",
+   "leader": [
+    "000978",
+    4
+   ],
+   "second": [
+    "600792",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260911",
+   "leader": [
+    "002790",
+    4
+   ],
+   "second": [
+    "603421",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 620,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260914",
+   "leader": [
+    "000993",
+    4
+   ],
+   "second": [
+    "600876",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 600,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260915",
+   "leader": [
+    "000993",
+    5
+   ],
+   "second": [
+    "002912",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260916",
+   "leader": [
+    "000993",
+    6
+   ],
+   "second": [
+    "605058",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 577,
+   "second_touch": 575,
+   "order": "second_first"
+  },
+  {
+   "date": "20260917",
+   "leader": [
+    "605058",
+    5
+   ],
+   "second": [
+    "603248",
+    3
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 843,
+   "order": "leader_first"
+  },
+  {
+   "date": "20260918",
+   "leader": [
+    "603248",
+    4
+   ],
+   "second": [
+    "001216",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260921",
+   "leader": [
+    "001216",
+    5
+   ],
+   "second": [
+    "603230",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260922",
+   "leader": [
+    "001216",
+    6
+   ],
+   "second": [
+    "603230",
+    5
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260923",
+   "leader": [
+    "601811",
+    4
+   ],
+   "second": [
+    "000910",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260924",
+   "leader": [
+    "601811",
+    5
+   ],
+   "second": [
+    "600825",
+    4
+   ],
+   "promo": false,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260928",
+   "leader": [
+    "600825",
+    5
+   ],
+   "second": [
+    "603949",
+    3
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  },
+  {
+   "date": "20260929",
+   "leader": [
+    "600825",
+    6
+   ],
+   "second": [
+    "603949",
+    4
+   ],
+   "promo": true,
+   "leader_touch": 571,
+   "second_touch": 571,
+   "order": "tie"
+  }
+ ]
+}

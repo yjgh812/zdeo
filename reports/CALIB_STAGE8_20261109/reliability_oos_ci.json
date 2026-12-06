@@ -1,0 +1,203 @@
+{
+ "n_test_rows": 1976597,
+ "cells": [
+  {
+   "cell": "L_t13",
+   "days": 433,
+   "mean": 0.586,
+   "t": 3.02,
+   "ci95": [
+    0.21,
+    0.97
+   ],
+   "cross_zero": false
+  },
+  {
+   "cell": "H_t37",
+   "days": 433,
+   "mean": 0.392,
+   "t": 1.46,
+   "ci95": [
+    -0.14,
+    0.92
+   ],
+   "cross_zero": true
+  },
+  {
+   "cell": "M_t13",
+   "days": 433,
+   "mean": 0.38,
+   "t": 2.06,
+   "ci95": [
+    0.02,
+    0.74
+   ],
+   "cross_zero": false
+  },
+  {
+   "cell": "H_t13",
+   "days": 433,
+   "mean": 0.274,
+   "t": 1.44,
+   "ci95": [
+    -0.1,
+    0.65
+   ],
+   "cross_zero": true
+  },
+  {
+   "cell": "L_t37",
+   "days": 433,
+   "mean": 0.274,
+   "t": 1.06,
+   "ci95": [
+    -0.23,
+    0.78
+   ],
+   "cross_zero": true
+  },
+  {
+   "cell": "H_t01",
+   "days": 435,
+   "mean": 0.248,
+   "t": 1.96,
+   "ci95": [
+    -0.0,
+    0.5
+   ],
+   "cross_zero": true
+  },
+  {
+   "cell": "L_t01",
+   "days": 435,
+   "mean": 0.226,
+   "t": 1.72,
+   "ci95": [
+    -0.03,
+    0.48
+   ],
+   "cross_zero": true
+  },
+  {
+   "cell": "M_t01",
+   "days": 435,
+   "mean": 0.18,
+   "t": 1.58,
+   "ci95": [
+    -0.04,
+    0.4
+   ],
+   "cross_zero": true
+  },
+  {
+   "cell": "M_t37",
+   "days": 433,
+   "mean": -0.066,
+   "t": -0.25,
+   "ci95": [
+    -0.58,
+    0.45
+   ],
+   "cross_zero": true
+  },
+  {
+   "cell": "H_t715",
+   "days": 433,
+   "mean": -0.637,
+   "t": -1.95,
+   "ci95": [
+    -1.28,
+    0.0
+   ],
+   "cross_zero": true
+  },
+  {
+   "cell": "L_t715",
+   "days": 433,
+   "mean": -0.723,
+   "t": -2.37,
+   "ci95": [
+    -1.32,
+    -0.12
+   ],
+   "cross_zero": false
+  },
+  {
+   "cell": "M_t715",
+   "days": 433,
+   "mean": -0.89,
+   "t": -2.92,
+   "ci95": [
+    -1.49,
+    -0.29
+   ],
+   "cross_zero": false
+  },
+  {
+   "cell": "H_t1530",
+   "days": 433,
+   "mean": -1.952,
+   "t": -5.47,
+   "ci95": [
+    -2.65,
+    -1.25
+   ],
+   "cross_zero": false
+  },
+  {
+   "cell": "M_t1530",
+   "days": 433,
+   "mean": -2.158,
+   "t": -6.6,
+   "ci95": [
+    -2.8,
+    -1.52
+   ],
+   "cross_zero": false
+  },
+  {
+   "cell": "M_t30p",
+   "days": 334,
+   "mean": -2.437,
+   "t": -3.49,
+   "ci95": [
+    -3.81,
+    -1.07
+   ],
+   "cross_zero": false
+  },
+  {
+   "cell": "H_t30p",
+   "days": 432,
+   "mean": -3.245,
+   "t": -7.62,
+   "ci95": [
+    -4.08,
+    -2.41
+   ],
+   "cross_zero": false
+  },
+  {
+   "cell": "L_t1530",
+   "days": 417,
+   "mean": -4.245,
+   "t": -7.32,
+   "ci95": [
+    -5.38,
+    -3.11
+   ],
+   "cross_zero": false
+  },
+  {
+   "cell": "L_t30p",
+   "days": 108,
+   "mean": -8.229,
+   "t": -3.58,
+   "ci95": [
+    -12.73,
+    -3.73
+   ],
+   "cross_zero": false
+  }
+ ]
+}

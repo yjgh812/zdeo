@@ -1,0 +1,170 @@
+{
+ "meta": {
+  "window": "20260701~20261016",
+  "trade_days": 72,
+  "sell_events": 231,
+  "win_sells": 64,
+  "realized_pnl_total": -183563.0,
+  "locked_pool_total": 56158.0,
+  "init_cash_calibrated": 1093520.66,
+  "recon_trades_used": 502,
+  "note": "锚10/02为假期快照按≤10/02最后交易日估值校准; 10/14为独立校验点; 一阶反事实无重模拟"
+ },
+ "anchor_check": {
+  "20261002": {
+   "asof_used": "20260930",
+   "recon_nav": 879890.16,
+   "anchor": 879890.16,
+   "diff": 0.0
+  },
+  "20261014": {
+   "asof_used": "20261014",
+   "recon_nav": 864800.16,
+   "anchor": 854062.8,
+   "diff": 10737.36
+  }
+ },
+ "metrics_actual": {
+  "label": "实际路径",
+  "days": 72,
+  "ret_total_pct": -22.29,
+  "cagr_ann_pct": -57.45,
+  "maxdd_pct": -22.8,
+  "vol_ann_pct": 20.02
+ },
+ "metrics_banked": {
+  "label": "落袋纪律路径",
+  "days": 72,
+  "ret_total_pct": -21.42,
+  "cagr_ann_pct": -55.82,
+  "maxdd_pct": -21.9,
+  "vol_ann_pct": 19.38
+ },
+ "delta": {
+  "cagr_pp": 1.63,
+  "maxdd_improve_pp": -0.9,
+  "vol_improve_pp": 0.64
+ },
+ "lock_legs": [
+  {
+   "date": "20260729",
+   "L": 230.0,
+   "pool_after": 230.0,
+   "nav_at_event": 1031141.19
+  },
+  {
+   "date": "20260803",
+   "L": 4052.0,
+   "pool_after": 4282.0,
+   "nav_at_event": 1031873.8
+  },
+  {
+   "date": "20260804",
+   "L": 4525.5,
+   "pool_after": 8807.5,
+   "nav_at_event": 1057225.82
+  },
+  {
+   "date": "20260810",
+   "L": 18909.5,
+   "pool_after": 27717.0,
+   "nav_at_event": 1082278.71
+  },
+  {
+   "date": "20260811",
+   "L": 4537.5,
+   "pool_after": 32254.5,
+   "nav_at_event": 1057137.55
+  },
+  {
+   "date": "20260812",
+   "L": 662.0,
+   "pool_after": 32916.5,
+   "nav_at_event": 1057829.07
+  },
+  {
+   "date": "20260813",
+   "L": 7365.5,
+   "pool_after": 40282.0,
+   "nav_at_event": 1029101.14
+  },
+  {
+   "date": "20260814",
+   "L": 65.0,
+   "pool_after": 40347.0,
+   "nav_at_event": 1017431.81
+  },
+  {
+   "date": "20260817",
+   "L": 166.0,
+   "pool_after": 40513.0,
+   "nav_at_event": 1033198.66
+  },
+  {
+   "date": "20260818",
+   "L": 18.0,
+   "pool_after": 40531.0,
+   "nav_at_event": 1030828.93
+  },
+  {
+   "date": "20260821",
+   "L": 357.5,
+   "pool_after": 40888.5,
+   "nav_at_event": 977447.33
+  },
+  {
+   "date": "20260824",
+   "L": 5373.5,
+   "pool_after": 46262.0,
+   "nav_at_event": 965260.64
+  },
+  {
+   "date": "20260825",
+   "L": 62.5,
+   "pool_after": 46324.5,
+   "nav_at_event": 962818.86
+  },
+  {
+   "date": "20260826",
+   "L": 602.5,
+   "pool_after": 46927.0,
+   "nav_at_event": 964226.77
+  },
+  {
+   "date": "20260827",
+   "L": 220.5,
+   "pool_after": 47147.5,
+   "nav_at_event": 964719.14
+  },
+  {
+   "date": "20260902",
+   "L": 25.0,
+   "pool_after": 47172.5,
+   "nav_at_event": 968456.36
+  },
+  {
+   "date": "20260903",
+   "L": 323.0,
+   "pool_after": 47495.5,
+   "nav_at_event": 958623.05
+  },
+  {
+   "date": "20260904",
+   "L": 1063.5,
+   "pool_after": 48559.0,
+   "nav_at_event": 943154.11
+  },
+  {
+   "date": "20260907",
+   "L": 397.5,
+   "pool_after": 48956.5,
+   "nav_at_event": 943790.97
+  },
+  {
+   "date": "20260923",
+   "L": 7201.5,
+   "pool_after": 56158.0,
+   "nav_at_event": 910597.46
+  }
+ ]
+}

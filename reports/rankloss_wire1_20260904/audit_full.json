@@ -1,0 +1,74 @@
+{
+ "audit": {
+  "train_max_date": {
+   "2018": 20171220,
+   "2019": 20181220,
+   "2020": 20191220,
+   "2021": 20201222,
+   "2022": 20211222,
+   "2023": 20221221,
+   "2024": 20231220,
+   "2025": 20241220,
+   "2026": 20251222
+  },
+  "asof_rows": 94990355,
+  "asof_violations": 0
+ },
+ "results": {
+  "2018": {
+   "rows": 807093,
+   "best_iteration": 119,
+   "val_rankic": 0.08575925980086425,
+   "train_max_date": 20171220
+  },
+  "2019": {
+   "rows": 885540,
+   "best_iteration": 100,
+   "val_rankic": 0.22031465407959105,
+   "train_max_date": 20181220
+  },
+  "2020": {
+   "rows": 907229,
+   "best_iteration": 1,
+   "val_rankic": 0.0020544467760113243,
+   "train_max_date": 20191220
+  },
+  "2021": {
+   "rows": 952438,
+   "best_iteration": 139,
+   "val_rankic": 0.14640999408513813,
+   "train_max_date": 20201222
+  },
+  "2022": {
+   "rows": 1019118,
+   "best_iteration": 37,
+   "val_rankic": 0.092963632306009,
+   "train_max_date": 20211222
+  },
+  "2023": {
+   "rows": 1068768,
+   "best_iteration": 268,
+   "val_rankic": 0.17936737218679402,
+   "train_max_date": 20221221
+  },
+  "2024": {
+   "rows": 1103320,
+   "best_iteration": 115,
+   "val_rankic": 0.12816661509139227,
+   "train_max_date": 20231220
+  },
+  "2025": {
+   "rows": 1118305,
+   "best_iteration": 338,
+   "val_rankic": 0.16964691133416704,
+   "train_max_date": 20241220
+  },
+  "2026": {
+   "rows": 1108185,
+   "best_iteration": 47,
+   "val_rankic": 0.10921061039529274,
+   "train_max_date": 20251222
+  }
+ },
+ "ts": "2026-09-05T00:00:52.717790"
+}

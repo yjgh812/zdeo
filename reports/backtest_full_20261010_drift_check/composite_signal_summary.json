@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "strategy": "composite_signal",
+    "symbol": null,
+    "market": "china",
+    "start_date": "2016-01-01",
+    "end_date": "2026-10-09",
+    "initial_capital": 100000.0,
+    "n_trades": 26,
+    "n_trading_days": 2613,
+    "n_days_zero_position": 2588,
+    "exposure_mean": 0.0096,
+    "export_version": "4.3.0",
+    "generated_at": "2026-10-11T00:02:35"
+  },
+  "summary": {
+    "total_return_pct": -8.93,
+    "annualized_return_pct": -0.86,
+    "total_trading_days": 2612,
+    "trading_years": 10.79,
+    "volatility_annualized_pct": 2.38,
+    "sharpe_ratio": -1.6122,
+    "sortino_ratio": -0.1525,
+    "calmar_ratio": -0.0892,
+    "max_drawdown_pct": 9.67,
+    "max_drawdown_start": "2016-08-26",
+    "max_drawdown_end": "2019-09-18",
+    "win_rate_pct": 0.65,
+    "trade_win_rate_pct": 38.46,
+    "profit_loss_ratio": 1.2245,
+    "max_consecutive_losses": 2,
+    "info_ratio": null,
+    "alpha_annualized_pct": null,
+    "beta_to_benchmark": null,
+    "tracking_error_pct": null,
+    "var_95_daily_pct": 0.0,
+    "cvar_95_daily_pct": -0.0094,
+    "total_trades": 26,
+    "buy_trades": 26,
+    "sell_trades": 26,
+    "total_turnover_yuan": 4627058.6,
+    "total_fees_yuan": 4583.95,
+    "fee_to_initial_capital_pct": 4.5839,
+    "final_equity": 91074.45,
+    "final_cash": 91074.45,
+    "final_position_value": 0.0,
+    "final_positions_count": 0,
+    "three_perspective": {
+      "capital": 100000.0,
+      "account": {
+        "start": "2016-01-04",
+        "end": "2026-10-09",
+        "years": 10.76,
+        "bars": 2613,
+        "total_return": -0.08925550000000004,
+        "cagr": -0.008649295879667673,
+        "ann_vol": 0.023806199564175585,
+        "sharpe": -1.6122067175385433,
+        "sortino": -0.43929080800647474,
+        "max_drawdown": -0.09673701488522697,
+        "calmar": -0.08941040707044327,
+        "max_dd_duration_days": 2452,
+        "final_equity": 91074.45,
+        "var_95_daily": 0.0,
+        "cvar_95_daily": -9.441086712698493e-05,
+        "skew": 6.8856388047085035,
+        "kurtosis": 312.894011920314
+      },
+      "exposure": {
+        "exposure_mean": 0.009456395174387816,
+        "exposure_median": 0.0,
+        "exposure_p90": 0.0,
+        "exposure_max": 0.9978940112043281,
+        "pct_days_zero_position": 0.9904324531190203,
+        "avg_n_positions": 0.01990049751243781,
+        "avg_n_positions_when_active": 1.04,
+        "source": "daily_position_value"
+      },
+      "yearly": [
+        {
+          "year": 2016,
+          "bars": 244,
+          "return": -0.052981999999999974,
+          "max_drawdown": -0.05516381571674684
+        },
+        {
+          "year": 2017,
+          "bars": 244,
+          "return": -0.013511253217995955,
+          "max_drawdown": -0.025356599017075775
+        },
+        {
+          "year": 2018,
+          "bars": 243,
+          "return": -0.01854493779105748,
+          "max_drawdown": -0.01854493779105745
+        },
+        {
+          "year": 2019,
+          "bars": 244,
+          "return": 0.003524276159548867,
+          "max_drawdown": -0.012595410064919965
+        },
+        {
+          "year": 2020,
+          "bars": 243,
+          "return": 0.0015920595473091215,
+          "max_drawdown": -0.01599015094515565
+        },
+        {
+          "year": 2021,
+          "bars": 243,
+          "return": 0.005452293624371052,
+          "max_drawdown": -0.029475960007168286
+        },
+        {
+          "year": 2022,
+          "bars": 242,
+          "return": 0.0,
+          "max_drawdown": 0.0
+        },
+        {
+          "year": 2023,
+          "bars": 242,
+          "return": -0.020998175516873885,
+          "max_drawdown": -0.024257465039241106
+        },
+        {
+          "year": 2024,
+          "bars": 242,
+          "return": 0.003063071583851773,
+          "max_drawdown": -0.0008163928509736655
+        },
+        {
+          "year": 2025,
+          "bars": 243,
+          "return": 0.010988306921335456,
+          "max_drawdown": -0.010456156467200033
+        },
+        {
+          "year": 2026,
+          "bars": 183,
+          "return": -0.009994361580831446,
+          "max_drawdown": -0.0099943615808314
+        }
+      ],
+      "trades": {
+        "n_trades": 26,
+        "win_rate": 0.38461538461538464,
+        "avg_win": 783.7550000000008,
+        "avg_loss": -1047.6937500000004,
+        "pl_ratio": 0.748076429777309,
+        "profit_factor": 0.46754776861081815,
+        "expectancy_abs": -343.2903846153844,
+        "expectancy_pct": -0.0038337764993189027,
+        "median_ret_pct": -0.003381288740499512,
+        "total_pnl": -8925.549999999996,
+        "max_consec_losses": 3,
+        "hold_days_mean": 1.7692307692307692,
+        "hold_days_median": 1.0,
+        "hold_days_max": 3.0,
+        "exit_reasons": {
+          "risk_control": 26
+        },
+        "notional_mean": 89065.38846153846,
+        "notional_max": 98825.20000000001,
+        "notional_pct_of_init_capital_mean": 0.8906538846153846
+      },
+      "invested": {
+        "note": "只对实际占用资金计息，衡量策略本身效率（不含闲置现金稀释）",
+        "avg_exposure": 0.009456395174387816,
+        "roic_per_trade": -0.0038337764993189027,
+        "cagr_on_invested": -0.9146504265276337
+      },
+      "full_pos": {
+        "note": "按平均仓位 0.9% 线性外推至满仓的等效风险（粗略上界估计）",
+        "scale": 105.74854176023133,
+        "mdd_equivalent": -10.229798258350543,
+        "ann_vol_equivalent": 2.5174708887646227,
+        "sharpe_unchanged": -1.6122067175385433
+      },
+      "warnings": [
+        "平均仓位仅 0.9% —— MDD/Sharpe 被闲置现金稀释，不可直接横向比较",
+        "空仓天数占 99.0%，实际是低频择时而非持续持仓"
+      ]
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+ "A1_stationarity": {
+  "n_stocks": 480,
+  "adf_reject_pct": 1.0,
+  "lb20_reject_pct": 0.5479,
+  "arch20_reject_pct": 0.9375,
+  "market_adf_p": 0.0,
+  "market_lb20_p": 0.035178,
+  "market_arch20_p": 0.0
+ },
+ "A2_arima": {
+  "oos_days": 650,
+  "rmse_naive": 0.016978642696102608,
+  "rmse_hist_mean": 0.016974111314424976,
+  "rmse_arima": 0.016972351029629594,
+  "diracc_arima": 0.556923076923077,
+  "diracc_naive_zero_up": 0.556923076923077,
+  "best_order_last": "(0, 0)",
+  "arima_vs_naive_rmse_ratio": 0.9996
+ },
+ "A3_garch": {
+  "n_months": 30,
+  "qlike_garch": 0.4812,
+  "qlike_vola20": 0.78998,
+  "qlike_ewma": 0.59225,
+  "rmse_garch_vs_vola20": 0.7664,
+  "gjr_gamma_sig_pct": 0.0874,
+  "gjr_n": 183
+ },
+ "A4_E2_rankic": {
+  "bp": {
+   "mean_ic": 0.04242,
+   "t": 2.39,
+   "icir": 0.269,
+   "n": 79,
+   "pos_pct": 0.608
+  },
+  "ep": {
+   "mean_ic": 0.01999,
+   "t": 1.17,
+   "icir": 0.131,
+   "n": 79,
+   "pos_pct": 0.582
+  },
+  "ret20": {
+   "mean_ic": -0.05653,
+   "t": -3.56,
+   "icir": -0.401,
+   "n": 79,
+   "pos_pct": 0.392
+  },
+  "ret60": {
+   "mean_ic": -0.06986,
+   "t": -4.39,
+   "icir": -0.494,
+   "n": 79,
+   "pos_pct": 0.316
+  },
+  "bias20": {
+   "mean_ic": -0.0496,
+   "t": -3.52,
+   "icir": -0.396,
+   "n": 79,
+   "pos_pct": 0.342
+  },
+  "vola20": {
+   "mean_ic": -0.09122,
+   "t": -4.69,
+   "icir": -0.527,
+   "n": 79,
+   "pos_pct": 0.266
+  },
+  "illiq20": {
+   "mean_ic": -0.0754,
+   "t": -4.37,
+   "icir": -0.491,
+   "n": 79,
+   "pos_pct": 0.304
+  }
+ },
+ "A5_cointegration": {
+  "highcorr_pairs": 200,
+  "highcorr_coint_pct": 0.25,
+  "highcorr_halflife_med_d": 42.1,
+  "highcorr_oos_conv20_mean": null,
+  "highcorr_n_oos": 0,
+  "random_pairs": 200,
+  "random_coint_pct": 0.14,
+  "random_halflife_med_d": 81.2,
+  "random_oos_conv20_mean": null,
+  "random_n_oos": 0
+ },
+ "A6_granger": {
+  "n_series": 258,
+  "granger_sig_pct": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "5": 0.0
+  },
+  "lag1_sign_pct": {
+   "pos": NaN,
+   "neg": NaN
+  }
+ },
+ "E1_hp_endpoint": {
+  "hp_endpoint_rel_err_med": 0.98747,
+  "ic_trunc_slope_fwd20": 0.0033,
+  "ic_fullsample_slope_fwd20": -0.117,
+  "n_points": 232
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "cleanup_date": "2026-09-21",
+ "note": "非必要自动化清理备份,可按prompt原样CronCreate恢复",
+ "items": [
+  {
+   "automation_id": "automation-10d15089-1e0e-4264-8d86-473ed99e51be",
+   "title": "9/11 09:00 R31灰度复核（--days 14，一次性）",
+   "cron_expr": "0 9 11 9 *",
+   "prompt": "【2026-09-11 09:00 R31 灰度复核（一次性任务）】\n背景：R31 个股偏离度闸门 2026-08-28 落地（pre_trade_check_v2：ext20≥20% REJECT / ≥15% WARN；白名单层 ext20>15% tier 减半），约定 2 周灰度观察后复核。首个实战拦截：8/28 11:02 天邑股份(300504) @17.88 ext20=+20.1%。\n\n任务（只读，禁止修改生产代码/阈值/禁止下单）：\n1. cd /d/zcodesj && python kell_r31_observe_20260828.py --days 14\n2. 读生成的 reports/R31_OBSERVE_20260911.md，汇报：\n   - R31 REJECT 累计命中数与逐笔明细（涉及股票代码必须同时标注名称）\n   - 可算 T+5 的被拦截票收益分布（n/均值/中位/胜率）\n   - 白名单层降半仓累计命中：统计 8/28~9/10 各日 reports/buy_whitelist_*.csv 中 note 含\"偏离度ext20\"降半仓(K3) 的条目数与代表性标的（代码+名称）\n3. 判读（如实，无数据不推断）：\n   - REJECT 票 T+5 中位明显为负（约 <-1%）→ R31 阈值证据成立，建议主人转正式规则并关闭灰度\n   - T+5 接近 0 或为正 → 误伤证据，上报主人复核阈值（15%/20% 两档）\n4. 校验：python verify_stock_names.py <报告路径>，❌ 禁发布。\n5. 若脚本失败：重试一次；仍失败如实报告\"观察工具不可用\"，禁止编造数据。\n\n【铁律】涉及股票代码必须同时标注名称；结论只基于工具真实输出；本任务只观察不改动。",
+   "reason": "completed一次性残骸"
+  },
+  {
+   "automation_id": "automation-4284478e-f035-4dcd-a316-e68db8f59148",
+   "title": "9/4验证批5笔限价买单自动执行(一次性09:30)",
+   "cron_expr": "30 9 4 9 *",
+   "prompt": "【屠龙系统·验证批自动执行】立即执行数据包 D:\\zcodesj\\data\\execution_pack_bpep_20260904.json 中的 5 笔买入挂单（预注册 PREREG_BPEP_BATCH_20260904_V2，主人已确认 A 方案）。步骤：1) 读执行包 JSON，确认 5 条 orders 命令与 total_budget=23784；2) 逐条原样执行（工作目录 D:\\zcodesj，命令已含 --execute），禁止改动任何参数（code/价格/股数/source=intent 均不得变）；3) 每笔执行后核验返回 gate_verdict 与 order_id；若某笔闸门 REJECT，跳过该笔并如实记录，禁止用 --owner-override-session 或任何 override 强行下单；4) 全部执行后核验 D:\\zcodesj\\data\\executor_orders.jsonl 尾部应有新 BUY 记录；5) 用 westock MCP portfolio_paper_history(range=today) 核对委托状态并汇报：成交几笔、委托排队几笔、台账是否一致；6) 收盘后（15:10 后）按预注册口径汇报 T+0 收盘表现与成交均价。禁止事项：不加仓不缩量、不买卖包外标的、华融化学(sz301256)与金河生物(sz002688)不在本包内禁止操作（卖量未获主人授权）、westock 断供时 fail-closed 停止并告警禁止重试蛮干、禁止补录历史。背景：这是 9/3 题材批亏损反思后的 bp_ep 框架验证批次，5 只=中国建筑/大商股份/物产中大/楚天高速/天津港，低吸限价=9/3区间65%分位，高开不成交属预期纪律行为，无需干预。",
+   "reason": "completed一次性残骸"
+  },
+  {
+   "automation_id": "automation-aabf57fd-1f6f-4bcc-a224-373ce0fcf6db",
+   "title": "9/10 前向回访：会话选股fwd5到期按三闸分组核验赢家画像",
+   "cron_expr": "0 9 10 9 *",
+   "prompt": "前向回访核验（9/4 赢家画像研究的实盘前向检验，一次性任务）：8/28-9/4 会话选股买入（manual_confirmed/mass_scan/full_market 票）中 fwd5 已到期的约 22 笔，现在全部到期。任务：1) 从 D:\\zcodesj\\attribution\\attribution.db guard_precheck_log 取 20260828-20260904 的会话选股买入样本；2) 用 D:\\workbuddyspace\\factor_engine\\data\\dragon_quant_qfq.db 算每笔 fwd5（买入日收盘→+5交易日收盘）；3) 按买入日三闸状态分组（三闸阈值：流通市值≤70亿/mom20≤+2%/换手≤3%，市值换手用 D:\\workbuddyspace\\databases\\fundamental_data.db daily_basic 买入日快照，mom20 用 qfq）对比 VVV 组 vs 非 VVV 组的 fwd5 均值；4) 结果写 D:\\zcodesj\\reports\\fwd5_review_20260910.md 并向主人汇报：赢家画像（小市值+不追高+低换手）在实盘前向是否成立。注意：n≈22 样本小，只做方向性核验不设显著性闸门，如实报告；纯只读分析，不做任何交易。",
+   "reason": "completed一次性残骸"
+  },
+  {
+   "automation_id": "automation-86f773a4-fe3a-4f32-8b86-d67b13a3d88b",
+   "title": "9/11开盘09:31主人特批9只买入执行(一次性)",
+   "cron_expr": "31 9 11 9 *",
+   "prompt": "【主人2026-09-10逐笔特批授权·9/11开盘买入执行】你是屠龙系统执行会话。任务：执行主人特批的9只批量买入（模拟盘practice_190）。\n\n步骤：\n1. 幂等守卫：读取 D:\\zcodesj\\data\\_manual_batch_20260911_result.json，若已存在且 execute=true 且 n_ok>0，说明本批已成交，禁止重复下单，直接跳到第4步汇报既有结果。\n2. 真实下单：Bash 执行 `cd /d/zcodesj && python data/_manual_batch_20260911.py --execute`（编排脚本内含9只：002320海峡股份/000983山西焦煤/601919中远海控/603209兴通股份/601022宁波远洋/000937冀中能源/601866中远海发/600348华阳股份/601975招商南油，每只25000元，逐笔走 trade_executor.py buy 唯一入口，source=manual_confirmed，executor自动取实时价）。脚本按 executed=true 判定成败并写 result json。执行失败可重跑一次脚本（幂等，防westock断供）。\n3. R6处置条款（9/8双塔先例，非绕行）：若某只因 R6收在高点 REJECT（开盘冲高使实时价位于当日区间≥70%）→ 用当前实时价下探0.8%的限价（--price）复跑该笔一次，挂低限价等回踩；复跑仍 REJECT → 该只当日放弃并留痕上报，禁止追高补买。其余闸门（R22/R26/归因层等）REJECT → 一律不重试不绕行，留痕上报。\n4. 验收：调 westock MCP portfolio_paper_portfolio 与 portfolio_paper_positions（只读）核对可用资金扣减与新持仓出现；与 result json 逐笔对账（成交价/数量/拒绝原因）。\n5. 向主人汇报表格：每只 代码/名称/判决(成交价×数量 或 REJECT原因)/金额；n_fail>0 必须附失败明细；提醒600256广汇能源系R22双口径闸REJECT未在本批、待主人裁决。\n铁律：禁止改清单/改金额/新增标的；任何闸门REJECT一律留痕上报禁止绕行（R6降挂价复跑除外）；-8%止损(S-5)由既有止损链自动负责无需干预。",
+   "reason": "completed一次性残骸"
+  },
+  {
+   "automation_id": "automation-03b31bcf-f34e-49c8-92b2-8547e8428d0b",
+   "title": "工作日23:30涨票画像每日观测（只读·零接线·9/11重建新会话）",
+   "cron_expr": "30 23 * * 1-5",
+   "prompt": "【每日涨票画像观测（只读·零接线）】工作目录 D:\\zcodesj。非交易日跳过并说明。任务：1) cd /d/zcodesj && python attribution/winner_profile_daily.py（无参数：自动取 qfq 最大日期为截面日T；持仓自动读 data/positions_latest.json，文件缺失则持仓段跳过并标注）。2) 读 reports/winner_profile_daily/winner_profile_{T}.md 向主人汇报：①T与截面n（若T<昨日交易日→标注\"数据链滞后\"提示先查22:00链）；②市场特征面 vs 冻结涨票基准的3个最大偏离维度（当日-涨票差绝对值最大的三项）；③持仓落点表中分位极端项：换手/波动/位置/涨停分位≥85或≤15的持仓（代码+名称+分位值），只描述不评价；④若当日有新买入成交（executor_orders.jsonl 尾部），列出这些票的画像分位落点。铁律：纯观测零交易零提名（9/5主人裁决：会话追热提名停用、画像≠规则追热已证伪）；涉及代码必须带名称；脚本失败如实标注禁止编造；不修改任何策略代码。基准说明：对照基准=attribution/winner_profile_out/winner_profile_result.json（2026-09-04冻结的1年11截面涨票raw前10%画像中位，季度复核一次是否重算）。",
+   "reason": "零接线纯观察recurring取消(可恢复)"
+  }
+ ]
+}

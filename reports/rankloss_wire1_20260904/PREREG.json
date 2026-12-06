@@ -1,0 +1,59 @@
+{
+ "id": "rankloss-wire1-20260904",
+ "status": "preregistered",
+ "trial_budget": 1,
+ "question": "C1回归目标(L2 on winsorized holding_ret)作为ml腿打分模型, 在同一M-3交易层下是否优于round12在产二分类基线(v25_round12wf)并同时通过round12绝对门",
+ "authorization": "主人2026-09-04裁决A(RANKLOSS_S2_RESULT_20260904处置选项A); stage-2确认窗PASS_CANDIDATE(git ce81f9f, 指纹7d4b91cf)",
+ "trainer": {
+  "engine": "ml_walkforward_pit_retrain_c1_20260904.py (=ml_walkforward_pit_retrain.py逐字复制,单点换目标函数,round12修早停版)",
+  "objective": "regression",
+  "metric": "l2",
+  "target": "holding_ret (next_open->close_5d), 按时间序train部分(不含尾10% val)1%/99%分位winsorize, 全列clip",
+  "feature_source": "pit",
+  "score_years": [
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "samples_per_year": 300000,
+  "num_boost_round": 500,
+  "early_stopping": 30,
+  "out_table": "stock_ml_scores_v26_c1reg",
+  "models_dir": "D:/zcodesj/models/round12_c1",
+  "report_dir": "D:/zcodesj/reports/rankloss_wire1_20260904"
+ },
+ "arms": {
+  "W1_binary_m3": {
+   "ml_table": "stock_ml_scores_v25_round12wf",
+   "overlay": {
+    "max_holding_bars": 20,
+    "trailing_stop_pct": 0.1
+   },
+   "role": "deployed_baseline(round12裁决臂同配置)"
+  },
+  "W1_c1reg_m3": {
+   "ml_table": "stock_ml_scores_v26_c1reg",
+   "overlay": {
+    "max_holding_bars": 20,
+    "trailing_stop_pct": 0.1
+   },
+   "role": "candidate"
+  }
+ },
+ "criterion_LOCKED": {
+  "D1_superiority": "ann(W1_c1reg_m3) >= ann(W1_binary_m3)",
+  "D2_seat_bar": "ann(W1_c1reg_m3) >= 0.08 (round12席位线)",
+  "D3_mdd": "mdd(W1_c1reg_m3) >= -0.25 (round12硬顶)",
+  "D4_pos_years": "正年占比 >= 50% (2018-2026打分年)"
+ },
+ "stats_window": "2019-01-01..数据末(与round12 stats_from_equity窗口语义一致)",
+ "verdict_rule": "PASS=D1且D2且D3且D4; PASS→向主人提交生产切换方案(下轮月度重训换回归目标,经守卫,wfa_trials记录),主人才可执行; FAIL→C1维持研究归档,v375重训链保持binary,本条款关闭",
+ "ledger": "data/wfa_trials.jsonl 指纹 rankloss-wire1-<fp>",
+ "fingerprint": "a81c24fafcc3f11f"
+}

@@ -1,0 +1,15 @@
+03:17 recover启动: 等待存活分片结束
+03:17 running=0
+03:17 存活分片已结束, 开始串行补跑
+03:17 串行补跑 shard1 开始
+03:20 recover-v3启动: 等待7路存活分片结束
+03:20 running=7 total_done=368
+03:30 running=7 total_done=434
+03:41 running=7 total_done=501
+03:51 running=7 total_done=581
+04:01 running= total_done=668
+04:11 running= total_done=668
+04:21 running= total_done=668
+04:31 running=3 total_done=704
+04:41 running= total_done=800
+04:41 shard2已有DONE标记, 无需补跑

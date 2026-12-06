@@ -1,0 +1,79 @@
+{
+ "caliber": "复刻bt_bp_ep_realistic_backtest.py:73-93月度Top20选股(20180101~20260814, close>0且<=30, ep/bp非空, (ep.rank(pct)+bp.rank(pct))/2 Top20, rank=average法; industry cap不复刻), 当前快照ST=历史真实ST下界, 只统计成分构成零P&L",
+ "snapshot_st_size": 330,
+ "overall": {
+  "picks": 2040,
+  "star": 0,
+  "bse": 0,
+  "snapshot_st": 4,
+  "star_or_bse_or_st": 4,
+  "months": 102,
+  "distinct_codes": 112
+ },
+ "per_year": {
+  "2018": {
+   "picks": 240,
+   "star": 0,
+   "bse": 0,
+   "snapshot_st": 1,
+   "star_or_bse_or_st": 1
+  },
+  "2019": {
+   "picks": 240,
+   "star": 0,
+   "bse": 0,
+   "snapshot_st": 0,
+   "star_or_bse_or_st": 0
+  },
+  "2020": {
+   "picks": 240,
+   "star": 0,
+   "bse": 0,
+   "snapshot_st": 0,
+   "star_or_bse_or_st": 0
+  },
+  "2021": {
+   "picks": 240,
+   "star": 0,
+   "bse": 0,
+   "snapshot_st": 0,
+   "star_or_bse_or_st": 0
+  },
+  "2022": {
+   "picks": 240,
+   "star": 0,
+   "bse": 0,
+   "snapshot_st": 0,
+   "star_or_bse_or_st": 0
+  },
+  "2023": {
+   "picks": 240,
+   "star": 0,
+   "bse": 0,
+   "snapshot_st": 0,
+   "star_or_bse_or_st": 0
+  },
+  "2024": {
+   "picks": 240,
+   "star": 0,
+   "bse": 0,
+   "snapshot_st": 0,
+   "star_or_bse_or_st": 0
+  },
+  "2025": {
+   "picks": 240,
+   "star": 0,
+   "bse": 0,
+   "snapshot_st": 0,
+   "star_or_bse_or_st": 0
+  },
+  "2026": {
+   "picks": 120,
+   "star": 0,
+   "bse": 0,
+   "snapshot_st": 3,
+   "star_or_bse_or_st": 3
+  }
+ },
+ "elapsed_sec": 1.0
+}

@@ -1,0 +1,39 @@
+{
+ "ts": "2026-11-14 17:36:04",
+ "protocol": "GATE_ROUND-BOTTOM_20260902 commitment + 边界§3主人9/2终裁双判据",
+ "oos_after": 20260825,
+ "n_oos_signal_days": 52,
+ "unconditional": {
+  "n": 93,
+  "mean_pct": -7.902,
+  "t": -7.53,
+  "win_pct": 23.7,
+  "by_month": {
+   "202608": {
+    "n": 12,
+    "mean": -2.177,
+    "win": 33.3
+   },
+   "202609": {
+    "n": 45,
+    "mean": -8.624,
+    "win": 17.8
+   },
+   "202610": {
+    "n": 36,
+    "mean": -8.908,
+    "win": 27.8
+   }
+  }
+ },
+ "residual_ret20_bucket": {
+  "n": 93,
+  "mean_pct": -3.794,
+  "t": -4.6
+ },
+ "dual_criterion": {
+  "mean_positive": false,
+  "residual_positive": false
+ },
+ "verdict": "均值负=归档禁复活"
+}

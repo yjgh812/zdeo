@@ -1,0 +1,139 @@
+{
+ "D1_hmm": {
+  "states": [
+   {
+    "state": 0,
+    "days": 2099,
+    "mean_ret_daily_pct": 0.1061,
+    "vol_daily_pct": 0.9798,
+    "ann_ret_pct": 26.74,
+    "ann_vol_pct": 15.55,
+    "avg_duration_d": 29.0
+   },
+   {
+    "state": 1,
+    "days": 496,
+    "mean_ret_daily_pct": -0.2783,
+    "vol_daily_pct": 2.759,
+    "ann_ret_pct": -70.12,
+    "ann_vol_pct": 43.8,
+    "avg_duration_d": 29.7
+   }
+  ],
+  "fwd20_mean_by_state": {
+   "0": 0.00467,
+   "1": 0.03263
+  },
+  "transmat": [
+   [
+    0.956,
+    0.044
+   ],
+   [
+    0.154,
+    0.846
+   ]
+  ],
+  "rolling_state_agree_mean": NaN
+ },
+ "D2_state_ic": {
+  "bp": {
+   "state0": {
+    "mean_ic": 0.0588,
+    "t": 3.96,
+    "n": 100
+   },
+   "state1": {
+    "mean_ic": -0.0505,
+    "t": -1.71,
+    "n": 24
+   }
+  },
+  "ep": {
+   "state0": {
+    "mean_ic": 0.04684,
+    "t": 3.33,
+    "n": 100
+   },
+   "state1": {
+    "mean_ic": -0.04702,
+    "t": -1.4,
+    "n": 24
+   }
+  },
+  "ret20": {
+   "state0": {
+    "mean_ic": -0.03346,
+    "t": -2.72,
+    "n": 100
+   },
+   "state1": {
+    "mean_ic": -0.15427,
+    "t": -5.82,
+    "n": 30
+   }
+  },
+  "ret60": {
+   "state0": {
+    "mean_ic": -0.04976,
+    "t": -3.79,
+    "n": 100
+   },
+   "state1": {
+    "mean_ic": -0.10477,
+    "t": -3.81,
+    "n": 30
+   }
+  },
+  "bias20": {
+   "state0": {
+    "mean_ic": -0.02752,
+    "t": -2.5,
+    "n": 100
+   },
+   "state1": {
+    "mean_ic": -0.13369,
+    "t": -4.61,
+    "n": 30
+   }
+  },
+  "vola20": {
+   "state0": {
+    "mean_ic": -0.10902,
+    "t": -7.5,
+    "n": 100
+   },
+   "state1": {
+    "mean_ic": -0.00701,
+    "t": -0.18,
+    "n": 30
+   }
+  },
+  "illiq20": {
+   "state0": {
+    "mean_ic": -0.09191,
+    "t": -7.06,
+    "n": 100
+   },
+   "state1": {
+    "mean_ic": -0.00943,
+    "t": -0.26,
+    "n": 30
+   }
+  }
+ },
+ "D3_all_sample": {
+  "tag": "D3_all_sample",
+  "n_months": 103,
+  "mean_ic": 0.04671,
+  "ic_t": 4.96,
+  "top20_excess_ann": -0.0559
+ },
+ "D3_regime_submodel": {
+  "tag": "D3_regime_submodel",
+  "n_months": 103,
+  "mean_ic": 0.04674,
+  "ic_t": 6.0,
+  "top20_excess_ann": 0.0857
+ }
+}

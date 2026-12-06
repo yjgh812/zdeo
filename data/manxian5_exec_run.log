@@ -1,0 +1,228 @@
+[SESSION-OVERRIDE] owner显式授权盘后BUY, 当前 09:41:46.179749 越过09:30-15:00硬闸
+[SESSION-OVERRIDE] owner显式授权盘后BUY, 当前 09:41:58.894972 越过09:30-15:00硬闸
+[SESSION-OVERRIDE] owner显式授权盘后BUY, 当前 09:42:15.517911 越过09:30-15:00硬闸
+[SESSION-OVERRIDE] owner显式授权盘后BUY, 当前 09:42:28.859324 越过09:30-15:00硬闸
+[SESSION-OVERRIDE] owner显式授权盘后BUY, 当前 09:42:43.099975 越过09:30-15:00硬闸
+  X 提交失败: 提交委托失败：本次交易包含手续费，扣除后可用资金不足，请修改委托数量
+{
+  "action": "BUY_BATCH",
+  "file": "D:\\zcodesj\\data\\manxian5_plan_20261029.json",
+  "mode": "execute",
+  "total": 5,
+  "submitted_cnt": 4,
+  "filled_now_cnt": 1,
+  "pending_confirm_cnt": 3,
+  "executed_cnt": 1,
+  "rejected_or_skipped": 0,
+  "results": [
+    {
+      "action": "BUY",
+      "code": "600320",
+      "name": "振华重工",
+      "source": "xushi_manxian",
+      "holdings": 121,
+      "total_cash": 822510.18,
+      "attribution_note": null,
+      "gate_verdict": "PASS_WITH_WARN",
+      "gate_rejects": [],
+      "gate_warnings": [
+        "信号源 xushi_manxian 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）",
+        "R38期望闸[warn]: 市场状态=NORMAL(非弱档/探针过期asof=20261027), A低位横盘 T20E中位-1.77% (gauge特征日20261027, 250交易日窗口)<0 → 负期望提示",
+        "R41主线对齐[fail_open]: 未提供--sector(申万L1), 主线对齐无法校验 → fail-open标注(R24同口径)",
+        "R-S5不追高[warn]: mom20=+2.0% > +2% 不追高闸(STYLE-GATE-STAGE5) → WARN留痕(9/8主人裁决撤销REJECT分支)",
+        "DD_GATE回撤门控: state日期2026-10-28非今日 → fail-open标注(DDProtectGate_0800每日刷新)",
+        "P2弱开局窗口[fail-open显式标注]: 指数取数失败 → 本闸不判定(通道巡检=health_check)",
+        "R19解禁检查[fail-open显式标注]: 解禁表无该股记录（窗口2026-10-29~2026-11-18） → 无解禁数据, fail-open → PASS（数据由 event_data_tools.py --refresh 维护）",
+        "R22双口径闸[fail-open显式标注]: 600320 无双口径快照数据(需先跑22:35采集) → fail-open",
+        "R24板块高潮禁追[no_sector]: 未提供 --sector(申万L1行业名), 无法执行R24板块高潮判定 → fail-open标注",
+        "R33活跃度负面清单[stale]: 最近信号日2026-09-30距今29天>7天未刷新, 清单停用(fail-open)"
+      ],
+      "sizing": {},
+      "order_resp": {
+        "ok": true,
+        "data": {
+          "orderId": "100015682610290941574291770710",
+          "code": "sh600320",
+          "name": "振华重工",
+          "direction": "buy",
+          "quantity": "100",
+          "price": "4.18",
+          "amount": "423.00",
+          "status": "待成交",
+          "filledAt": "1970-01-01 08:00:00"
+        }
+      },
+      "executed": false,
+      "filled_qty": 0,
+      "qty_after": 0,
+      "order_id": "100015682610290941574291770710",
+      "fill_status": "PENDING_CONFIRM",
+      "idx": 0
+    },
+    {
+      "action": "BUY",
+      "code": "603697",
+      "name": "有友食品",
+      "source": "xushi_manxian",
+      "holdings": 121,
+      "total_cash": 822742.18,
+      "attribution_note": null,
+      "gate_verdict": "PASS_WITH_WARN",
+      "gate_rejects": [],
+      "gate_warnings": [
+        "信号源 xushi_manxian 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）",
+        "R38期望闸[warn]: 市场状态=NORMAL(非弱档/探针过期asof=20261027), A低位横盘 T20E中位-1.77% (gauge特征日20261027, 250交易日窗口)<0 → 负期望提示",
+        "R41主线对齐[fail_open]: 未提供--sector(申万L1), 主线对齐无法校验 → fail-open标注(R24同口径)",
+        "R-S5不追高[warn]: mom20=+2.8% > +2% 不追高闸(STYLE-GATE-STAGE5) → WARN留痕(9/8主人裁决撤销REJECT分支)",
+        "DD_GATE回撤门控: state日期2026-10-28非今日 → fail-open标注(DDProtectGate_0800每日刷新)",
+        "P2弱开局窗口[fail-open显式标注]: 指数取数失败 → 本闸不判定(通道巡检=health_check)",
+        "R19解禁检查[fail-open显式标注]: 解禁表无该股记录（窗口2026-10-29~2026-11-18） → 无解禁数据, fail-open → PASS（数据由 event_data_tools.py --refresh 维护）",
+        "R22双口径闸[fail-open显式标注]: 603697 无双口径快照数据(需先跑22:35采集) → fail-open",
+        "R24板块高潮禁追[no_sector]: 未提供 --sector(申万L1行业名), 无法执行R24板块高潮判定 → fail-open标注",
+        "R33活跃度负面清单[stale]: 最近信号日2026-09-30距今29天>7天未刷新, 清单停用(fail-open)"
+      ],
+      "sizing": {},
+      "order_resp": {
+        "ok": true,
+        "data": {
+          "orderId": "100015682610290942133789790709",
+          "code": "sh603697",
+          "name": "有友食品",
+          "direction": "buy",
+          "quantity": "100",
+          "price": "9.40",
+          "amount": "945.00",
+          "status": "待成交",
+          "filledAt": "1970-01-01 08:00:00"
+        }
+      },
+      "executed": false,
+      "filled_qty": 0,
+      "qty_after": 0,
+      "order_id": "100015682610290942133789790709",
+      "fill_status": "PENDING_CONFIRM",
+      "idx": 1
+    },
+    {
+      "action": "BUY",
+      "code": "600098",
+      "name": "广州发展",
+      "source": "xushi_manxian",
+      "holdings": 122,
+      "total_cash": 822396.17,
+      "attribution_note": null,
+      "gate_verdict": "PASS_WITH_WARN",
+      "gate_rejects": [],
+      "gate_warnings": [
+        "信号源 xushi_manxian 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）",
+        "R38期望闸[warn]: 市场状态=NORMAL(非弱档/探针过期asof=20261027), A低位横盘 T20E中位-1.77% (gauge特征日20261027, 250交易日窗口)<0 → 负期望提示",
+        "R41主线对齐[fail_open]: 未提供--sector(申万L1), 主线对齐无法校验 → fail-open标注(R24同口径)",
+        "R-S5不追高[warn]: mom20=+3.7% > +2% 不追高闸(STYLE-GATE-STAGE5) → WARN留痕(9/8主人裁决撤销REJECT分支)",
+        "DD_GATE回撤门控: state日期2026-10-28非今日 → fail-open标注(DDProtectGate_0800每日刷新)",
+        "P2弱开局窗口[fail-open显式标注]: 指数取数失败 → 本闸不判定(通道巡检=health_check)",
+        "R19解禁检查[fail-open显式标注]: 解禁表无该股记录（窗口2026-10-29~2026-11-18） → 无解禁数据, fail-open → PASS（数据由 event_data_tools.py --refresh 维护）",
+        "R22双口径闸[fail-open显式标注]: 600098 无双口径快照数据(需先跑22:35采集) → fail-open",
+        "R24板块高潮禁追[no_sector]: 未提供 --sector(申万L1行业名), 无法执行R24板块高潮判定 → fail-open标注",
+        "R33活跃度负面清单[stale]: 最近信号日2026-09-30距今29天>7天未刷新, 清单停用(fail-open)"
+      ],
+      "sizing": {},
+      "order_resp": {
+        "ok": true,
+        "data": {
+          "orderId": "100015682610290942274290024710",
+          "code": "sh600098",
+          "name": "广州发展",
+          "direction": "buy",
+          "quantity": "100",
+          "price": "6.44",
+          "amount": "649.00",
+          "status": "待成交",
+          "filledAt": "1970-01-01 08:00:00"
+        }
+      },
+      "executed": false,
+      "filled_qty": 0,
+      "qty_after": 0,
+      "order_id": "100015682610290942274290024710",
+      "fill_status": "PENDING_CONFIRM",
+      "idx": 2
+    },
+    {
+      "action": "BUY",
+      "code": "600688",
+      "name": "上海石化",
+      "source": "xushi_manxian",
+      "holdings": 124,
+      "total_cash": 822384.15,
+      "attribution_note": null,
+      "gate_verdict": "PASS_WITH_WARN",
+      "gate_rejects": [],
+      "gate_warnings": [
+        "信号源 xushi_manxian 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）",
+        "R38期望闸[warn]: 市场状态=NORMAL(非弱档/探针过期asof=20261027), A低位横盘 T20E中位-1.77% (gauge特征日20261027, 250交易日窗口)<0 → 负期望提示",
+        "R41主线对齐[fail_open]: 未提供--sector(申万L1), 主线对齐无法校验 → fail-open标注(R24同口径)",
+        "DD_GATE回撤门控: state日期2026-10-28非今日 → fail-open标注(DDProtectGate_0800每日刷新)",
+        "P2弱开局窗口[fail-open显式标注]: 指数取数失败 → 本闸不判定(通道巡检=health_check)",
+        "R19解禁检查[fail-open显式标注]: 解禁表无该股记录（窗口2026-10-29~2026-11-18） → 无解禁数据, fail-open → PASS（数据由 event_data_tools.py --refresh 维护）",
+        "R22双口径闸[fail-open显式标注]: 600688 无双口径快照数据(需先跑22:35采集) → fail-open",
+        "R24板块高潮禁追[no_sector]: 未提供 --sector(申万L1行业名), 无法执行R24板块高潮判定 → fail-open标注",
+        "R33活跃度负面清单[stale]: 最近信号日2026-09-30距今29天>7天未刷新, 清单停用(fail-open)"
+      ],
+      "sizing": {},
+      "order_resp": {
+        "ok": true,
+        "data": {
+          "orderId": "100015682610290942404291726709",
+          "code": "sh600688",
+          "name": "上海石化",
+          "direction": "buy",
+          "quantity": "100",
+          "price": "2.80",
+          "amount": "285.00",
+          "status": "待成交",
+          "filledAt": "1970-01-01 08:00:00"
+        }
+      },
+      "executed": true,
+      "filled_qty": 100,
+      "qty_after": 100,
+      "recorded": "trade_state + trade_records + buy_tracker + verification_trades",
+      "idx": 3
+    },
+    {
+      "action": "BUY",
+      "code": "600787",
+      "name": "中储股份",
+      "source": "xushi_manxian",
+      "holdings": 125,
+      "total_cash": 822522.15,
+      "attribution_note": null,
+      "gate_verdict": "SUBMIT_FAIL",
+      "gate_rejects": [],
+      "gate_warnings": [
+        "信号源 xushi_manxian 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）",
+        "R38期望闸[warn]: 市场状态=NORMAL(非弱档/探针过期asof=20261027), A低位横盘 T20E中位-1.77% (gauge特征日20261027, 250交易日窗口)<0 → 负期望提示",
+        "R41主线对齐[fail_open]: 未提供--sector(申万L1), 主线对齐无法校验 → fail-open标注(R24同口径)",
+        "R3批量买提示: 当日已买4只(>3)，建议控制批量",
+        "DD_GATE回撤门控: state日期2026-10-28非今日 → fail-open标注(DDProtectGate_0800每日刷新)",
+        "P2弱开局窗口[fail-open显式标注]: 指数取数失败 → 本闸不判定(通道巡检=health_check)",
+        "R19解禁检查[fail-open显式标注]: 解禁表无该股记录（窗口2026-10-29~2026-11-18） → 无解禁数据, fail-open → PASS（数据由 event_data_tools.py --refresh 维护）",
+        "R22双口径闸[fail-open显式标注]: 600787 无双口径快照数据(需先跑22:35采集) → fail-open",
+        "R24板块高潮禁追[no_sector]: 未提供 --sector(申万L1行业名), 无法执行R24板块高潮判定 → fail-open标注",
+        "R33活跃度负面清单[stale]: 最近信号日2026-09-30距今29天>7天未刷新, 清单停用(fail-open)"
+      ],
+      "sizing": {},
+      "executed": false,
+      "submit_failed": true,
+      "submit_error": "提交委托失败：本次交易包含手续费，扣除后可用资金不足，请修改委托数量",
+      "idx": 4
+    }
+  ],
+  "executed": false,
+  "preflight_gate_inputs": {
+    "verdict": "READY",
+    "degraded": []
+  },
+  "plan_age_minutes": 599.0,
+  "staleness_hint": "计划文件已生成 599 分钟——确认其价格仍是最新口径(名单价差防线已随名单制废除, 陈旧计划靠单笔 R 闸+人工确认兜底)"
+}

@@ -1,0 +1,85 @@
+{
+ "device": "cuda",
+ "T1_garch_factor": {
+  "sigma_garch": {
+   "mean_ic": -0.06179,
+   "t": -1.66,
+   "n_months": 31
+  },
+  "vola20": {
+   "mean_ic": -0.06303,
+   "t": -1.68,
+   "n_months": 31
+  },
+  "ret20": {
+   "mean_ic": -0.07682,
+   "t": -2.39,
+   "n_months": 31
+  },
+  "sigma_orth": {
+   "mean_ic": -0.02207,
+   "t": -1.23,
+   "n_months": 31
+  }
+ },
+ "T2_mlp_rank_fixed": {
+  "mean_ic": 0.06581,
+  "ic_t": 6.68,
+  "top20_excess_ann": 0.1073,
+  "n": 67
+ },
+ "T2_mlp_fullz_LEAK": {
+  "mean_ic": 0.05398,
+  "ic_t": 4.45,
+  "top20_excess_ann": 0.0894,
+  "n": 67
+ },
+ "T2_mlp_rollz": {
+  "mean_ic": NaN,
+  "ic_t": NaN,
+  "top20_excess_ann": -0.1041,
+  "n": 67
+ },
+ "T2_mlp_rank_earlystop": {
+  "mean_ic": 0.06925,
+  "ic_t": 6.09,
+  "top20_excess_ann": 0.0877,
+  "n": 67
+ },
+ "T3_lgb_expanding": {
+  "mean_ic": 0.04885,
+  "ic_t": 5.32,
+  "top20_excess_ann": 0.0646,
+  "n": 67
+ },
+ "T3_lgb_sliding60m": {
+  "mean_ic": 0.04464,
+  "ic_t": 5.02,
+  "top20_excess_ann": 0.151,
+  "n": 67
+ },
+ "T4_hmm_rolling": {
+  "pair_agree": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "mean_agree": 0.0,
+  "n_pairs": 7
+ },
+ "T5_leak_probe": {
+  "train_loss_first_last": [
+   0.69204,
+   0.68581
+  ],
+  "out_diff_leak_vs_zero_med": 0.015145,
+  "acc_with_leak": 0.5422,
+  "acc_leak_zeroed": 0.5422,
+  "acc_leak_x100": 0.5422,
+  "base_rate": 0.5422
+ }
+}

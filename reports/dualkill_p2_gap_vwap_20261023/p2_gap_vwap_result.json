@@ -1,0 +1,88 @@
+{
+ "window": "2025-01-01~",
+ "n_trades": 123,
+ "n_with_gap": 123,
+ "n_minute_missing": 88,
+ "gap_buckets_actual": {
+  "<-2%": {
+   "n": 0
+  },
+  "-2~0%": {
+   "n": 40,
+   "win": 0.5,
+   "avg_pct": 0.899,
+   "sum_pct": 36.0,
+   "pl": 1.514
+  },
+  "0~2%": {
+   "n": 83,
+   "win": 0.2169,
+   "avg_pct": -3.35,
+   "sum_pct": -278.1,
+   "pl": 0.671
+  },
+  "2~4%": {
+   "n": 0
+  },
+  ">4%": {
+   "n": 0
+  }
+ },
+ "gap_buckets_vwap_alt": {
+  "<-2%": {
+   "n": 0
+  },
+  "-2~0%": {
+   "n": 10,
+   "win": 0.1,
+   "avg_pct": -1.501,
+   "sum_pct": -15.0,
+   "pl": 2.121
+  },
+  "0~2%": {
+   "n": 25,
+   "win": 0.2,
+   "avg_pct": -2.326,
+   "sum_pct": -58.1,
+   "pl": 1.053
+  },
+  "2~4%": {
+   "n": 0
+  },
+  ">4%": {
+   "n": 0
+  }
+ },
+ "high_open_ge2pct": {
+  "actual": {
+   "n": 0
+  },
+  "rest": {
+   "n": 123,
+   "win": 0.3089,
+   "avg_pct": -1.968,
+   "sum_pct": -242.1,
+   "pl": 0.921
+  }
+ },
+ "vwap_counterfactual_overall": {
+  "actual": {
+   "n": 35,
+   "win": 0.2857,
+   "avg_pct": -1.727,
+   "sum_pct": -60.4,
+   "pl": 0.834
+  },
+  "alt": {
+   "n": 35,
+   "win": 0.1714,
+   "avg_pct": -2.09,
+   "sum_pct": -73.2,
+   "pl": 1.246
+  },
+  "tail5_retention": 0.821
+ },
+ "power_note": "n=123 分桶后格内 n<30, 按协议不下强结论; 方向性呈现",
+ "vwap_proxy_def": "9:35-10:00五bar成交量加权收盘(单位不变量, 非Σamount/Σvol)",
+ "zero_trade_power": true
+}

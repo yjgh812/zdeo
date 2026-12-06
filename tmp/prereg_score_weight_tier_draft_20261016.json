@@ -1,0 +1,22 @@
+{
+  "prereg_id": "PREREG_SCORE_WEIGHT_TIER_20261016",
+  "fingerprint_sha256": "03021090acf58ea3b37950dc7bd2654236327e53a5bafc68a9ed0845e518a653",
+  "status": "DRAFT_待主人明示立项",
+  "created": "2026-10-16",
+  "wiring": "FORBIDDEN(影子期零交易权, 排序恒base; 接线须主人批准+wfa_gate四门)",
+  "candidate": "#802 score 窄带高分位加权持仓分层",
+  "spec_canonical": "PREREG_SCORE_WEIGHT_TIER_20261016|bp_ep_monthly_top20|切点=滚动IS(向前全部年份)score三分位lo/hi|干预=高分位(s>=hi)仓位权重1.5x/低分位(s<=lo)0.5x/中位1.0x(单票20%上限不变,总仓位不变)|影子=60交易日日频,排序恒base零交易权|三门=G1影子超额>=+1.0pp vs base; G2反转哨(20日滚动超额<-1.5pp即kill); G3 kill门(40日累计超额<-1.0pp)|状态=草案待主人明示立项,禁接线|证据底=analysis/score_band_oos_20261016.py(OOS四门全过,口径B/C双稳健)|年份暴露披露=OOS边际集中2023/2024,2025/2026高分位反输",
+  "evidence_base": {
+    "study": "analysis/score_band_oos_20261016.py",
+    "result_json": "tmp/score_band_oos_20261016.json",
+    "oos_design": "IS=2016-2022 定切点(0.991/0.995) → OOS=2023-2026, n=682",
+    "oos_result": "高分位(含下口径) n=337 胜率63.5%/+5.38% vs 低分位 n=140 55.7%/+2.67%; 均值差+2.71pp boot90CI[+0.97,+4.45]; 排他口径更强(+3.09pp/+9.7pp)",
+    "gates": "G1方向✅ G2显著✅ G3幻象(2/4正年+剔最佳年+1.51>0)✅ G4剂量✅",
+    "year_exposure_disclosure": "OOS边际集中2023(+5.0)/2024(+9.9); 2025(-3.1)/2026(-0.44)高分位反输=非全天候"
+  },
+  "audit_notes": [
+    "10/15 凌晨原始 ad-hoc 三分位数字(中54.3%/2.85、高60.2%/5.88)经口径网格扫描不可自持久化工件复现——原核验脚本未落盘, 证据作废待考; 低分位(53.0/2.82)精确复现",
+    "本候选现以 analysis/score_band_oos_20261016.py 可审计口径为底(研究脚本落 analysis 铁律再申)",
+    "首次运行存在分桶bug(IS误作OOS致'OOS失败'误读), 已修正并以独立复算+双口径稳健性坐实; 全程留痕 JSON"
+  ]
+}

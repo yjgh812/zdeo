@@ -1,0 +1,18 @@
+{
+ "audit": {
+  "train_max_date": {
+   "2024": 20231220
+  },
+  "asof_rows": 506398,
+  "asof_violations": 0
+ },
+ "results": {
+  "2024": {
+   "rows": 262430,
+   "best_iteration": 77,
+   "val_rankic": 0.1110984934644926,
+   "train_max_date": 20231220
+  }
+ },
+ "ts": "2026-09-05T19:15:34.996310"
+}

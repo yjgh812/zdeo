@@ -1,0 +1,176 @@
+{
+ "window": "2025-01-01",
+ "per_batch": [
+  {
+   "date": "20250102",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": -0.0394,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20250211",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": -0.0724,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20250313",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": 0.0745,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20250415",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": -0.0199,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20250520",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": 0.0719,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20250620",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": -0.0528,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20250722",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": -0.1267,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20250821",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": -0.0808,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20250922",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": 0.0218,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20251030",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": 0.0074,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20251201",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": -0.0326,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20251231",
+   "year": "2025",
+   "excl_rate": 0.0,
+   "gated_excess": -0.0935,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20260203",
+   "year": "2026",
+   "excl_rate": 0.0,
+   "gated_excess": 0.0026,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20260313",
+   "year": "2026",
+   "excl_rate": 0.0,
+   "gated_excess": -0.0081,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20260415",
+   "year": "2026",
+   "excl_rate": 0.0,
+   "gated_excess": -0.0955,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20260520",
+   "year": "2026",
+   "excl_rate": 0.0,
+   "gated_excess": 0.0842,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20260622",
+   "year": "2026",
+   "excl_rate": 0.0,
+   "gated_excess": 0.181,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20260722",
+   "year": "2026",
+   "excl_rate": 0.0,
+   "gated_excess": -0.0831,
+   "excl30_excess": null,
+   "n_excl30": 0
+  },
+  {
+   "date": "20260821",
+   "year": "2026",
+   "excl_rate": 0.0,
+   "gated_excess": -0.0074,
+   "excl30_excess": null,
+   "n_excl30": 0
+  }
+ ],
+ "by_year": {
+  "2025": {
+   "batches": 12,
+   "avg_excl_rate": 0.0,
+   "gated_top15_fwd20_excess": -0.0285,
+   "excl30_top15_fwd20_excess": null,
+   "excl_minus_gated_spread": null
+  },
+  "2026": {
+   "batches": 7,
+   "avg_excl_rate": 0.0,
+   "gated_top15_fwd20_excess": 0.0105,
+   "excl30_top15_fwd20_excess": null,
+   "excl_minus_gated_spread": null
+  }
+ },
+ "scope_note": "回测腿实体闸仅价格30(+默认关开关族), 情绪乘数为权重非闸门; 18条闸门为pre_trade_check下单闸不在回测腿内",
+ "verdict_rule": "被拒票(>30组Top15)后续超额持续为正且2026升高→闸门机会成本实证; 接线撞宪法§10.3须主人裁决",
+ "zero_trade_power": true
+}

@@ -1,0 +1,166 @@
+{
+  "ts": "2026-09-02T05:47:42",
+  "prereg": "data/wfa_prereg_roundbottom_20260902.json",
+  "engine": "event_sequential_wfa.v1",
+  "combo": [
+    "rbot_pattern"
+  ],
+  "params": {
+    "hold_n": 10,
+    "verify_end": "20251231",
+    "oos_lock_end": "20260825"
+  },
+  "n_trades": 11522,
+  "mean": 0.012083,
+  "t": 11.232,
+  "win": 0.5049,
+  "criterion": {
+    "C1_full_positive": {
+      "mean": 0.012083,
+      "t": 11.232,
+      "pass": true
+    },
+    "C2_year_consistency": {
+      "pos_years": 7,
+      "n_years": 10,
+      "pass": true
+    },
+    "C3_expanding_forecast": {
+      "hits": 8,
+      "n": 9,
+      "pass": true,
+      "detail": [
+        {
+          "year": 2017,
+          "pred": "neg",
+          "actual": "neg",
+          "hit": true,
+          "hist_mean": -0.015503481872537956,
+          "next_mean": -0.009552364362034759
+        },
+        {
+          "year": 2018,
+          "pred": "neg",
+          "actual": "neg",
+          "hit": true,
+          "hist_mean": -0.01188847639337842,
+          "next_mean": -0.03606238390188429
+        },
+        {
+          "year": 2019,
+          "pred": "neg",
+          "actual": "pos",
+          "hit": false,
+          "hist_mean": -0.022900615227206367,
+          "next_mean": 0.0477654279973911
+        },
+        {
+          "year": 2020,
+          "pred": "pos",
+          "actual": "pos",
+          "hit": true,
+          "hist_mean": 0.01089368708817907,
+          "next_mean": 0.0008912685706540638
+        },
+        {
+          "year": 2021,
+          "pred": "pos",
+          "actual": "pos",
+          "hit": true,
+          "hist_mean": 0.008358890052744292,
+          "next_mean": 0.00712859433642629
+        },
+        {
+          "year": 2022,
+          "pred": "pos",
+          "actual": "pos",
+          "hit": true,
+          "hist_mean": 0.007993375028951396,
+          "next_mean": 0.003814085747815523
+        },
+        {
+          "year": 2023,
+          "pred": "pos",
+          "actual": "pos",
+          "hit": true,
+          "hist_mean": 0.007051582838199069,
+          "next_mean": 0.0075849248669451405
+        },
+        {
+          "year": 2024,
+          "pred": "pos",
+          "actual": "pos",
+          "hit": true,
+          "hist_mean": 0.007186221190786668,
+          "next_mean": 0.02677130056399429
+        },
+        {
+          "year": 2025,
+          "pred": "pos",
+          "actual": "pos",
+          "hit": true,
+          "hist_mean": 0.01128520112806435,
+          "next_mean": 0.01836877431523156
+        }
+      ]
+    },
+    "C4_worst_year_floor": {
+      "worst_year_mean": -0.036062,
+      "pass": true
+    }
+  },
+  "years": {
+    "2016": {
+      "n": 274,
+      "mean": -0.015503481872537956,
+      "win": 0.3978102189781022
+    },
+    "2017": {
+      "n": 424,
+      "mean": -0.009552364362034759,
+      "win": 0.4033018867924528
+    },
+    "2018": {
+      "n": 584,
+      "mean": -0.03606238390188429,
+      "win": 0.3099315068493151
+    },
+    "2019": {
+      "n": 1175,
+      "mean": 0.0477654279973911,
+      "win": 0.6936170212765957
+    },
+    "2020": {
+      "n": 834,
+      "mean": 0.0008912685706540638,
+      "win": 0.4592326139088729
+    },
+    "2021": {
+      "n": 1391,
+      "mean": 0.00712859433642629,
+      "win": 0.4744787922358016
+    },
+    "2022": {
+      "n": 1362,
+      "mean": 0.003814085747815523,
+      "win": 0.4985315712187959
+    },
+    "2023": {
+      "n": 2041,
+      "mean": 0.0075849248669451405,
+      "win": 0.4943655071043606
+    },
+    "2024": {
+      "n": 2140,
+      "mean": 0.02677130056399429,
+      "win": 0.5434579439252336
+    },
+    "2025": {
+      "n": 1297,
+      "mean": 0.01836877431523156,
+      "win": 0.49961449498843485
+    }
+  },
+  "verdict": "PASS_candidate",
+  "elapsed_s": 66.9
+}

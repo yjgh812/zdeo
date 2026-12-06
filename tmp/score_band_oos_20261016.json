@@ -1,0 +1,174 @@
+{
+ "meta": {
+  "src": "D:\\zcodesj\\reports\\backtest_full_20261015_eod\\bp_ep_core_trades_full.csv",
+  "n_total": 2062,
+  "n_scored": 2062,
+  "score_min": 0.981,
+  "score_max": 1.0,
+  "is_years": "2016-2022",
+  "oos_years": "2023-2026",
+  "is_cuts": [
+   0.991,
+   0.995
+  ]
+ },
+ "published_insample_20261015": {
+  "low": {
+   "wr": 53.0,
+   "mean": 2.82
+  },
+  "mid": {
+   "wr": 54.3,
+   "mean": 2.85
+  },
+  "high": {
+   "wr": 60.2,
+   "mean": 5.88
+  }
+ },
+ "phaseA_evidence_audit": {
+  "low_band_repro": true,
+  "midhigh_band_repro": false,
+  "conclusion": "低分位可复现, 中/高分位在全部扫描口径下均不可复现 → 原始 ad-hoc 口径不可考(脚本未落盘), 60.2%/+5.88 高分位梯度证据作废待考",
+  "conventions": {
+   "A_qcut_excl_high": {
+    "low": {
+     "n": 874,
+     "wr": 53.2,
+     "mean": 2.53
+    },
+    "mid": {
+     "n": 536,
+     "wr": 58.0,
+     "mean": 4.49
+    },
+    "high": {
+     "n": 652,
+     "wr": 57.7,
+     "mean": 5.09
+    }
+   },
+   "B_published_label_incl_high": {
+    "low": {
+     "n": 686,
+     "wr": 52.9,
+     "mean": 2.82
+    },
+    "mid": {
+     "n": 546,
+     "wr": 57.3,
+     "mean": 3.99
+    },
+    "high": {
+     "n": 830,
+     "wr": 57.3,
+     "mean": 4.61
+    }
+   },
+   "C_label_excl_high": {
+    "low": {
+     "n": 686,
+     "wr": 52.9,
+     "mean": 2.82
+    },
+    "mid": {
+     "n": 724,
+     "wr": 57.0,
+     "mean": 3.71
+    },
+    "high": {
+     "n": 652,
+     "wr": 57.7,
+     "mean": 5.09
+    }
+   }
+  },
+  "high_cut_scan": [
+   {
+    "cut": 0.993,
+    "n": 1188,
+    "wr": 57.8,
+    "mean": 4.82
+   },
+   {
+    "cut": 0.994,
+    "n": 988,
+    "wr": 57.6,
+    "mean": 4.71
+   },
+   {
+    "cut": 0.995,
+    "n": 830,
+    "wr": 57.3,
+    "mean": 4.61
+   },
+   {
+    "cut": 0.996,
+    "n": 652,
+    "wr": 57.7,
+    "mean": 5.09
+   },
+   {
+    "cut": 0.997,
+    "n": 456,
+    "wr": 56.1,
+    "mean": 5.1
+   },
+   {
+    "cut": 0.998,
+    "n": 289,
+    "wr": 56.1,
+    "mean": 5.81
+   },
+   {
+    "cut": 0.999,
+    "n": 115,
+    "wr": 60.0,
+    "mean": 8.15
+   }
+  ]
+ },
+ "phaseB_oos": {
+  "bands": {
+   "low": {
+    "n": 140,
+    "wr": 55.7,
+    "mean": 2.67
+   },
+   "mid": {
+    "n": 205,
+    "wr": 55.1,
+    "mean": 3.73
+   },
+   "high": {
+    "n": 337,
+    "wr": 63.5,
+    "mean": 5.38
+   }
+  },
+  "diff": {
+   "mean": 2.71,
+   "wr": 7.8,
+   "boot90_ci": [
+    0.97,
+    4.45
+   ]
+  },
+  "year_mean_diffs_high_minus_low": {
+   "2023": 5.05,
+   "2024": 9.95,
+   "2025": -3.1,
+   "2026": -0.44
+  },
+  "pos_years": 2,
+  "drop_best_year_sum": 1.51
+ },
+ "gates": {
+  "G1_direction_mean_and_wr": true,
+  "G2_boot90ci_excl0": true,
+  "G3_no_year_phantom": true,
+  "G4_monotonic_mean": true
+ },
+ "verdict": "PASS_PROMOTE_TO_PREREG_DRAFT",
+ "disposition": "预注册四门全过(口径B/C双稳健, 独立复算一致) → 升级 prereg 草案候选(仍禁接线, 须主人批准走 wfa_gate); 如实披露: ①原始 10/15 发布中/高分位数字 A 段审计不可复现已作废, 候选以本脚本可审计口径为底; ②OOS 边际集中 2023/2024 两正年(2025 -3.1/2026 -0.44), G3 按声明阈值 2/4+剔最佳年>0 压线通过; ③2025 爆发年高分位反输 = 边际非全天候, prereg 须含年份暴露披露"
+}

@@ -1,0 +1,9 @@
+{
+ "snapshot_time": "2026-10-23 22:5x (数据链22:51完成后)",
+ "qfq_max": "20261023",
+ "limit_down_max": "20261023",
+ "limit_down_cnt": 652,
+ "limit_up_max": "20261023",
+ "signal_20261023_landed": false,
+ "note": "signal生产=23:30 daily_signal_cron槽(23:30-00:05落地); 明晨ab_check+health复检为终验"
+}

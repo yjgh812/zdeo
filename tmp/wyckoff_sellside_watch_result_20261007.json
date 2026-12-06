@@ -1,0 +1,36 @@
+{
+ "domain": {
+  "n_codes": 273,
+  "n_with_sell": 216
+ },
+ "signals": {
+  "hi_stall": {
+   "n_events": 71,
+   "n_settled": 66,
+   "med20": 3.17,
+   "win20": 53.0,
+   "stop_rate": 51.5,
+   "n_before_last_sell": 54,
+   "med_lead_busdays": 111
+  },
+  "utad_loud": {
+   "n_events": 248,
+   "n_settled": 228,
+   "med20": -0.94,
+   "win20": 43.9,
+   "stop_rate": 61.0,
+   "n_before_last_sell": 163,
+   "med_lead_busdays": 106
+  },
+  "nd": {
+   "n_events": 136,
+   "n_settled": 117,
+   "med20": -0.98,
+   "win20": 47.0,
+   "stop_rate": 38.5,
+   "n_before_last_sell": 67,
+   "med_lead_busdays": 131
+  }
+ },
+ "elapsed_s": 0.3
+}

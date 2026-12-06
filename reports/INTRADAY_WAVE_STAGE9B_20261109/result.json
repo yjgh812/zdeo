@@ -1,0 +1,87 @@
+{
+ "prereg": "PREREG_INTRADAY_WAVE_STAGE9B_20261109",
+ "meta": {
+  "stock_days": 1382727,
+  "days": 196,
+  "range": [
+   "20260113",
+   "20261105"
+  ]
+ },
+ "results": {
+  "C1_healthy_minus_danger": {
+   "days": 196,
+   "diff_pp": 0.016,
+   "t": 0.52
+  },
+  "group_means_upday": {
+   "healthy": {
+    "days": 196,
+    "mean": -0.192,
+    "win": 45.9,
+    "t": -2.6,
+    "ci": [
+     -0.34,
+     -0.05
+    ]
+   },
+   "danger": {
+    "days": 196,
+    "mean": -0.208,
+    "win": 46.9,
+    "t": -2.41,
+    "ci": [
+     -0.38,
+     -0.04
+    ]
+   },
+   "no_new_high": {
+    "days": 196,
+    "mean": -0.017,
+    "win": 51.0,
+    "t": -0.19,
+    "ci": [
+     -0.19,
+     0.15
+    ]
+   }
+  },
+  "allday_group_means": {
+   "healthy": {
+    "days": 196,
+    "mean": -0.199,
+    "win": 45.4,
+    "t": -2.68,
+    "ci": [
+     -0.34,
+     -0.05
+    ]
+   },
+   "danger": {
+    "days": 196,
+    "mean": -0.197,
+    "win": 49.0,
+    "t": -2.26,
+    "ci": [
+     -0.37,
+     -0.03
+    ]
+   },
+   "no_new_high": {
+    "days": 196,
+    "mean": -0.053,
+    "win": 51.0,
+    "t": -0.55,
+    "ci": [
+     -0.24,
+     0.14
+    ]
+   }
+  },
+  "grp_counts_upday": {
+   "no_new_high": 339181,
+   "danger": 212345,
+   "healthy": 91399
+  }
+ }
+}

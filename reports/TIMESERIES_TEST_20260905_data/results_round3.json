@@ -1,0 +1,145 @@
+{
+ "U1_fat_tails": {
+  "market": {
+   "skew": -0.902,
+   "excess_kurtosis": 6.673,
+   "p_abs_gt3sigma": 0.01426,
+   "normal_baseline_3sigma": 0.0027,
+   "p_lt_minus2sigma": 0.0312,
+   "normal_baseline_left2": 0.0228
+  },
+  "stocks_n": 291,
+  "stock_skew_med": 0.407,
+  "stock_exkurt_med": 3.78,
+  "stock_p3sigma_med": 0.02004,
+  "tail_ratio_market": 5.28
+ },
+ "U2_kalman": {
+  "ic_fullsample_smoothed": 0.1486,
+  "ic_causal_filtered": -0.0095,
+  "n_points": 2087,
+  "note": "smoothed=双向KS含未来; causal=前25%定参+固定参数逐点滤波(因果)"
+ },
+ "U3_event_pead": {
+  "w_1to5": {
+   "tag": "d1-5",
+   "n_up": 70754,
+   "n_dn": 48108,
+   "ex_up_mean": -0.00352,
+   "ex_dn_mean": -0.00013,
+   "t_up": -15.17,
+   "t_dn": -0.42,
+   "spread_up_minus_dn": -0.00339,
+   "up_winrate": 0.4001,
+   "dn_winrate": 0.4211
+  },
+  "w_6to20": {
+   "tag": "d6-20",
+   "n_up": 70754,
+   "n_dn": 48108,
+   "ex_up_mean": 0.00209,
+   "ex_dn_mean": 0.00188,
+   "t_up": 5.67,
+   "t_dn": 3.72,
+   "spread_up_minus_dn": 0.00022,
+   "up_winrate": 0.4339,
+   "dn_winrate": 0.424
+  }
+ },
+ "U4_seasonality": {
+  "day_of_week": {
+   "day1": {
+    "mean_bp": 11.25,
+    "t": 1.31,
+    "n": 505
+   },
+   "day2": {
+    "mean_bp": 18.16,
+    "t": 2.87,
+    "n": 523
+   },
+   "day3": {
+    "mean_bp": 1.74,
+    "t": 0.31,
+    "n": 527
+   },
+   "day4": {
+    "mean_bp": -8.27,
+    "t": -1.33,
+    "n": 525
+   },
+   "day5": {
+    "mean_bp": -6.37,
+    "t": -1.08,
+    "n": 514
+   }
+  },
+  "dow_anova_p": 0.0184,
+  "month": {
+   "1": {
+    "mean_bp": -27.08,
+    "n": 213
+   },
+   "2": {
+    "mean_bp": 28.24,
+    "n": 182
+   },
+   "3": {
+    "mean_bp": 9.22,
+    "n": 244
+   },
+   "4": {
+    "mean_bp": -10.57,
+    "n": 219
+   },
+   "5": {
+    "mean_bp": 4.33,
+    "n": 215
+   },
+   "6": {
+    "mean_bp": 6.72,
+    "n": 224
+   },
+   "7": {
+    "mean_bp": 6.03,
+    "n": 243
+   },
+   "8": {
+    "mean_bp": 7.95,
+    "n": 244
+   },
+   "9": {
+    "mean_bp": 3.34,
+    "n": 208
+   },
+   "10": {
+    "mean_bp": 2.76,
+    "n": 169
+   },
+   "11": {
+    "mean_bp": 14.48,
+    "n": 215
+   },
+   "12": {
+    "mean_bp": -4.35,
+    "n": 219
+   }
+  }
+ },
+ "U5_anomaly": {
+  "n_crash_days": 28,
+  "after5_mean": 0.0195,
+  "base5_mean": 0.002,
+  "after20_mean": 0.0532,
+  "base20_mean": 0.0077,
+  "after5_winrate": 0.75,
+  "after20_winrate": 0.857,
+  "base_winrate": 0.549
+ },
+ "U6_var_volume_price": {
+  "var_lag": 5,
+  "granger_vol_to_ret_p": 0.0,
+  "granger_ret_to_vol_p": 0.0,
+  "irf_note": "irf数组略, 见json默认记录"
+ }
+}

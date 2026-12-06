@@ -1,0 +1,128 @@
+{
+ "meta": {
+  "date": "2026-10-11",
+  "spec": "呈请3解禁切片v2(东财全史按年)",
+  "window": "[D-10, D+20] 预声明单窗; 大解禁=占解禁前流通市值≥5.0%",
+  "unlock_rows": 26998,
+  "years": "2012-2026",
+  "repurchase": "tushare无权限, 子维关闭",
+  "news_sentiment_report": "外部源重, 留档待勾选"
+ },
+ "layers": {
+  "无解禁": {
+   "n": 3752,
+   "mean": 3.193,
+   "win": 47.4,
+   "t": 7.03
+  },
+  "小解禁(<5%)": {
+   "n": 68,
+   "mean": 1.851,
+   "win": 44.1,
+   "t": 0.68
+  },
+  "大解禁(>=5%)": {
+   "n": 53,
+   "mean": 5.073,
+   "win": 47.2,
+   "t": 1.23
+  },
+  "有解禁合计": {
+   "n": 121,
+   "mean": 3.262,
+   "win": 45.5,
+   "t": 1.38
+  }
+ },
+ "funnel_layers": {
+  "无解禁": {
+   "n": 393,
+   "mean": 7.806,
+   "win": 55.2,
+   "t": 6.18
+  },
+  "有解禁合计": {
+   "n": 11,
+   "mean": 20.603,
+   "win": 81.8,
+   "t": 3.08
+  }
+ },
+ "by_year": {
+  "2012": {
+   "unlock_n": 0,
+   "unlock_mean": null,
+   "nounlock_mean": -3.53
+  },
+  "2013": {
+   "unlock_n": 0,
+   "unlock_mean": null,
+   "nounlock_mean": -0.49
+  },
+  "2014": {
+   "unlock_n": 0,
+   "unlock_mean": null,
+   "nounlock_mean": -18.0
+  },
+  "2015": {
+   "unlock_n": 1,
+   "unlock_mean": -32.03,
+   "nounlock_mean": -1.12
+  },
+  "2016": {
+   "unlock_n": 0,
+   "unlock_mean": null,
+   "nounlock_mean": -7.63
+  },
+  "2017": {
+   "unlock_n": 9,
+   "unlock_mean": -10.24,
+   "nounlock_mean": -2.93
+  },
+  "2018": {
+   "unlock_n": 33,
+   "unlock_mean": 9.67,
+   "nounlock_mean": 3.54
+  },
+  "2019": {
+   "unlock_n": 2,
+   "unlock_mean": 10.24,
+   "nounlock_mean": -1.17
+  },
+  "2020": {
+   "unlock_n": 10,
+   "unlock_mean": 15.36,
+   "nounlock_mean": 11.5
+  },
+  "2021": {
+   "unlock_n": 12,
+   "unlock_mean": -4.31,
+   "nounlock_mean": 6.52
+  },
+  "2022": {
+   "unlock_n": 31,
+   "unlock_mean": 4.11,
+   "nounlock_mean": 1.89
+  },
+  "2023": {
+   "unlock_n": 4,
+   "unlock_mean": -14.04,
+   "nounlock_mean": -11.11
+  },
+  "2024": {
+   "unlock_n": 19,
+   "unlock_mean": 0.33,
+   "nounlock_mean": 4.94
+  },
+  "2025": {
+   "unlock_n": 0,
+   "unlock_mean": null,
+   "nounlock_mean": 22.94
+  },
+  "2026": {
+   "unlock_n": 3,
+   "unlock_mean": NaN,
+   "nounlock_mean": -9.53
+  }
+ }
+}

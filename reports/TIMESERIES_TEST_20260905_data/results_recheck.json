@@ -1,0 +1,46 @@
+{
+ "R1_arima_fixed": {
+  "rmse_arima": 0.01697235,
+  "rmse_naive": 0.01697864,
+  "ratio": 0.999629,
+  "diracc_arima": 0.5569,
+  "diracc_all_up": 0.5569,
+  "pred_abs_max": 0.00034569
+ },
+ "R2_ar1_theory": {
+  "optimal_dir_acc_mc": 0.5958
+ },
+ "R3_leak_arm_rerun": {
+  "seed123_acc": 0.5422,
+  "seed456_acc": 0.5422,
+  "base_rate": 0.5422
+ },
+ "R4_kfold_reverify": {
+  "lgbm_kfold_seed7": {
+   "mean_ic": 0.06362,
+   "top20_ann": 0.115
+  },
+  "ridge_kfold_seed7": {
+   "mean_ic": 0.07346,
+   "top20_ann": -0.0227
+  }
+ },
+ "R5_bp_state_ic": {
+  "state0_ic": 0.0588,
+  "state0_t": 3.96,
+  "state1_ic": -0.0505,
+  "state1_t": -1.71,
+  "state1_n": 24,
+  "state1_boot95ci": [
+   -0.1073,
+   0.0088
+  ],
+  "state1_ci_cross_zero": true
+ },
+ "R6_garch_1d": {
+  "n": 30,
+  "qlike_garch": 1.60757,
+  "qlike_vola20": 2.02293,
+  "qlike_ewma": 1.85229
+ }
+}

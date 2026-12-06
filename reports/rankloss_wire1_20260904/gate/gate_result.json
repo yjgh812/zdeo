@@ -1,0 +1,69 @@
+{
+ "ts": "2026-09-05T00:21:46.255985",
+ "prereg_fingerprint": "a81c24fafcc3f11f",
+ "ml_tables": {
+  "binary": "stock_ml_scores_v25_round12wf",
+  "c1reg": "stock_ml_scores_v26_c1reg"
+ },
+ "oos_window": [
+  "2019-01-01",
+  "2026-09-03"
+ ],
+ "arm_W1_c1reg_m3": {
+  "stats": {
+   "window": [
+    "2019-01-01",
+    "2026-09-03"
+   ],
+   "bars": 1862,
+   "total_return": 0.7275,
+   "ann_return": 0.0743,
+   "mdd": -0.2112,
+   "years": 7.6311
+  },
+  "yearly": {
+   "2018": 0.0405,
+   "2019": 0.0763,
+   "2020": 0.2338,
+   "2021": 0.0033,
+   "2022": 0.0259,
+   "2023": 0.1388,
+   "2024": 0.0772,
+   "2025": 0.2193,
+   "2026": -0.1536
+  }
+ },
+ "arm_W1_binary_m3": {
+  "stats": {
+   "window": [
+    "2019-01-01",
+    "2026-09-03"
+   ],
+   "bars": 1862,
+   "total_return": 0.8317,
+   "ann_return": 0.0825,
+   "mdd": -0.3125,
+   "years": 7.6311
+  }
+ },
+ "criteria": {
+  "D1_superiority_ann(c1reg>=binary)": {
+   "c1reg": 0.0743,
+   "binary": 0.0825,
+   "pass": false
+  },
+  "D2_seat_bar_ann>=8%": {
+   "value": 0.0743,
+   "pass": false
+  },
+  "D3_mdd>=-25%": {
+   "value": -0.2112,
+   "pass": true
+  },
+  "D4_pos_years>=50%": {
+   "value": "8/9",
+   "pass": true
+  }
+ },
+ "verdict": "FAIL"
+}

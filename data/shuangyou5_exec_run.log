@@ -1,0 +1,243 @@
+[SESSION-OVERRIDE] owner显式授权盘后BUY, 当前 09:41:46.166433 越过09:30-15:00硬闸
+[SESSION-OVERRIDE] owner显式授权盘后BUY, 当前 09:41:59.496938 越过09:30-15:00硬闸
+[SESSION-OVERRIDE] owner显式授权盘后BUY, 当前 09:42:16.347507 越过09:30-15:00硬闸
+[SESSION-OVERRIDE] owner显式授权盘后BUY, 当前 09:42:30.433857 越过09:30-15:00硬闸
+[SESSION-OVERRIDE] owner显式授权盘后BUY, 当前 09:42:43.233646 越过09:30-15:00硬闸
+  ⚠️ 挂单价 5.19 > 市价5.12×1.005 → 截断至 5.15(P1-1执行价纪律)
+  ⚠️ 挂单价 18.62 > 市价18.35×1.005 → 截断至 18.44(P1-1执行价纪律)
+  X 提交失败: 提交委托失败：本次交易包含手续费，扣除后可用资金不足，请修改委托数量
+{
+  "action": "BUY_BATCH",
+  "file": "D:\\zcodesj\\data\\shuangyou5_plan_20261029.json",
+  "mode": "execute",
+  "total": 5,
+  "submitted_cnt": 4,
+  "filled_now_cnt": 2,
+  "pending_confirm_cnt": 2,
+  "executed_cnt": 2,
+  "rejected_or_skipped": 0,
+  "results": [
+    {
+      "action": "BUY",
+      "code": "601577",
+      "name": "长沙银行",
+      "source": "xushi_shuangyou",
+      "holdings": 121,
+      "total_cash": 822512.18,
+      "attribution_note": null,
+      "gate_verdict": "PASS_WITH_WARN",
+      "gate_rejects": [],
+      "gate_warnings": [
+        "信号源 xushi_shuangyou 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）",
+        "R38期望闸[warn]: 市场状态=NORMAL(非弱档/探针过期asof=20261027), R其余 T20E中位-3.60% (gauge特征日20261027, 250交易日窗口)<0 → 负期望提示",
+        "R41主线对齐[fail_open]: 未提供--sector(申万L1), 主线对齐无法校验 → fail-open标注(R24同口径)",
+        "DD_GATE回撤门控: state日期2026-10-28非今日 → fail-open标注(DDProtectGate_0800每日刷新)",
+        "P2弱开局窗口[fail-open显式标注]: 指数取数失败 → 本闸不判定(通道巡检=health_check)",
+        "R19解禁检查[fail-open显式标注]: 解禁表无该股记录（窗口2026-10-29~2026-11-18） → 无解禁数据, fail-open → PASS（数据由 event_data_tools.py --refresh 维护）",
+        "R22双口径闸: 双口径数据落后42个交易日>2 → fail-open",
+        "R24板块高潮禁追[no_sector]: 未提供 --sector(申万L1行业名), 无法执行R24板块高潮判定 → fail-open标注",
+        "R33活跃度负面清单[stale]: 最近信号日2026-09-30距今29天>7天未刷新, 清单停用(fail-open)"
+      ],
+      "sizing": {},
+      "order_resp": {
+        "ok": true,
+        "data": {
+          "orderId": "100015682610290941574293408707",
+          "code": "sh601577",
+          "name": "长沙银行",
+          "direction": "buy",
+          "quantity": "100",
+          "price": "9.63",
+          "amount": "968.00",
+          "status": "待成交",
+          "filledAt": "1970-01-01 08:00:00"
+        }
+      },
+      "executed": false,
+      "filled_qty": 0,
+      "qty_after": 0,
+      "order_id": "100015682610290941574293408707",
+      "fill_status": "PENDING_CONFIRM",
+      "idx": 0
+    },
+    {
+      "action": "BUY",
+      "code": "600023",
+      "name": "浙能电力",
+      "source": "xushi_shuangyou",
+      "holdings": 121,
+      "total_cash": 822748.18,
+      "attribution_note": null,
+      "gate_verdict": "PASS_WITH_WARN",
+      "gate_rejects": [],
+      "gate_warnings": [
+        "信号源 xushi_shuangyou 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）",
+        "R38期望闸[warn]: 市场状态=NORMAL(非弱档/探针过期asof=20261027), R其余 T20E中位-3.60% (gauge特征日20261027, 250交易日窗口)<0 → 负期望提示",
+        "R41主线对齐[fail_open]: 未提供--sector(申万L1), 主线对齐无法校验 → fail-open标注(R24同口径)",
+        "R-S5不追高[warn]: mom20=+4.2% > +2% 不追高闸(STYLE-GATE-STAGE5) → WARN留痕(9/8主人裁决撤销REJECT分支)",
+        "DD_GATE回撤门控: state日期2026-10-28非今日 → fail-open标注(DDProtectGate_0800每日刷新)",
+        "R6收在高点: 价格5.19 位于快照区间129%（≥70%; 盘前快照=T-1区间/盘中=当日区间）→ 追高形态WARN留痕(2026-09-10证据研究降级, 证据弱于R31)",
+        "P2弱开局窗口[fail-open显式标注]: 指数取数失败 → 本闸不判定(通道巡检=health_check)",
+        "R19解禁检查[fail-open显式标注]: 解禁表无该股记录（窗口2026-10-29~2026-11-18） → 无解禁数据, fail-open → PASS（数据由 event_data_tools.py --refresh 维护）",
+        "R22双口径闸[fail-open显式标注]: 600023 无双口径快照数据(需先跑22:35采集) → fail-open",
+        "R24板块高潮禁追[no_sector]: 未提供 --sector(申万L1行业名), 无法执行R24板块高潮判定 → fail-open标注",
+        "R33活跃度负面清单[stale]: 最近信号日2026-09-30距今29天>7天未刷新, 清单停用(fail-open)"
+      ],
+      "sizing": {},
+      "price_capped_by_mkt": {
+        "orig": 5.19,
+        "mkt": 5.12,
+        "capped": 5.15
+      },
+      "price": 5.15,
+      "order_resp": {
+        "ok": true,
+        "data": {
+          "orderId": "100015682610290942124293040710",
+          "code": "sh600023",
+          "name": "浙能电力",
+          "direction": "buy",
+          "quantity": "100",
+          "price": "5.15",
+          "amount": "520.00",
+          "status": "待成交",
+          "filledAt": "1970-01-01 08:00:00"
+        }
+      },
+      "executed": true,
+      "filled_qty": 100,
+      "qty_after": 100,
+      "recorded": "trade_state + trade_records + buy_tracker + verification_trades",
+      "idx": 1
+    },
+    {
+      "action": "BUY",
+      "code": "601156",
+      "name": "东航物流",
+      "source": "xushi_shuangyou",
+      "holdings": 122,
+      "total_cash": 822645.17,
+      "attribution_note": null,
+      "gate_verdict": "PASS_WITH_WARN",
+      "gate_rejects": [],
+      "gate_warnings": [
+        "信号源 xushi_shuangyou 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）",
+        "R38期望闸[warn]: 市场状态=NORMAL(非弱档/探针过期asof=20261027), R其余 T20E中位-3.60% (gauge特征日20261027, 250交易日窗口)<0 → 负期望提示",
+        "R41主线对齐[fail_open]: 未提供--sector(申万L1), 主线对齐无法校验 → fail-open标注(R24同口径)",
+        "R-S5不追高[warn]: mom20=+2.7% > +2% 不追高闸(STYLE-GATE-STAGE5) → WARN留痕(9/8主人裁决撤销REJECT分支)",
+        "DD_GATE回撤门控: state日期2026-10-28非今日 → fail-open标注(DDProtectGate_0800每日刷新)",
+        "R6收在高点: 价格18.62 位于快照区间77%（≥70%; 盘前快照=T-1区间/盘中=当日区间）→ 追高形态WARN留痕(2026-09-10证据研究降级, 证据弱于R31)",
+        "P2弱开局窗口[fail-open显式标注]: 指数取数失败 → 本闸不判定(通道巡检=health_check)",
+        "R19解禁检查[fail-open显式标注]: 解禁表无该股记录（窗口2026-10-29~2026-11-18） → 无解禁数据, fail-open → PASS（数据由 event_data_tools.py --refresh 维护）",
+        "R22双口径闸[fail-open显式标注]: 601156 无双口径快照数据(需先跑22:35采集) → fail-open",
+        "R24板块高潮禁追[no_sector]: 未提供 --sector(申万L1行业名), 无法执行R24板块高潮判定 → fail-open标注",
+        "R33活跃度负面清单[stale]: 最近信号日2026-09-30距今29天>7天未刷新, 清单停用(fail-open)"
+      ],
+      "sizing": {},
+      "price_capped_by_mkt": {
+        "orig": 18.62,
+        "mkt": 18.35,
+        "capped": 18.44
+      },
+      "price": 18.44,
+      "order_resp": {
+        "ok": true,
+        "data": {
+          "orderId": "100015682610290942274293190711",
+          "code": "sh601156",
+          "name": "东航物流",
+          "direction": "buy",
+          "quantity": "100",
+          "price": "18.44",
+          "amount": "1849.01",
+          "status": "待成交",
+          "filledAt": "1970-01-01 08:00:00"
+        }
+      },
+      "executed": true,
+      "filled_qty": 100,
+      "qty_after": 100,
+      "recorded": "trade_state + trade_records + buy_tracker + verification_trades",
+      "idx": 2
+    },
+    {
+      "action": "BUY",
+      "code": "600926",
+      "name": "杭州银行",
+      "source": "xushi_shuangyou",
+      "holdings": 124,
+      "total_cash": 822365.15,
+      "attribution_note": null,
+      "gate_verdict": "PASS_WITH_WARN",
+      "gate_rejects": [],
+      "gate_warnings": [
+        "信号源 xushi_shuangyou 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）",
+        "R38期望闸[warn]: 市场状态=NORMAL(非弱档/探针过期asof=20261027), R其余 T20E中位-3.60% (gauge特征日20261027, 250交易日窗口)<0 → 负期望提示",
+        "R41主线对齐[fail_open]: 未提供--sector(申万L1), 主线对齐无法校验 → fail-open标注(R24同口径)",
+        "DD_GATE回撤门控: state日期2026-10-28非今日 → fail-open标注(DDProtectGate_0800每日刷新)",
+        "P2弱开局窗口[fail-open显式标注]: 指数取数失败 → 本闸不判定(通道巡检=health_check)",
+        "R19解禁检查[fail-open显式标注]: 解禁表无该股记录（窗口2026-10-29~2026-11-18） → 无解禁数据, fail-open → PASS（数据由 event_data_tools.py --refresh 维护）",
+        "R22双口径闸: 双口径数据落后40个交易日>2 → fail-open",
+        "R24板块高潮禁追[no_sector]: 未提供 --sector(申万L1行业名), 无法执行R24板块高潮判定 → fail-open标注",
+        "R33活跃度负面清单[stale]: 最近信号日2026-09-30距今29天>7天未刷新, 清单停用(fail-open)"
+      ],
+      "sizing": {},
+      "order_resp": {
+        "ok": true,
+        "data": {
+          "orderId": "100015682610290942413789560712",
+          "code": "sh600926",
+          "name": "杭州银行",
+          "direction": "buy",
+          "quantity": "100",
+          "price": "16.79",
+          "amount": "1684.01",
+          "status": "待成交",
+          "filledAt": "1970-01-01 08:00:00"
+        }
+      },
+      "executed": false,
+      "filled_qty": 0,
+      "qty_after": 0,
+      "order_id": "100015682610290942413789560712",
+      "fill_status": "PENDING_CONFIRM",
+      "idx": 3
+    },
+    {
+      "action": "BUY",
+      "code": "600919",
+      "name": "江苏银行",
+      "source": "xushi_shuangyou",
+      "holdings": 125,
+      "total_cash": 822522.15,
+      "attribution_note": null,
+      "gate_verdict": "SUBMIT_FAIL",
+      "gate_rejects": [],
+      "gate_warnings": [
+        "信号源 xushi_shuangyou 处于验证中 → 强制 tag=experiment（源分级标记；仓位权重上限已按 2026-10-26 主人令废除）",
+        "R38期望闸[warn]: 市场状态=NORMAL(非弱档/探针过期asof=20261027), R其余 T20E中位-3.60% (gauge特征日20261027, 250交易日窗口)<0 → 负期望提示",
+        "R41主线对齐[fail_open]: 未提供--sector(申万L1), 主线对齐无法校验 → fail-open标注(R24同口径)",
+        "R-S5不追高[warn]: mom20=+2.7% > +2% 不追高闸(STYLE-GATE-STAGE5) → WARN留痕(9/8主人裁决撤销REJECT分支)",
+        "R3批量买提示: 当日已买4只(>3)，建议控制批量",
+        "DD_GATE回撤门控: state日期2026-10-28非今日 → fail-open标注(DDProtectGate_0800每日刷新)",
+        "P2弱开局窗口[fail-open显式标注]: 指数取数失败 → 本闸不判定(通道巡检=health_check)",
+        "R19解禁检查[fail-open显式标注]: 解禁表无该股记录（窗口2026-10-29~2026-11-18） → 无解禁数据, fail-open → PASS（数据由 event_data_tools.py --refresh 维护）",
+        "R22双口径闸: 双口径数据落后29个交易日>2 → fail-open",
+        "R24板块高潮禁追[no_sector]: 未提供 --sector(申万L1行业名), 无法执行R24板块高潮判定 → fail-open标注",
+        "R33活跃度负面清单[stale]: 最近信号日2026-09-30距今29天>7天未刷新, 清单停用(fail-open)"
+      ],
+      "sizing": {},
+      "executed": false,
+      "submit_failed": true,
+      "submit_error": "提交委托失败：本次交易包含手续费，扣除后可用资金不足，请修改委托数量",
+      "idx": 4
+    }
+  ],
+  "executed": false,
+  "preflight_gate_inputs": {
+    "verdict": "READY",
+    "degraded": []
+  },
+  "plan_age_minutes": 519.4,
+  "staleness_hint": "计划文件已生成 519 分钟——确认其价格仍是最新口径(名单价差防线已随名单制废除, 陈旧计划靠单笔 R 闸+人工确认兜底)"
+}

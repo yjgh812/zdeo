@@ -1,0 +1,136 @@
+{
+ "orders": {
+  "603906": {
+   "status": "rejected",
+   "src": "deepfirst",
+   "signal_date": "20260930",
+   "ref_px": 19.04,
+   "limit_price": 19.42,
+   "volume": 700,
+   "placed_at": "20261008",
+   "order_id": null,
+   "rc": 2,
+   "note": "}"
+  },
+  "000887": {
+   "status": "rejected",
+   "src": "deepfirst",
+   "signal_date": "20261016",
+   "ref_px": 17.72,
+   "limit_price": 18.07,
+   "volume": 800,
+   "placed_at": "20261019",
+   "order_id": null,
+   "rc": 1,
+   "note": "              ~~~~^^\n  File \"D:\\zcodesj\\trade_executor.py\", line 1566, in main\n    print(json.dumps(out, ensure_ascii=False, indent=2))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'gbk' codec can't encode character '\\ufffd' in position 55: illegal multibyte sequence\n"
+  },
+  "002976": {
+   "status": "rejected",
+   "src": "deepfirst",
+   "signal_date": "20261016",
+   "ref_px": 19.91,
+   "limit_price": 20.31,
+   "volume": 700,
+   "placed_at": "20261019",
+   "order_id": null,
+   "rc": 1,
+   "note": "              ~~~~^^\n  File \"D:\\zcodesj\\trade_executor.py\", line 1566, in main\n    print(json.dumps(out, ensure_ascii=False, indent=2))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'gbk' codec can't encode character '\\ufffd' in position 55: illegal multibyte sequence\n"
+  },
+  "603668": {
+   "status": "rejected",
+   "src": "deepfirst",
+   "signal_date": "20261016",
+   "ref_px": 7.55,
+   "limit_price": 7.7,
+   "volume": 1900,
+   "placed_at": "20261019",
+   "order_id": null,
+   "rc": 1,
+   "note": "              ~~~~^^\n  File \"D:\\zcodesj\\trade_executor.py\", line 1566, in main\n    print(json.dumps(out, ensure_ascii=False, indent=2))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'gbk' codec can't encode character '\\ufffd' in position 55: illegal multibyte sequence\n"
+  },
+  "001388": {
+   "status": "rejected",
+   "src": "deepfirst",
+   "signal_date": "20261020",
+   "ref_px": 20.37,
+   "limit_price": 20.78,
+   "volume": 700,
+   "placed_at": "20261021",
+   "order_id": null,
+   "rc": 1,
+   "note": "              ~~~~^^\n  File \"D:\\zcodesj\\trade_executor.py\", line 1566, in main\n    print(json.dumps(out, ensure_ascii=False, indent=2))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'gbk' codec can't encode character '\\ufffd' in position 55: illegal multibyte sequence\n"
+  },
+  "300458": {
+   "status": "rejected",
+   "src": "deepfirst",
+   "signal_date": "20261020",
+   "ref_px": 28.64,
+   "limit_price": 29.21,
+   "volume": 500,
+   "placed_at": "20261021",
+   "order_id": null,
+   "rc": 1,
+   "note": "              ~~~~^^\n  File \"D:\\zcodesj\\trade_executor.py\", line 1566, in main\n    print(json.dumps(out, ensure_ascii=False, indent=2))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'gbk' codec can't encode character '\\u022b' in position 55: illegal multibyte sequence\n"
+  },
+  "603683": {
+   "status": "rejected",
+   "src": "deepfirst",
+   "signal_date": "20261020",
+   "ref_px": 14.64,
+   "limit_price": 14.93,
+   "volume": 1000,
+   "placed_at": "20261021",
+   "order_id": null,
+   "rc": 1,
+   "note": "              ~~~~^^\n  File \"D:\\zcodesj\\trade_executor.py\", line 1566, in main\n    print(json.dumps(out, ensure_ascii=False, indent=2))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'gbk' codec can't encode character '\\ufffd' in position 55: illegal multibyte sequence\n"
+  },
+  "603813": {
+   "status": "rejected",
+   "src": "deepfirst",
+   "signal_date": "20261027",
+   "ref_px": 24.2,
+   "limit_price": 24.68,
+   "volume": 600,
+   "placed_at": "20261028",
+   "order_id": null,
+   "rc": 1,
+   "note": "              ~~~~^^\n  File \"D:\\zcodesj\\trade_executor.py\", line 1483, in main\n    print(json.dumps(out, ensure_ascii=False, indent=2))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'gbk' codec can't encode character '\\u052d' in position 55: illegal multibyte sequence\n"
+  },
+  "002150": {
+   "status": "rejected",
+   "src": "deepfirst",
+   "signal_date": "20261028",
+   "ref_px": 18.76,
+   "limit_price": 19.14,
+   "volume": 700,
+   "placed_at": "20261029",
+   "order_id": null,
+   "rc": 1,
+   "note": "              ~~~~^^\n  File \"D:\\zcodesj\\trade_executor.py\", line 1483, in main\n    print(json.dumps(out, ensure_ascii=False, indent=2))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'gbk' codec can't encode character '\\ufffd' in position 55: illegal multibyte sequence\n"
+  },
+  "002741": {
+   "status": "rejected",
+   "src": "deepfirst",
+   "signal_date": "20261028",
+   "ref_px": 20.25,
+   "limit_price": 20.66,
+   "volume": 700,
+   "placed_at": "20261029",
+   "order_id": null,
+   "rc": 1,
+   "note": "              ~~~~^^\n  File \"D:\\zcodesj\\trade_executor.py\", line 1483, in main\n    print(json.dumps(out, ensure_ascii=False, indent=2))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'gbk' codec can't encode character '\\ufffd' in position 55: illegal multibyte sequence\n"
+  },
+  "002962": {
+   "status": "rejected",
+   "src": "deepfirst",
+   "signal_date": "20261028",
+   "ref_px": 12.83,
+   "limit_price": 13.09,
+   "volume": 1100,
+   "placed_at": "20261029",
+   "order_id": null,
+   "rc": 1,
+   "note": "              ~~~~^^\n  File \"D:\\zcodesj\\trade_executor.py\", line 1483, in main\n    print(json.dumps(out, ensure_ascii=False, indent=2))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'gbk' codec can't encode character '\\ufffd' in position 55: illegal multibyte sequence\n"
+  }
+ }
+}

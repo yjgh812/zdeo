@@ -1,0 +1,138 @@
+{
+  "protocol": "CHIP-MANUAL-3GATE v1.1",
+  "window": "202405~202607",
+  "universe_n": 4414,
+  "rows_pass1": 115526,
+  "rows_pass2": 115526,
+  "features": {
+    "f1": {
+      "gate1": {
+        "ic": -0.064,
+        "t": -1.98,
+        "n_months": 27,
+        "pos_rate": 0.333,
+        "recent5y_ic": -0.064,
+        "recent5y_n": 27,
+        "recent_same_sign": true,
+        "dense_ic": -0.0804,
+        "dense_n": 11,
+        "dense_same_sign": true
+      },
+      "gate1_passB": {
+        "ic": -0.064,
+        "t": -1.98,
+        "n_months": 27,
+        "pos_rate": 0.333,
+        "recent5y_ic": -0.064,
+        "recent5y_n": 27,
+        "recent_same_sign": true,
+        "dense_ic": -0.0804,
+        "dense_n": 11,
+        "dense_same_sign": true
+      },
+      "dual_diff": 0.0,
+      "gate2": {
+        "bucket_ic": -0.0611,
+        "decay": 0.045,
+        "n_bucket_months": 270
+      },
+      "gate3": {
+        "t": -0.59,
+        "mean_inc_pct": -0.406,
+        "n_months": 27
+      },
+      "verdict": {
+        "gate1": false,
+        "gate2": true,
+        "gate3": false,
+        "overall": "FAIL"
+      }
+    },
+    "f2": {
+      "gate1": {
+        "ic": 0.0066,
+        "t": 0.28,
+        "n_months": 27,
+        "pos_rate": 0.407,
+        "recent5y_ic": 0.0066,
+        "recent5y_n": 27,
+        "recent_same_sign": true,
+        "dense_ic": 0.018,
+        "dense_n": 11,
+        "dense_same_sign": true
+      },
+      "gate1_passB": {
+        "ic": 0.0066,
+        "t": 0.28,
+        "n_months": 27,
+        "pos_rate": 0.407,
+        "recent5y_ic": 0.0066,
+        "recent5y_n": 27,
+        "recent_same_sign": true,
+        "dense_ic": 0.018,
+        "dense_n": 11,
+        "dense_same_sign": true
+      },
+      "dual_diff": 0.0,
+      "gate2": {
+        "bucket_ic": 0.0106,
+        "decay": -0.606,
+        "n_bucket_months": 270
+      },
+      "gate3": {
+        "t": -0.36,
+        "mean_inc_pct": -0.197,
+        "n_months": 27
+      },
+      "verdict": {
+        "gate1": false,
+        "gate2": true,
+        "gate3": false,
+        "overall": "FAIL"
+      }
+    },
+    "f3": {
+      "gate1": {
+        "ic": -0.0548,
+        "t": -1.8,
+        "n_months": 27,
+        "pos_rate": 0.333,
+        "recent5y_ic": -0.0548,
+        "recent5y_n": 27,
+        "recent_same_sign": true,
+        "dense_ic": -0.0757,
+        "dense_n": 11,
+        "dense_same_sign": true
+      },
+      "gate1_passB": {
+        "ic": -0.0548,
+        "t": -1.8,
+        "n_months": 27,
+        "pos_rate": 0.333,
+        "recent5y_ic": -0.0548,
+        "recent5y_n": 27,
+        "recent_same_sign": true,
+        "dense_ic": -0.0757,
+        "dense_n": 11,
+        "dense_same_sign": true
+      },
+      "dual_diff": 0.0,
+      "gate2": {
+        "bucket_ic": -0.0544,
+        "decay": 0.008,
+        "n_bucket_months": 270
+      },
+      "gate3": {
+        "t": 1.2,
+        "mean_inc_pct": 0.764,
+        "n_months": 27
+      },
+      "verdict": {
+        "gate1": false,
+        "gate2": true,
+        "gate3": false,
+        "overall": "FAIL"
+      }
+    }
+  }
+}

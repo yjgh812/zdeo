@@ -1,0 +1,175 @@
+{
+ "window": "2025-01-01~2026-10-22(L4在档)",
+ "n_total": 123,
+ "stop_loss_cell": {
+  "n": 23,
+  "post_exit_20d": {
+   "n_with_fwd": 23,
+   "win_after": 0.783,
+   "avg_after": 1.55,
+   "median_after": 2.05,
+   "worst_after": -0.59,
+   "best_after": 4.18
+  },
+  "detail": [
+   {
+    "code": "601818",
+    "exit": "20250917",
+    "pnl": -10.6343,
+    "fwd20_after_exit": 0.04
+   },
+   {
+    "code": "601818",
+    "exit": "20250917",
+    "pnl": -12.8638,
+    "fwd20_after_exit": 0.04
+   },
+   {
+    "code": "601818",
+    "exit": "20250917",
+    "pnl": -5.1485,
+    "fwd20_after_exit": 0.04
+   },
+   {
+    "code": "601169",
+    "exit": "20250918",
+    "pnl": -10.2983,
+    "fwd20_after_exit": 2.7
+   },
+   {
+    "code": "601169",
+    "exit": "20250918",
+    "pnl": -7.6042,
+    "fwd20_after_exit": 2.7
+   },
+   {
+    "code": "600015",
+    "exit": "20250919",
+    "pnl": -8.4799,
+    "fwd20_after_exit": 2.52
+   },
+   {
+    "code": "600015",
+    "exit": "20250919",
+    "pnl": -8.5192,
+    "fwd20_after_exit": 2.52
+   },
+   {
+    "code": "002958",
+    "exit": "20251009",
+    "pnl": -8.0122,
+    "fwd20_after_exit": 4.18
+   },
+   {
+    "code": "002958",
+    "exit": "20251009",
+    "pnl": -4.3257,
+    "fwd20_after_exit": 4.18
+   },
+   {
+    "code": "600016",
+    "exit": "20251010",
+    "pnl": -7.9765,
+    "fwd20_after_exit": 2.05
+   },
+   {
+    "code": "600016",
+    "exit": "20251010",
+    "pnl": -9.6348,
+    "fwd20_after_exit": 2.05
+   },
+   {
+    "code": "601166",
+    "exit": "20260129",
+    "pnl": -7.5005,
+    "fwd20_after_exit": 1.02
+   },
+   {
+    "code": "601186",
+    "exit": "20260203",
+    "pnl": -10.3109,
+    "fwd20_after_exit": 2.81
+   },
+   {
+    "code": "601186",
+    "exit": "20260203",
+    "pnl": -11.3115,
+    "fwd20_after_exit": 2.81
+   },
+   {
+    "code": "601186",
+    "exit": "20260203",
+    "pnl": -8.1295,
+    "fwd20_after_exit": 2.81
+   },
+   {
+    "code": "601186",
+    "exit": "20260203",
+    "pnl": -6.6876,
+    "fwd20_after_exit": 2.81
+   },
+   {
+    "code": "603323",
+    "exit": "20260204",
+    "pnl": -7.4702,
+    "fwd20_after_exit": 1.63
+   },
+   {
+    "code": "601668",
+    "exit": "20260324",
+    "pnl": -5.6627,
+    "fwd20_after_exit": -0.59
+   },
+   {
+    "code": "601668",
+    "exit": "20260324",
+    "pnl": -4.7441,
+    "fwd20_after_exit": -0.59
+   },
+   {
+    "code": "000001",
+    "exit": "20260324",
+    "pnl": -6.9028,
+    "fwd20_after_exit": 0.95
+   },
+   {
+    "code": "002958",
+    "exit": "20260324",
+    "pnl": -8.2697,
+    "fwd20_after_exit": -0.31
+   },
+   {
+    "code": "002958",
+    "exit": "20260324",
+    "pnl": -2.961,
+    "fwd20_after_exit": -0.31
+   },
+   {
+    "code": "002958",
+    "exit": "20260324",
+    "pnl": -4.5033,
+    "fwd20_after_exit": -0.31
+   }
+  ]
+ },
+ "non_stop_cell": {
+  "n": 100,
+  "post_exit_20d": {
+   "n_with_fwd": 100,
+   "win_after": 0.28,
+   "avg_after": -1.21,
+   "median_after": -1.32,
+   "worst_after": -9.39,
+   "best_after": 11.47
+  }
+ },
+ "stop_hold_le2d": {
+  "n": 0,
+  "post_exit_20d": {
+   "n_with_fwd": 0
+  }
+ },
+ "mechanism_rule": "止损笔退出后20日修复率>50%且均值显著为正→「先跌后涨被止损打掉」逐笔实证; 退出后继续跌→止损在弱窗为有效保护",
+ "boundary": "日频收盘近似; 未计退出后费用; fwd20缺尾部样本者剔除",
+ "zero_trade_power": true
+}

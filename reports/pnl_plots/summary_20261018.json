@@ -1,0 +1,204 @@
+{
+ "n_bp": 2062,
+ "n_ml": 1339,
+ "by_leg": [
+  {
+   "leg": "bp_ep",
+   "n": 2062,
+   "mean": 3.8,
+   "median": 0.89,
+   "win_rate": 55.6,
+   "pl_ratio_sum": 2.47
+  },
+  {
+   "leg": "ml",
+   "n": 1339,
+   "mean": 2.42,
+   "median": 0.99,
+   "win_rate": 57.4,
+   "pl_ratio_sum": 2.06
+  }
+ ],
+ "by_holding": [
+  {
+   "hold_b": "<=5",
+   "n": 391,
+   "mean": -1.2,
+   "median": -0.23,
+   "win_rate": 46.0,
+   "pl_ratio_sum": 0.52
+  },
+  {
+   "hold_b": "6-10",
+   "n": 88,
+   "mean": -9.61,
+   "median": -9.16,
+   "win_rate": 0.0,
+   "pl_ratio_sum": 0.0
+  },
+  {
+   "hold_b": "11-20",
+   "n": 726,
+   "mean": 2.4,
+   "median": 0.91,
+   "win_rate": 54.1,
+   "pl_ratio_sum": 1.91
+  },
+  {
+   "hold_b": "21-40",
+   "n": 787,
+   "mean": 3.75,
+   "median": 1.32,
+   "win_rate": 60.2,
+   "pl_ratio_sum": 3.27
+  },
+  {
+   "hold_b": "41-60",
+   "n": 114,
+   "mean": -5.19,
+   "median": -8.46,
+   "win_rate": 15.8,
+   "pl_ratio_sum": 0.28
+  },
+  {
+   "hold_b": ">60",
+   "n": 1295,
+   "mean": 6.41,
+   "median": 3.22,
+   "win_rate": 65.7,
+   "pl_ratio_sum": 4.3
+  }
+ ],
+ "by_exit": [
+  {
+   "exit_reason": "rebalance",
+   "n": 1582,
+   "mean": 7.01,
+   "median": 3.45,
+   "win_rate": 68.5,
+   "pl_ratio_sum": 7.31
+  },
+  {
+   "exit_reason": "max_holding",
+   "n": 1172,
+   "mean": 4.3,
+   "median": 1.92,
+   "win_rate": 65.6,
+   "pl_ratio_sum": 4.99
+  },
+  {
+   "exit_reason": "stop_loss",
+   "n": 525,
+   "mean": -9.59,
+   "median": -9.0,
+   "win_rate": 0.6,
+   "pl_ratio_sum": 0.0
+  },
+  {
+   "exit_reason": "risk_control",
+   "n": 80,
+   "mean": -1.33,
+   "median": -0.38,
+   "win_rate": 43.8,
+   "pl_ratio_sum": 0.62
+  },
+  {
+   "exit_reason": "end_of_sample",
+   "n": 42,
+   "mean": 2.48,
+   "median": 1.64,
+   "win_rate": 61.9,
+   "pl_ratio_sum": 3.3
+  }
+ ],
+ "by_year": [
+  {
+   "year": "2016",
+   "n": 211,
+   "mean": 9.04,
+   "median": 6.63,
+   "win_rate": 75.8,
+   "pl_ratio_sum": 7.02
+  },
+  {
+   "year": "2017",
+   "n": 178,
+   "mean": 4.43,
+   "median": 2.08,
+   "win_rate": 57.3,
+   "pl_ratio_sum": 2.61
+  },
+  {
+   "year": "2018",
+   "n": 199,
+   "mean": 2.91,
+   "median": -2.2,
+   "win_rate": 45.7,
+   "pl_ratio_sum": 1.61
+  },
+  {
+   "year": "2019",
+   "n": 172,
+   "mean": 1.15,
+   "median": -0.13,
+   "win_rate": 49.4,
+   "pl_ratio_sum": 1.33
+  },
+  {
+   "year": "2020",
+   "n": 425,
+   "mean": 3.41,
+   "median": 0.58,
+   "win_rate": 53.9,
+   "pl_ratio_sum": 2.54
+  },
+  {
+   "year": "2021",
+   "n": 422,
+   "mean": 2.87,
+   "median": 0.65,
+   "win_rate": 55.5,
+   "pl_ratio_sum": 2.31
+  },
+  {
+   "year": "2022",
+   "n": 417,
+   "mean": 1.44,
+   "median": 0.26,
+   "win_rate": 51.8,
+   "pl_ratio_sum": 1.56
+  },
+  {
+   "year": "2023",
+   "n": 405,
+   "mean": 2.68,
+   "median": 0.94,
+   "win_rate": 58.0,
+   "pl_ratio_sum": 2.68
+  },
+  {
+   "year": "2024",
+   "n": 374,
+   "mean": 5.08,
+   "median": 2.63,
+   "win_rate": 61.0,
+   "pl_ratio_sum": 2.77
+  },
+  {
+   "year": "2025",
+   "n": 371,
+   "mean": 4.04,
+   "median": 1.39,
+   "win_rate": 62.3,
+   "pl_ratio_sum": 3.23
+  },
+  {
+   "year": "2026",
+   "n": 227,
+   "mean": -0.58,
+   "median": -0.68,
+   "win_rate": 46.3,
+   "pl_ratio_sum": 0.81
+  }
+ ]
+}

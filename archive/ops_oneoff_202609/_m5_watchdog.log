@@ -1,0 +1,7 @@
+01:58 target=1 running=0 done_1=4
+01:58 launched shard1
+02:06 target=2 running=0 done_2=0
+02:06 launched shard2
+02:14 target=6 running=0 done_6=12
+02:14 launched shard6
+02:14 watchdog exit

@@ -1,0 +1,21 @@
+{
+ "A5_cointegration_fixed": {
+  "highcorr_coint_pct": 0.095,
+  "highcorr_halflife_med_d": 40.4,
+  "highcorr_oos_conv20": 0.4767,
+  "highcorr_oos_trades": 6294,
+  "random_coint_pct": 0.145,
+  "random_halflife_med_d": 59.9,
+  "random_oos_conv20": 0.5885,
+  "random_oos_trades": 6184
+ },
+ "E1_hp_fixed": {
+  "hp_endpoint_abs_err_med": 0.04845,
+  "hp_endpoint_abs_err_p90": 0.11217,
+  "logprice_level_med": 2.955,
+  "endpoint_err_pct_of_level": 1.639,
+  "ic_trunc_slope_fwd20": 0.0755,
+  "ic_fullsample_slope_fwd20": 0.2362,
+  "n_points": 220
+ }
+}
