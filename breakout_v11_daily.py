@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
-"""breakout_v11_daily.py -- 突破确认区每日扫描（CONCH-BREAKOUT-METHOD-V1.1 宽口径，零交易权）。
+"""breakout_v11_daily.py -- 突破确认区每日扫描（CONCH-BREAKOUT-METHOD-V1.5，零交易权）。
 
-口径=数据/breakout_v11_method_frozen.md 冻结定义（逐票显式实现=四百八十五验证的正确口径）：
-上穿年线+站稳3日+上穿日量比≥1.5，确认≤60td；突破前R1成熟∧缩量合格；距年线0~30%；
-前90日假上穿<2；守线（确认后未跌回）；ST/科创北交/价>30 排除。
+口径=V1.1→V1.5 迭代链（V1.2~V1.5 全部由主人质疑触发，台账四百九十一~四百九十三-C）：
+上穿年线 MA250 + 连续20日年线上首次达成=确认（V1.3，确认≤60td）；
+守线（确认后未跌回年线）；
+涨幅回吐排雷（V1.2：现价<上穿日收盘剔除，上穿日=站稳窗口首日 ic-(stand_d-1)）；
+转弱排雷（V1.5：确认后高点回撤≥10%剔除）；前90日假上穿<2（V1.1）；
+量比仅披露列不设门槛（V1.4 数据反转：温和上穿优于爆量）；距年线0~30%；
+ST/科创北交/价>30/上市<400td 排除。
 产出：data/breakout_v11_daily_latest.json + 前向台账（幂等）。
 """
 import json, os, sqlite3, sys, time, traceback
@@ -61,7 +65,7 @@ def main():
         fc[i] = (fc[i-1] if i > 0 else 0) + fb[i] - (fb[i-90] if i >= 90 else 0)
     fail_90 = pd.DataFrame(fc, index=pv.index, columns=pv.columns)
     valid_counts = pv.notna().sum()
-    ok, drop_break, drop_vol, drop_fall, drop_weak = [], 0, 0, 0, 0
+    ok, drop_break, drop_fall, drop_weak = [], 0, 0, 0
     cb = confirm.fillna(False).values
     A = above.fillna(False).values
     M = ma250.values
@@ -90,9 +94,11 @@ def main():
         if len(seg_ma) == 0 or seg_ma.isna().any() or not bool((seg.values > seg_ma.values).all()):
             drop_break += 1
             continue
-        # V1.2 新增排雷（2026-12-06 主人指正+自查完善）: 涨幅回吐剔除——
-        # 现价已跌回上穿日收盘下方 = 突破行情失败（无论期间曾涨多少）, 剔除
-        up_close = float(pv[c].iloc[ic - 2])
+        # V1.2 新增排雷（2026-12-06 主人指正百亚股份）: 涨幅回吐剔除——
+        # 现价已跌回上穿日收盘下方 = 突破行情失败（无论期间曾涨多少）, 剔除。
+        # 2026-12-07 基准修复: V1.3 站稳 3→20 日时, "上穿日=ic-2" 的隐含假设静默漂移
+        # 成 "确认日前2日"(基准变严, 无依据), 修回原认可语义: 上穿日=站稳窗口首日。
+        up_close = float(pv[c].iloc[ic - (stand_d - 1)])
         if px < up_close:
             drop_fall += 1
             continue
@@ -109,9 +115,9 @@ def main():
                        高点回撤=round((px / float(seg.max()) - 1) * 100, 1)))
     ok.sort(key=lambda x: (x["前90日假上穿"], x["距年线"]))
     status = dict(updated=time.strftime("%Y-%m-%d %H:%M"), price_date=dates[T],
-                  方法="CONCH-BREAKOUT-METHOD-V1.1宽口径(冻结口径见data/breakout_v11_method_frozen.md)",
+                  方法="CONCH-BREAKOUT-METHOD-V1.5(迭代链V1.1假上穿排雷→V1.2涨幅回吐排雷→V1.3站稳20日→V1.4去量能门槛→V1.5转弱排雷,五轮全部由主人质疑触发)",
                   性质="阶段标注工具非买入依据(四百八十六:严选组T+120超额-3.74pp判死)",
-                  n_ok=len(ok), n_drop_vol=drop_vol, n_drop_break=drop_break, 合格=ok)
+                  n_ok=len(ok), n_drop_break=drop_break, n_drop_fall=drop_fall, n_drop_weak=drop_weak, 合格=ok)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=1)
     prev_d = None
@@ -126,7 +132,7 @@ def main():
         with open(LEDGER, "a", encoding="utf-8") as f:
             f.write(json.dumps(dict(date=dates[T], n_ok=len(ok),
                                     codes=[x["code"] for x in ok]), ensure_ascii=False) + "\n")
-    log("V1.1 宽口径合格 %d 只（无量剔除 %d / 跌回剔除 %d / 涨幅回吐剔除 %d）→ %s" % (len(ok), drop_vol, drop_break, drop_fall, OUT))
+    log("V1.5 合格 %d 只（守线剔除 %d / 涨幅回吐剔除 %d / 转弱剔除 %d）→ %s" % (len(ok), drop_break, drop_fall, drop_weak, OUT))
     return 0
 
 
