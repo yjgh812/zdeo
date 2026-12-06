@@ -1,0 +1,45 @@
+{海螺式 V3.1 双法·全A选股公式（2026-12-07，研究件零交易权）}
+{V3.1 关键修正：突破确认法不再要求"突破前缩量/收敛"——那是埋伏法的安静条件，}
+{突破日本身就要放量，两条同时要求=自相矛盾，V3.0因此近20天0只被主人纠错。}
+{两种用法共用"之前是箱体"前提，但安静条件只用于埋伏法。}
+
+{=== 共用前提：之前是底部箱体 ===}
+MA250:=MA(C,250);
+V20:=MA(V,20);
+AMT20:=MA(AMOUNT,20);
+AMT250:=MA(AMOUNT,250);
+LOW250:=LLV(C,250);
+LOW120:=LLV(C,120);
+HIGH120:=HHV(C,120);
+HIGH250:=HHV(C,250);
+BASE_AGE:=BARSLAST(C=LOW250);
+DECLINE:=LOW120/HIGH250.REF(120)-1;
+AMP:=(HIGH120-LOW120)/LOW120;
+SHRINK:=AMT20/AMT250;
+SD20:=STD(C,20);
+SD120:=STD(C,120);
+CONTRACT:=SD20/SD120;
+POS:=(C-LOW120)/(HIGH120-LOW120);
+
+{箱体前提（两法共用）：底部40~250天 + 深跌≤-35% + 振幅≤35%}
+BOX_OK:=BASE_AGE>=40 AND BASE_AGE<=250 AND DECLINE<=-0.35 AND AMP<=0.35;
+
+{=== A. 海螺式底部埋伏法（仍在箱体内，要安静）===}
+{在BOX_OK基础上再加安静条件+箱内位置}
+AMBUSH: BOX_OK AND SHRINK<=0.8 AND CONTRACT<=0.75
+  AND POS>=0.05 AND POS<=0.65
+  AND C>=LOW120*1.03 AND C<HIGH120*0.99
+  AND C<MA250*1.02 AND C<=30;
+
+{=== B. 海螺式突破确认法（已破箱顶，要放量不要安静）===}
+{突破日：BOX_OK前一日成立 + 放量破顶1% + 非250日新高 + 不过度延伸}
+BOX_HI_PREV:=REF(HIGH120,1);
+BO_DAY:=REF(BOX_OK,1) AND C>BOX_HI_PREV*1.01
+  AND AMOUNT>=1.5*REF(AMT20,1)
+  AND BOX_HI_PREV<REF(HIGH250,1)*0.98
+  AND C<=BOX_HI_PREV*1.08;
+{确认日：突破后3~20日内，收盘价守住箱顶×0.98 + 未过度延伸×1.15}
+CONFIRM: COUNT(BO_DAY,20)>=1 AND C>=BOX_HI_PREV*0.98 AND C<=BOX_HI_PREV*1.15 AND C<=30;
+
+{触发=确认日收盘后选股；实盘入场仍须：市场宽度≥40% + R37情绪闸 + executor全流程}
+{铁律：信号≠买入——21987入场实证无条件突破入场负超额；A股箱体突破20日跌回率~90%，真赚钱靠右尾}

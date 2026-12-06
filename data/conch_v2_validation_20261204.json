@@ -1,0 +1,220 @@
+{
+  "updated": "2026-12-07 00:05",
+  "price_date": "20261204",
+  "n_current_ambush": 14,
+  "n_current_confirm": 0,
+  "n_current_watch": 35,
+  "n_current_reject": 17,
+  "funnel": [
+    [
+      "上市≥250日且非ST",
+      4362
+    ],
+    [
+      "底部成熟(低点≥40td)",
+      1574
+    ],
+    [
+      "前期深跌≤-35%",
+      921
+    ],
+    [
+      "120日箱体振幅≤35%",
+      143
+    ],
+    [
+      "缩量≤0.8",
+      89
+    ],
+    [
+      "波动收敛≤0.75",
+      25
+    ],
+    [
+      "箱内位置5%-65%",
+      18
+    ],
+    [
+      "未破箱底(高于3%)",
+      15
+    ],
+    [
+      "未突破箱顶",
+      15
+    ],
+    [
+      "在年线附近/下方",
+      15
+    ],
+    [
+      "价格≤30元",
+      14
+    ]
+  ],
+  "params": {
+    "BOX_WIN": 120,
+    "BASE_AGE_MIN": 40,
+    "DECLINE_MAX": -0.35,
+    "AMP_MAX": 0.35,
+    "SHRINK_MAX": 0.8,
+    "CONTRACT_MAX": 0.75,
+    "POS": [
+      0.05,
+      0.65
+    ],
+    "BO_VOL_MULT": 1.5,
+    "RETEST": [
+      2,
+      10
+    ],
+    "RETEST_TOL": 0.03,
+    "MAX_EXT": 0.08,
+    "NEWHIGH_GUARD": 0.98
+  },
+  "results": [
+    {
+      "kind": "AMBUSH_V2",
+      "n": 5034,
+      "n_dates": 103,
+      "x20_mean_pp": -0.27,
+      "x20_median_pp": -1.2,
+      "x20_win_pct": 40.7,
+      "x20_t": -0.47,
+      "r20_mean_pct": 1.41,
+      "x60_mean_pp": 0.22,
+      "x60_median_pp": -2.92,
+      "x60_win_pct": 39.6,
+      "x60_t": -1.63,
+      "r60_mean_pct": 4.82,
+      "x120_mean_pp": 0.65,
+      "x120_median_pp": -4.19,
+      "x120_win_pct": 40.3,
+      "x120_t": -2.07,
+      "r120_mean_pct": 6.08,
+      "conv60_pct": 1.2,
+      "breakdown60_pct": 29.2
+    },
+    {
+      "kind": "V13_AMBUSH_BASELINE",
+      "n": 383,
+      "n_dates": 85,
+      "x20_mean_pp": -0.99,
+      "x20_median_pp": -2.41,
+      "x20_win_pct": 39.2,
+      "x20_t": -0.95,
+      "r20_mean_pct": -1.5,
+      "x60_mean_pp": -2.61,
+      "x60_median_pp": -4.95,
+      "x60_win_pct": 37.1,
+      "x60_t": -3.33,
+      "r60_mean_pct": -2.55,
+      "x120_mean_pp": -3.61,
+      "x120_median_pp": -7.69,
+      "x120_win_pct": 32.5,
+      "x120_t": -0.74,
+      "r120_mean_pct": -1.6,
+      "conv60_pct": 0.3,
+      "breakdown60_pct": 13.1
+    },
+    {
+      "kind": "CONFIRM_V2_RETEST",
+      "n": 762,
+      "n_dates": 369,
+      "x20_mean_pp": -0.77,
+      "x20_median_pp": -1.95,
+      "x20_win_pct": 39.2,
+      "x20_t": -3.63,
+      "r20_mean_pct": 1.92,
+      "x60_mean_pp": 0.33,
+      "x60_median_pp": -2.9,
+      "x60_win_pct": 40.2,
+      "x60_t": 0.23,
+      "r60_mean_pct": 3.29,
+      "x120_mean_pp": 3.64,
+      "x120_median_pp": -0.38,
+      "x120_win_pct": 48.3,
+      "x120_t": 2.31,
+      "r120_mean_pct": 8.4,
+      "failback20_pct": 85.0,
+      "stop250_pct": 82.3
+    },
+    {
+      "kind": "CONFIRM_V2_STRONG",
+      "n": 350,
+      "n_dates": 255,
+      "x20_mean_pp": -2.53,
+      "x20_median_pp": -2.9,
+      "x20_win_pct": 31.1,
+      "x20_t": -6.18,
+      "r20_mean_pct": -0.16,
+      "x60_mean_pp": 1.3,
+      "x60_median_pp": -0.76,
+      "x60_win_pct": 47.1,
+      "x60_t": 1.98,
+      "r60_mean_pct": 5.65,
+      "x120_mean_pp": 3.77,
+      "x120_median_pp": -0.9,
+      "x120_win_pct": 47.6,
+      "x120_t": 2.88,
+      "r120_mean_pct": 10.22,
+      "failback20_pct": 88.3,
+      "stop250_pct": 80.0
+    },
+    {
+      "kind": "V13_CONFIRM_BASELINE",
+      "n": 7680,
+      "n_dates": 1708,
+      "x20_mean_pp": 0.42,
+      "x20_median_pp": -1.52,
+      "x20_win_pct": 42.1,
+      "x20_t": 0.75,
+      "r20_mean_pct": 0.76,
+      "x60_mean_pp": 0.08,
+      "x60_median_pp": -3.5,
+      "x60_win_pct": 39.5,
+      "x60_t": -1.91,
+      "r60_mean_pct": 0.34,
+      "x120_mean_pp": 0.28,
+      "x120_median_pp": -4.98,
+      "x120_win_pct": 38.7,
+      "x120_t": -1.48,
+      "r120_mean_pct": 2.47,
+      "failback20_pct": 33.5,
+      "stop250_pct": 85.7
+    },
+    {
+      "kind": "BY_YEAR_x60_pp",
+      "ambush": {
+        "2017": -3.1,
+        "2018": 0.28,
+        "2019": 0.77,
+        "2020": -0.75,
+        "2021": 2.59,
+        "2022": 2.22,
+        "2023": -0.52,
+        "2024": -1.42,
+        "2025": -0.53,
+        "2026": -10.16
+      },
+      "v13": {
+        "2019": 4.51,
+        "2020": -5.28,
+        "2021": -5.82,
+        "2022": -3.47,
+        "2023": 1.33,
+        "2024": -6.22,
+        "2025": -4.97,
+        "2026": 0.21
+      },
+      "confirm": {
+        "2019": 1.94,
+        "2020": -0.42,
+        "2021": -1.34,
+        "2022": 1.81,
+        "2023": 0.67,
+        "2024": -3.33,
+        "2025": 1.58
+      }
+    }
+  ]
+}

@@ -187,3 +187,6 @@ c_backup_20260921/
 
 # RD-Agent POC 隔离环境（2026-11-17 立项新增）
 .venv_rdagent/
+
+# 海螺式V2/V3矩阵缓存（生成物，190MB）
+data/_conch_v2_cache.npz
