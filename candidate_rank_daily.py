@@ -138,6 +138,17 @@ def main():
 
     status = dict(updated=time.strftime("%Y-%m-%d %H:%M"), price_date=pdate,
                   n_pool=len(pool), n_universe=len(df),
+                  method=dict(
+                      版本="CONCH-METHOD-V1(2026-12-06)",
+                      步骤=[
+                          "①排雷: 非ST/非科创北交/上市≥400交易日/现价≤30元(宪法铁律)",
+                          "②底部成熟R1: 250日低点形成≥40td未创新低 ∧ 现价<MA250 ∧ 250日分位≤0.7 (标准V1)",
+                          "③缩量合格V2: 20日均额/250日均额≤0.8 (预注册采纳: 配对差+1.96pp t=+4.62)",
+                          "④三因子排序(pct-rank等权): 缩量比升/行业内PB分位升/利润改善(两期PIT差,±100缩尾)降",
+                          "⑤输出Top20+前向台账(60/120日自动结算,36cohort终审)",
+                      ],
+                      边界="排序证据非买入信号; 介入=宽度≥40%环境闸+主人裁决; 持有+-8%入场保护; 因子成色=缩量已复核复现通过/低PB+3.22pp(池无偏)",
+                  ),
                   n_ind_lowpb=int((df["_pbpct"] <= 0.3).sum()),
                   n_profit_improve=int((df["改善"] > 0).sum()),
                   n_forecast_mark=int(df["预增标记"].notna().sum()),
