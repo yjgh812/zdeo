@@ -77,7 +77,8 @@ def _load_qfq_db(code: str, start: str, end: str):
 
 
 # ---------------------------------------------------------------- 数据源 2：tdx vipdoc（不复权）
-def _load_vipdoc(code: str, start: str, end: str):
+def _load_vipdoc_ohlc(code: str, start: str, end: str):
+    """vipdoc OHLC 全价（真不复权）。返回 DataFrame[open,high,low,close] 或 None。"""
     m = _market(code)
     path = os.path.join(VIPDOC, m, "lday", f"{m}{_fmt_code(code)}.day")
     if not os.path.exists(path):
@@ -88,20 +89,30 @@ def _load_vipdoc(code: str, start: str, end: str):
         ("volume", "<u4"), ("_", "<u4")]))
     df = pd.DataFrame({
         "date": raw["date"].astype(str),
-        "close": raw["close"].astype(float) / 100.0,  # .day 价格=整数×0.01 元
+        "open": raw["open"] / 100.0,   # .day 价格=整数×0.01 元
+        "high": raw["high"] / 100.0,
+        "low": raw["low"] / 100.0,
+        "close": raw["close"] / 100.0,
     })
     df = df[(df.date >= start) & (df.date <= end) & (df.close > 0)]
     if df.empty:
         return None
-    return df.set_index("date")["close"]
+    return df.set_index("date")
+
+
+def _load_vipdoc(code: str, start: str, end: str):
+    """兼容接口：vipdoc 收盘序列。"""
+    df = _load_vipdoc_ohlc(code, start, end)
+    if df is None:
+        return None
+    return df["close"]
 
 
 # ---------------------------------------------------------------- 数据源 3：baostock
-def _load_baostock(code: str, start: str, end: str, adjust: str):
+def _load_baostock(code: str, start: str, end: str, adjust: str, fields: str = "date,close"):
     import baostock as bs
     m = _market(code)
     c = f"{m}.{_fmt_code(code)}"
-    fields = "date,close"
     flag = "2" if adjust == "qfq" else "3"
     lg = bs.login()
     if lg.error_code != "0":
@@ -115,13 +126,52 @@ def _load_baostock(code: str, start: str, end: str, adjust: str):
             rows.append(rs.get_row_data())
     finally:
         bs.logout()
-    df = pd.DataFrame(rows, columns=["date", "close"])
+    cols = fields.split(",")
+    df = pd.DataFrame(rows, columns=cols)
     if df.empty:
         return None
-    df["close"] = pd.to_numeric(df["close"], errors="coerce")
-    df = df.dropna().set_index("date")["close"]
+    for cnum in cols[1:]:
+        df[cnum] = pd.to_numeric(df[cnum], errors="coerce")
+    df = df.dropna().set_index("date")
     df.index = df.index.str.replace("-", "")
-    return df.astype(float)
+    return df[cols[1:]].astype(float) if len(cols) > 2 else df[cols[1]]
+
+
+# ---------------------------------------------------------------- v2 新增：盘中极值与单日涨幅（第十八批口径）
+def _load_ohlc_any(code: str, start: str, end: str, adjust: str = "raw"):
+    """OHLC 数据源降级链：vipdoc（仅 raw）→ baostock。返回 (DataFrame, source_tag)。"""
+    if adjust == "raw":
+        df = _load_vipdoc_ohlc(code, start, end)
+        if df is not None:
+            return df, "vipdoc_raw"
+    df = _load_baostock(code, start, end, adjust, fields="date,high,low,close")
+    if df is not None:
+        return df, f"baostock_{adjust}"
+    raise RuntimeError(f"{code} OHLC 全数据源无数据")
+
+
+def extreme(code: str, start: str, end: str, kind: str = "high", adjust: str = "raw"):
+    """区间盘中极值（材料核验常用口径=盘中最高/最低价+不复权；台账四百九十七）。"""
+    col = {"high": "high", "low": "low"}[kind]
+    df, src = _load_ohlc_any(code, start, end, adjust)
+    if kind == "high":
+        d = df[col].idxmax()
+    else:
+        d = df[col].idxmin()
+    return dict(price=float(df.loc[d, col]), date=d, source=src)
+
+
+def day_pct(code: str, date: str, adjust: str = "raw"):
+    """单日收盘涨幅（较前一交易日收盘）。"""
+    ts = pd.Timestamp(date)
+    pre = (ts - pd.Timedelta(days=10)).strftime("%Y%m%d")
+    df, src = _load_ohlc_any(code, pre, date, adjust)
+    if date not in df.index or len(df) < 2:
+        raise RuntimeError(f"{code} {date}: 单日数据不足")
+    i = df.index.get_loc(date)
+    pc = float(df["close"].iloc[i - 1])
+    c = float(df["close"].iloc[i])
+    return dict(pct=(c / pc - 1) * 100, close=c, prev_close=pc, source=src)
 
 
 def load_close(code: str, start: str, end: str, adjust: str = "qfq"):
@@ -209,12 +259,26 @@ def main():
         return selftest()
     ap = argparse.ArgumentParser(description="外部材料个股事实断言核验工具")
     ap.add_argument("code")
-    ap.add_argument("action", choices=["mdd", "range", "cross_ma250", "stand_days"])
+    ap.add_argument("action", choices=["mdd", "range", "cross_ma250", "stand_days", "extreme", "day_pct"])
     ap.add_argument("--start", required=True)
     ap.add_argument("--end", required=True)
     ap.add_argument("--price", type=float, default=None)
+    ap.add_argument("--kind", choices=["high", "low"], default=None)
+    ap.add_argument("--date", default=None)
     ap.add_argument("--adjust", choices=["qfq", "raw"], default="qfq")
     a = ap.parse_args()
+    if a.action == "extreme":
+        if a.kind is None:
+            ap.error("extreme 需要 --kind high|low")
+        r = extreme(a.code, a.start, a.end, a.kind, a.adjust)
+        print(f"[数据源] {r['source']} | 区间盘中{a.kind}: {r['price']:.2f}（{r['date']}）")
+        return
+    if a.action == "day_pct":
+        if a.date is None:
+            ap.error("day_pct 需要 --date YYYYMMDD")
+        r = day_pct(a.code, a.date, a.adjust)
+        print(f"[数据源] {r['source']} | {a.date} 收盘 {r['close']:.2f}，较前收 {r['prev_close']:.2f} 涨幅 {r['pct']:+.2f}%")
+        return
     need_pre = a.action == "cross_ma250"
     s, src = load_close(a.code, (a.start if not need_pre else _shift_back(a.start, PRE_MA250)),
                         a.end, a.adjust)
@@ -250,33 +314,50 @@ def selftest():
         ok_all = ok_all and bool(cond)
         print(f"  [{'PASS' if cond else 'FAIL'}] {name} {detail}")
 
-    print("自测 1/5：运达 300413 mdd 2018-2024（qfq）— 期望 ≈79.8%，峰 20210122/谷 20240918")
-    s, src = load_close("300413", "20180101", "20241231", "qfq")
+    print("自测 1/9：运达 300440 mdd 2018-2024（qfq）— 期望 ≈65.4%，峰 20200422/谷 20240207（真运达，四百九十七自纠后口径）")
+    s, src = load_close("300440", "20180101", "20241231", "qfq")
     r = max_drawdown(s)
-    chk("mdd≈79.8%", abs(r["mdd"] * 100 - 79.8) < 0.5, f"实测 {r['mdd']*100:.1f}% src={src}")
-    chk("峰 20210122", r["peak_date"] == "20210122", f"实测 {r['peak_date']}")
+    chk("mdd≈65.4%", abs(r["mdd"] * 100 - 65.4) < 0.5, f"实测 {r['mdd']*100:.1f}% src={src}")
+    chk("谷 20240207", r["trough_date"] == "20240207", f"实测 谷{r['trough_date']} 峰{r['peak_date']}")
 
-    print("自测 2/5：海螺 600585 cross_ma250 2016H2（baostock qfq 全史）— 期望 2016-07-25 首次上穿（08-08 为二次站稳）")
+    print("自测 2/9：海螺 600585 cross_ma250 2016H2（baostock qfq 全史）— 期望 2016-07-25 首次上穿（08-08 为二次站稳）")
     s2 = _load_baostock("600585", "20141001", "20161231", "qfq")
     d = first_cross_above_ma250(s2, "20160701", "20161231")
     chk("上穿日存在", d is not None, f"实测 {d} src=baostock_qfq")
     chk("上穿日=20160725", d == "20160725", f"实测 {d}")
 
-    print("自测 3/5：百亚 003006 range 2023（raw=vipdoc 真不复权）— 期望最高≈20.01")
+    print("自测 3/9：百亚 003006 range 2023（raw=vipdoc 真不复权）— 期望最高≈20.01")
     s, src = load_close("003006", "20230101", "20231231", "raw")
     r = range_stats(s)
     chk("2023 最高≈20.01", abs(r["high"] - 20.01) < 0.15, f"实测 {r['high']:.2f} src={src}")
 
-    print("自测 4/5：百亚 003006 stand_days 2024 夏（raw）— 期望最长连续站上 21.12 ≈54 日（始 20240603）")
+    print("自测 4/9：百亚 003006 stand_days 2024 夏（raw）— 期望最长连续站上 21.12 ≈54 日（始 20240603）")
     s, src = load_close("003006", "20240601", "20240901", "raw")
     r = longest_stand_above(s, "20240601", "20240901", 21.12)
     chk("连续≈54 日", abs(r["days"] - 54) <= 2, f"实测 {r['days']} 日 始 {r['start_date']} src={src}")
 
-    print("自测 5/5：百亚 003006 mdd 2022 年内（raw 收盘口径）— 期望 ≈55.2%（峰 20220104 → 谷 20221011）")
+    print("自测 5/9：百亚 003006 mdd 2022 年内（raw 收盘口径）— 期望 ≈55.2%（峰 20220104 → 谷 20221011）")
     s, src = load_close("003006", "20220101", "20221231", "raw")
     r = max_drawdown(s)
     chk("mdd≈55.2%", abs(r["mdd"] * 100 - 55.2) < 1.0, f"实测 {r['mdd']*100:.1f}% src={src}")
     chk("谷=20221011", str(r["trough_date"]) == "20221011", f"实测 {r['trough_date']}")
+
+    print("自测 6/9：运达 300440 盘中最高 2026-06-25~07-10（raw）— 期望 22.50@20260702（台账四百九十七）")
+    r = extreme("300440", "20260625", "20260710", "high", "raw")
+    chk("顶=22.50", abs(r["price"] - 22.50) < 0.02, f"实测 {r['price']:.2f}@{r['date']} src={r['source']}")
+    chk("日期 20260702", r["date"] == "20260702", f"实测 {r['date']}")
+
+    print("自测 7/9：百亚 003006 盘中最高 2025-05（raw）— 期望 34.99@20250520")
+    r = extreme("003006", "20250501", "20250531", "high", "raw")
+    chk("顶=34.99", abs(r["price"] - 34.99) < 0.02, f"实测 {r['price']:.2f}@{r['date']} src={r['source']}")
+
+    print("自测 8/9：浪潮 000977 盘中最低 2024-02（raw）— 期望 26.62@20240205")
+    r = extreme("000977", "20240201", "20240229", "low", "raw")
+    chk("低=26.62", abs(r["price"] - 26.62) < 0.02, f"实测 {r['price']:.2f}@{r['date']} src={r['source']}")
+
+    print("自测 9/9：运达 300440 单日涨幅 2025-04-09（raw）— 期望 +11.62%")
+    r = day_pct("300440", "20250409", "raw")
+    chk("涨幅 +11.62%", abs(r["pct"] - 11.62) < 0.05, f"实测 {r['pct']:+.2f}% src={r['source']}")
 
     print("SELFTEST:", "ALL PASS" if ok_all else "FAIL — 禁止用于核验，先修")
 
