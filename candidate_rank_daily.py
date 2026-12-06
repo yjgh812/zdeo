@@ -18,6 +18,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 MAIN = r"D:\workbuddyspace\factor_engine\data\dragon_quant.db"
+QFQ = r"D:\workbuddyspace\factor_engine\data\dragon_quant_qfq.db"
 SCAN = r"D:\zcodesj\data\market_bottom_scan_latest.json"
 IND = r"D:\zcodesj\data\industry_group_map_snapshot.db"
 FDB = r"D:\workbuddyspace\databases\fundamental_data.db"
@@ -78,6 +79,26 @@ def main():
     except Exception as e:
         log("预告表不可用(%s) → 标记列空" % str(e)[:50])
 
+    # H-B: 大周期低点（500 交易日窗口）批量查询
+    lo500 = {}
+    try:
+        con_q = sqlite3.connect(f"file:{QFQ}?mode=ro", uri=True)
+        cutoff_row = con_q.execute("SELECT date FROM stock_daily_meta_qfq ORDER BY date DESC LIMIT 1 OFFSET 499").fetchone()
+        cutoff = str(cutoff_row[0]) if cutoff_row else "20240101"
+        all_codes = [r["code"] for r in pool]
+        for i in range(0, len(all_codes), 200):
+            ch = all_codes[i:i + 200]
+            ph = ",".join("?" * len(ch))
+            dd = pd.read_sql("SELECT code, MIN(close) AS lo FROM stock_daily_meta_qfq "
+                             "WHERE code IN (%s) AND date>=? GROUP BY code" % ph,
+                             con_q, params=ch + [cutoff])
+            for _, rr in dd.iterrows():
+                lo500[str(rr.code).zfill(6)] = float(rr.lo)
+        con_q.close()
+        log("大周期低点(500日窗口,自%s)已加载 %d 票" % (cutoff, len(lo500)))
+    except Exception as e:
+        log("大周期低点加载失败(%s) → 列空" % str(e)[:50])
+
     recs = []
     for r in pool:
         c = r["code"]
@@ -85,7 +106,8 @@ def main():
         if px is None or px > PRICE_CAP:
             continue
         recs.append(dict(code=c, name=r["name"], 现价=px, 行业=ind.get(c, ""),
-                         缩量比=r.get("缩量比"), 分位250=r.get("分位250")))
+                         缩量比=r.get("缩量比"), 分位250=r.get("分位250"),
+                         qfq_code=c))
 
     # PIT 两期利润增速与最新 bps（逐票小循环）
     fin["code"] = fin["code"].astype(str).str.zfill(6)
@@ -106,7 +128,8 @@ def main():
         imp = float(np.clip(imp, -100, 100)) if pd.notna(imp) else np.nan
         base.append(dict(r, PB=round(pb, 2), 利润增速=round(float(pg_l), 1) if pd.notna(pg_l) else None,
                          改善=round(imp, 1) if pd.notna(imp) else None,
-                         预增标记=fmark.get(c)))
+                         预增标记=fmark.get(c),
+                         大周期低点涨幅=round((r["现价"] / lo500[c] - 1) * 100, 1) if c in lo500 and lo500[c] > 0 else None))
 
     df = pd.DataFrame(base)
     if df.empty:
@@ -134,6 +157,7 @@ def main():
         items.append(dict(rank=k, code=r["code"], name=r["name"], 现价=r["现价"], 行业=r["行业"],
                           缩量比=r["缩量比"], 行业内PB分位=round(float(r["_pbpct"]), 2) if pd.notna(r["_pbpct"]) else None,
                           利润增速=r["利润增速"], 利润改善=r["改善"], 预增标记=r["预增标记"],
+                          大周期低点涨幅=r["大周期低点涨幅"],
                           score=round(float(r["score"]), 3)))
 
     status = dict(updated=time.strftime("%Y-%m-%d %H:%M"), price_date=pdate,

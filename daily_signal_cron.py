@@ -224,6 +224,12 @@ def main():
     #     只如实结算报告, 判定须未来预注册。基准序列缓存在 parquet 每日增量。零交易权, 失败不阻断。
     run("候选榜单前向结算", [sys.executable, "-u", r"D:\zcodesj\candidate_rank_settle.py"],
         cwd=r"D:\zcodesj")
+    # 4m) 突破确认区每日扫描（CONCH-BREAKOUT-V1.1 冻结口径, 2026-12-06 接入）:
+    #     上穿年线站稳3日+量能≥1.5x确认≤60td+突破前成熟缩量底+距年线0~30%+假上穿<2+守线。
+    #     性质=阶段标注工具（四百八十六: V1.1 严选组 T+120 超额 -3.74pp 判死, 非买入依据）。
+    #     零交易权, 失败不阻断。
+    run("突破确认区扫描", [sys.executable, "-u", r"D:\zcodesj\breakout_v11_daily.py"],
+        cwd=r"D:\zcodesj")
     # 5) 22:00 链产物台账对账+断点自愈(2026-09-10 接管原 02:00 凌晨三合一第零步——
     #    该 automation 已从 CronList 消失且两职能断供; 审计上一工作日 22:00 链产物
     #    齐全性+automation_runs 台账, 缺失幂等断点 --resume 续跑; 失败不阻断)
