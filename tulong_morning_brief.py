@@ -407,6 +407,37 @@ def candidate_line() -> str:
         return f"⚪ 候选榜单：N/A({type(e).__name__}) ｜ 夜链 4k 产出后自动出现"
 
 
+def conch_v21_line() -> str:
+    """海螺双法 V2.1 三区一行（2026-12-07 接入）：读 data/conch_v21_annotated_latest.json。
+
+    计算唯一 owner = conch_v21_daily.py（夜链 4n 步）；本行只展示，失败 → N/A 不阻断。
+    A底部突破=长期承压+刚离底(深底豁免假上穿)；A2箱体单列(破箱顶已判死)；B底部埋伏全池。
+    阶段标注工具非买入依据；介入=宽度≥40%环境闸+主人裁决。
+    """
+    p = r"D:\zcodesj\data\conch_v21_annotated_latest.json"
+    try:
+        with open(p, encoding="utf-8") as f:
+            s = json.load(f)
+        A = s.get("A底部突破") or []
+        BX = s.get("A2箱体突破") or []
+        B = s.get("B底部埋伏全池") or []
+        if not A and not BX and not B:
+            return f"⚪ 海螺V2.1：三区分区全空 ｜ 数据日 {s.get('price_date')}"
+
+        def _nm(x):
+            hot = "🔥" if "★热点行业" in str(x.get("热点", "")) or "★短期强势" in str(x.get("热点", "")) else ""
+            fx = "⚠%d" % x.get("前90日假上穿", 0) if x.get("前90日假上穿", 0) >= 3 else ""
+            return "%s%s%s" % (x.get("name", ""), hot, fx)
+        ahead = "、".join(_nm(x) for x in A[:7])
+        more = "…" if len(A) > 7 else ""
+        nfail = s.get("校验_A底部V21失败数", "?")
+        return (f"🔵 海螺双法V2.1：底部突破 {len(A)} 只（{ahead}{more}）｜ 箱体 {len(BX)} 只(已判死仅列示)"
+                f" ｜ 底部埋伏全池 {len(B)} 只 ｜ 校验失败{nfail} ｜ 数据日 {s.get('price_date')}"
+                f" ｜ 阶段标注非买入,介入=宽度≥40%+主人裁决")
+    except Exception as e:
+        return f"⚪ 海螺V2.1：N/A({type(e).__name__}) ｜ 夜链 4n 产出后自动出现"
+
+
 def position_gate_line() -> str:
     """晨报顶部 A1 组合仓位闸门状态行(20261021 开工令: 仓位闸门状态 开启/关闭)。
 
@@ -475,9 +506,10 @@ def main() -> int:
     md = build_md(date_str, last, cls_items, sig, rev, macro,
                   source=a.source, xiaoshi_brief=xiaoshi_brief, xiaoshi_items=xiaoshi_items)
     # 顶部状态行（纯呈现，取数失败 N/A 不阻断）：
-    # 1=海螺双闸（4g）；2=持仓体检（4h）；3=科技观察名单（4i）；4=A1 仓位闸门（20261021 开工令原有）
+    # 1=海螺双闸（4g）；2=持仓体检（4h）；3=科技观察名单（4i）；4=候选榜单（4k）；
+    # 5=海螺双法V2.1三区（4n,2026-12-07接入）；6=A1 仓位闸门（20261021 开工令原有）
     md = (conch_gate_line() + "\n" + holdings_line() + "\n" + watchlist_line() + "\n"
-          + candidate_line() + "\n" + position_gate_line() + "\n\n" + md)
+          + candidate_line() + "\n" + conch_v21_line() + "\n" + position_gate_line() + "\n\n" + md)
     os.makedirs(REPORT_DIR, exist_ok=True)
     draft = os.path.join(REPORT_DIR, f"morning_brief_{date_str}_draft.md")
     with open(draft, "w", encoding="utf-8") as f:

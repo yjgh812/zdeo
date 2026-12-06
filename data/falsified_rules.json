@@ -2207,6 +2207,21 @@
     "ex_t60_med": -9.1,
     "vs_year_line": "年线突破同期-5.67pp"
    }
+  },
+  "BOX-BOXTOP-V31-CONFIRM": {
+   "name": "120日箱顶放量破顶追入(V3.1 CONFIRM_HOLD)",
+   "verdict": "判死",
+   "evidence": "统一严尺(无前视=确认次日收盘入场+月度聚类NW lag6+同突破去重+剔银行ST)3359事件: x20 -1.18pp t-2.49显著负/x60 -1.20 t-1.63/x120 -1.87 t-1.11, 中位-2.25/-3.46/-4.08, 胜率39.5-40.7%; 2024-26子样本x60 -4.33 t-2.70。年线三血统同月配对优+3.03(t2.55)/+3.66(t2.15)。",
+   "why_prior_positive_was_false": "V3 validation的+1.9pp/t+3.39系三重统计假象: ①确认日当日收盘入场含1天前视 ②同一次突破k=3..20多日重复触发(48,729事件vs干净3359) ③按2042交易日朴素t,重叠20/60/120窗自相关虚高(f20自相关0.75)",
+   "date": "2026-12-07",
+   "source": "conch_bloodline_backtest_20261207.py / PREREG_CONCH_BLOODLINE_20261207.md"
+  },
+  "BLOODLINE-DEEP25-HARMFUL": {
+   "name": "突破血统中『距前高深跌≥25%』单条件",
+   "verdict": "有害(显著负贡献), 弃用为硬阈值",
+   "evidence": "同月配对增量 vs MA0基线: x60 -0.25pp t-0.69 / x120 -1.37pp t-2.88(显著负); 6705事件。深跌池多价值陷阱/下跌中继。有效血统=长期承压(前250日年线下≥60%)+刚离底(距500日低点≤45%): MA_BR x60+0.95 t1.22/x120+1.79 t1.21, 配对+1.12 t1.73/+1.81 t1.77优于三血统MA1。",
+   "date": "2026-12-07",
+   "source": "conch_bloodline_backtest_20261207.py / PREREG_CONCH_BLOODLINE_20261207.md"
   }
  },
  "retired_strategies": [
