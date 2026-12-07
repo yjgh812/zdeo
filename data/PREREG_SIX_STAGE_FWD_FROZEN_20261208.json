@@ -1,0 +1,8 @@
+{
+ "prereg": "data/PREREG_SIX_STAGE_FWD_20261208.md",
+ "status": "FROZEN",
+ "frozen_at": "2026-12-08",
+ "confirmed_by": "主人2026-12-08二次继续令(待办②按冻结纪律先行)",
+ "fingerprint": "cfabf0ca9eb2aeb9d5323504ebd95a88412571d39ec675ada24bb1f33ad8dac7",
+ "depends_on": "SIX_STAGE_CONTRACT_FROZEN_20261208.json (fp=54f82d3b...ac778)"
+}

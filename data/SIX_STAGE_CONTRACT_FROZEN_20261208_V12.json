@@ -1,0 +1,9 @@
+{
+ "contract": "data/six_stage_contract_draft_20261208.md",
+ "version": "v1.2",
+ "status": "FROZEN",
+ "frozen_at": "2026-12-08",
+ "confirmed_by": "主人2026-12-08四次继续令(四项增补=标注口径,状态机零改动)",
+ "fingerprint": "c3d7681cdf9960916e31b98232ebfdb45a8544912a1c7f9a0fa0ea9afd16b1be",
+ "supersedes": "SIX_STAGE_CONTRACT_FROZEN_20261208.json (v1.1 fp=54f82d3b...ac778)"
+}

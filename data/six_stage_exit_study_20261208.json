@@ -1,0 +1,20 @@
+[
+ {
+  "arm": "甲_顶部回撤卖出",
+  "n_pairs": 56550,
+  "n_days": 2357,
+  "paired_median_pp": -5.34,
+  "cluster_median_pp": -2.76,
+  "nw_t": -6.56,
+  "verdict": "预警应当跟随(卖出臂更优=预警有真实警示力)"
+ },
+ {
+  "arm": "乙_顶部回撤或下跌卖出",
+  "n_pairs": 94326,
+  "n_days": 2419,
+  "paired_median_pp": -3.74,
+  "cluster_median_pp": -2.11,
+  "nw_t": -8.89,
+  "verdict": "预警应当跟随(卖出臂更优=预警有真实警示力)"
+ }
+]

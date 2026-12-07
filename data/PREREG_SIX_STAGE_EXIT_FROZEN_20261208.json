@@ -1,0 +1,7 @@
+{
+ "prereg": "data/PREREG_SIX_STAGE_EXIT_20261208.md",
+ "status": "FROZEN",
+ "frozen_at": "2026-12-08",
+ "fingerprint": "82a5dbd430ff5be58af81709bd67541e592c36aac6f0f8fbdcd6c9a629c319ad",
+ "depends_on": "SIX_STAGE_CONTRACT_FROZEN_20261208_V12.json (fp=c3d7681c...d1be)"
+}

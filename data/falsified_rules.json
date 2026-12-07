@@ -2321,6 +2321,38 @@
     "n": 3107
    },
    "source": "analysis/w9_volume_scale.py"
+  },
+  "DIVERGENCE-TOP-WARNING": {
+   "status": "FALSIFIED",
+   "verified_date": "2026-12-08",
+   "reason": "经典量价背离顶部预警在A股新高语境不成立(双口径84万+24万事件): 单事件口径(新高时量分位五档)回撤≥20%在28.4-25.8pp间无单调区分度; 序列口径(5-60日内连续两次新高、第二次量分位降≥0.15, 50229背离对 vs 190508齐升对)回撤≥20%:24.0% vs 24.1%完全打平, 60日收+1.09 vs +1.24(t≈0)。背离新高后续收益不明显更差、回撤风险相同=无可操作预警价值。A股新高事件频率高, 高量新高同样混大量出货型假突破。",
+   "evidence": {
+    "单事件n": 842465,
+    "序列对": 240737,
+    "背离回撤20": 24.0,
+    "齐升回撤20": 24.1
+   },
+   "source": "analysis/w10b_divergence.py + w10b2序列内联"
+  },
+  "BOTTOM-USHape-REFUTED": {
+   "status": "FALSIFIED",
+   "verified_date": "2026-12-08",
+   "reason": "经典『底部量能U型结构』(缩量→地量→温和试盘→再缩量)在A股首次触底前后120日量能分位中位轨迹实测为平坦(50/52/52/56/52/54/53%, n=4817只首次触底)——无U型。底部判定可用单一缩量状态(shrink≤0.8), 不存在可识别的U型演进序列。",
+   "evidence": {
+    "轨迹": "50/52/52/56/52/54/53",
+    "n_first_bottom": 4817
+   },
+   "source": "analysis/w10ad_stage_volume.py"
+  },
+  "TURNOVER-RATE-F-COLUMN-BROKEN": {
+   "status": "DATA_QUALITY",
+   "verified_date": "2026-12-08",
+   "reason": "daily_basic.turnover_rate_f列本地84%为零值(20241220抽样4531/5373零, >0中位3.99)不可用; 自由流通换手率改自算=amount/(circ_mv万元*1e4)*100(circ_mv列命中98%, 自算中位2.01%符合常识)。",
+   "evidence": {
+    "零值占比": 0.84,
+    "自算中位": 2.01
+   },
+   "source": "daily_basic列质量巡检"
   }
  },
  "retired_strategies": [
