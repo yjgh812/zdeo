@@ -472,6 +472,42 @@ def conch_v21_line() -> str:
         return f"⚪ 海螺V2.1：N/A({type(e).__name__}) ｜ 夜链 4n 产出后自动出现"
 
 
+def six_stage_line() -> str:
+    """六阶段量能一行（2026-12-08 接入，主人六阶段令呈现层）：读 data/six_stage_snapshot_ledger.jsonl 末行。
+
+    计算唯一 owner = analysis/six_stage_daily_snapshot.py（22:35 归因链尾步）；本行只展示，失败 → N/A 不阻断。
+    判据真源 = data/six_stage_contract_draft_20261208.md（v1.2 已冻结）；标签=定位标注证据非入场信号
+    （预注册两面裁决：切入追买全负边际=别追进；切入后死扛劣于退出=别死扛）。零交易权。
+    """
+    p = r"D:\zcodesj\data\six_stage_snapshot_ledger.jsonl"
+    try:
+        last = None
+        with open(p, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    last = line
+        if not last:
+            return "⚪ 六阶段：N/A(台账空) ｜ 22:35 归因链产出后自动出现"
+        s = json.loads(last)
+        m = s.get("market") or {}
+        mkt = "、".join(f"{k}{v}" for k, v in m.items() if k != "暂无阶段" and v)
+        h = s.get("holdings") or {}
+        hold = "、".join(f"{k}{v}" for k, v in h.items() if v)
+        warn_h = s.get("holdings_warn")
+        warn_w = s.get("watchlist_warn")
+        warn = ""
+        if warn_h is not None:
+            warn = f" ｜ 前置预警 持仓{warn_h}"
+            if warn_w is not None:
+                warn += f"/自选{warn_w}"
+        return ("🟣 六阶段量能：全市场 " + (mkt or "N/A") + " ｜ 持仓 " + (hold or "N/A") + warn
+                + f" ｜ 数据日 {s.get('date')}"
+                + " ｜ 标签=定位证据非追进信号(别追进+别死扛) ｜ 预警只提示,卖出须理由+问主人")
+    except Exception as e:
+        return f"⚪ 六阶段：N/A({type(e).__name__}) ｜ 22:35 归因链产出后自动出现"
+
+
 def position_gate_line() -> str:
     """晨报顶部 A1 组合仓位闸门状态行(20261021 开工令: 仓位闸门状态 开启/关闭)。
 
@@ -542,9 +578,10 @@ def main() -> int:
     # 顶部状态行（纯呈现，取数失败 N/A 不阻断）：
     # 1=海螺双闸（4g）；2=持仓体检（4h）；3=持仓量能标尺（4h2,2026-12-08接入）；4=科技观察名单（4i）；
     # 5=候选榜单（4k）；6=海螺双法V2.1三区（4n,2026-12-07接入）；7=A1 仓位闸门（20261021 开工令原有）
+    # 8=六阶段量能（2026-12-08接入,补记二十九/三十:22:35快照台账,标签=定位证据非追进信号）
     md = (conch_gate_line() + "\n" + holdings_line() + "\n" + holdings_volscale_line() + "\n"
           + watchlist_line() + "\n"
-          + candidate_line() + "\n" + conch_v21_line() + "\n" + position_gate_line() + "\n\n" + md)
+          + candidate_line() + "\n" + conch_v21_line() + "\n" + six_stage_line() + "\n" + position_gate_line() + "\n\n" + md)
     os.makedirs(REPORT_DIR, exist_ok=True)
     draft = os.path.join(REPORT_DIR, f"morning_brief_{date_str}_draft.md")
     with open(draft, "w", encoding="utf-8") as f:

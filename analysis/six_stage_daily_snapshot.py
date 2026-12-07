@@ -221,6 +221,8 @@ def main():
         "market_errors": mkt["errors"],
         "holdings": {p: sum(1 for r in hold_rows if r["phase"] == p) for p in PHASES},
         "holdings_total": len(hold_rows), "holdings_err": hold_err,
+        "holdings_warn": sum(1 for r in hold_rows if r.get("warn")),
+        "watchlist_warn": sum(1 for r in wl_rows if r.get("warn")),
         "watchlist": {p: sum(1 for r in wl_rows if r["phase"] == p) for p in PHASES},
         "watchlist_total": len(wl_rows), "watchlist_asof": wl_asof, "watchlist_stale": wl_stale,
         "runtime_sec": round(time.time() - t0, 1),
