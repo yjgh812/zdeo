@@ -21,6 +21,7 @@ QFQ = r"D:/workbuddyspace/factor_engine/data/dragon_quant_qfq.db"
 MAIN = r"D:/workbuddyspace/factor_engine/data/dragon_quant.db"
 ST = r"D:/zcodesj/data/st_history.db"
 IND = r"D:/zcodesj/data/industry_group_map_snapshot.db"
+FDB = r"D:/workbuddyspace/databases/fundamental_data.db"
 OUT = r"D:/zcodesj/data/conch_v3_champion_latest.json"
 PRICE_CAP = 30.0
 DEEP_MAX = -0.40     # 距前高≤-40%
@@ -106,16 +107,26 @@ def main():
     if len(pr):
         pr["pct"] = pr.rs.rank(pct=True)
         top = pr[pr.pct >= 0.90]
+        # 换手%排序列(W10d): 自由流通换手=amount/(流通市值万元*1e4)*100, daily_basic 命中98%
+        fdb = sqlite3.connect(f"file:{FDB}?mode=ro", uri=True)
+        frows = fdb.execute(
+            "SELECT ts_code,circ_mv FROM daily_basic WHERE trade_date=?", (pdate,)).fetchall()
+        fdb.close()
+        cmv = {str(t)[:6].zfill(6): float(m or 0) for t, m in frows}
         for _, r in top.iterrows():
             j = int(r.j); c = r.code; px = float(r.px)
-            out.append(dict(code=c, name=r.nm, 行业=ind.get(c, ""), 现价=round(px, 2),
-                            距前高=round(float((pv / hi500p).iloc[T, j] - 1) * 100, 1),
-                            距低点=round(float((pv / low500).iloc[T, j] - 1) * 100, 1),
-                            RS60=round(float(r.rs) * 100, 1), RS池内分位=round(float(r.pct) * 100, 0),
-                            缩量比=round(float(shrink.iloc[T, j]), 2),
-                            量能分位=round(float(r.vr) * 100, 0),
-                            近20日涨跌=round(float(chg20.iloc[T, j]) * 100, 1)))
-    out.sort(key=lambda x: -x["RS60"])
+            cm = cmv.get(c, 0)
+            to = float(av.values[T, j] / (cm * 1e4) * 100) if cm > 0 and np.isfinite(av.values[T, j]) else 0.0
+            rec = dict(code=c, name=r.nm, 行业=ind.get(c, ""), 现价=round(px, 2),
+                       距前高=round(float((pv / hi500p).iloc[T, j] - 1) * 100, 1),
+                       距低点=round(float((pv / low500).iloc[T, j] - 1) * 100, 1),
+                       RS60=round(float(r.rs) * 100, 1), RS池内分位=round(float(r.pct) * 100, 0),
+                       缩量比=round(float(shrink.iloc[T, j]), 2),
+                       量能分位=round(float(r.vr) * 100, 0),
+                       近20日涨跌=round(float(chg20.iloc[T, j]) * 100, 1))
+            rec["换手%"] = round(to, 2)
+            out.append(rec)
+    out.sort(key=lambda x: -(x["RS60"] + x.get("换手%", 0) * 0.1))  # W10d: 换手率作排序加分(小盘高换手右尾放大器,不设硬门槛)
     status = dict(updated=time.strftime("%Y-%m-%d %H:%M"), price_date=pdate,
                   方法="CONCH-V3.2(深跌40%+RS前10%+量能分位85-95%)",
                   回测="W9分位标尺85-95%带触+20%=42.7%/+50%=13.7%/MFE27.3(优于固定比值与天量/缩量);大盘量比校准被证伪;止损-15%待裁",
