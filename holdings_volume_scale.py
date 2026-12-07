@@ -85,6 +85,33 @@ def main():
         ma20 = v.rolling(20, min_periods=20).mean()
         vr = v / ma20.replace(0, np.nan)
         vrq = (vr.rolling(120, min_periods=100).rank(pct=True) * 100)
+        # 六阶段实时标签(只用T日可知信息, W10实证口径)
+        ma250 = s.rolling(250, min_periods=250).mean()
+        slope = ma250 / ma250.shift(20) - 1
+        hi250 = s.rolling(250, min_periods=250).max()
+        lo250 = s.rolling(250, min_periods=200).min()
+        dd = s / hi250 - 1.0
+        box = (hi250 - lo250) / lo250
+        age_ok = lo250.shift(40).notna() & (lo250 >= lo250.shift(40))
+        pos = (s - lo250) / (hi250 - lo250)
+        above = (s > ma250).where(ma250.notna(), False)
+        stand20 = above.rolling(20, min_periods=20).min() == 1
+        first20 = stand20 & ~stand20.shift(1).fillna(False)
+        brk_recent = first20.rolling(60, min_periods=1).max().fillna(0).astype(bool)
+        lo60 = s.rolling(60, min_periods=60).min()
+        stage = "横盘"
+        if bool(brk_recent.iloc[-1]) and bool(above.iloc[-1]):
+            stage = "突破"
+        elif bool(s.iloc[-1] > ma250.iloc[-1]) and bool(slope.iloc[-1] > 0) and float(dd.iloc[-1]) >= -0.15:
+            stage = "上涨"
+        elif float(dd.iloc[-1]) <= -0.20:
+            stage = "顶部回撤"
+        elif bool(s.iloc[-1] < ma250.iloc[-1]) and bool(slope.iloc[-1] < 0) and float(s.iloc[-1]) <= float(lo60.iloc[-1]):
+            stage = "下跌"
+        elif bool(age_ok.iloc[-1]) and float(pos.iloc[-1]) <= 0.5 and bool(s.iloc[-1] < ma250.iloc[-1]):
+            stage = "底部"
+        elif float(box.iloc[-1]) <= 0.30 and abs(float(s.iloc[-1] / ma250.iloc[-1] - 1)) <= 0.05:
+            stage = "横盘"
         # 月度时间线：每月首个交易日，取近 8 个月
         seen, timeline = set(), []
         idx = list(v.index)
@@ -113,6 +140,7 @@ def main():
         if timeline and cur_q is not None and timeline[-1]["vrq"] < 30 and 85 <= cur_q <= 95:
             flag += "+切换(缩量→显著)"
         rec = dict(code=c, name=names.get(c, ""), 现价=round(float(s.iloc[-1]), 2),
+                   阶段=stage,
                    量分位=round(cur_q) if cur_q is not None else None,
                    量级=cur_lvl, 旗标=flag, timeline=timeline)
         rows.append(rec)

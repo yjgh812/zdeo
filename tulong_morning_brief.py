@@ -363,10 +363,14 @@ def holdings_volscale_line() -> str:
         rows = s.get("rows") or []
         if not rows:
             return "⚪ 持仓量能标尺：空 ｜ 夜链 4h2 产出后自动出现"
+        from collections import Counter
+        stc = Counter(r.get("阶段", "?") for r in rows)
+        st_txt = "/".join("%s%d" % (k, v) for k, v in stc.most_common())
         trig = [r for r in rows if "扳机" in str(r.get("旗标", ""))]
         sky = [r for r in rows if "天量" in str(r.get("旗标", ""))]
         quiet = [r for r in rows if "缩量" in str(r.get("旗标", ""))]
         parts = [f"📊 持仓量能标尺：{len(rows)} 只 ｜ 🔵扳机 {len(trig)} ｜ ⚠️天量 {len(sky)} ｜ 🔇缩量 {len(quiet)}"]
+        parts.append("阶段:" + st_txt)
         if trig:
             parts.append("🔵 " + "、".join(r.get("name", "") for r in trig[:6]) + ("…" if len(trig) > 6 else ""))
         if sky:
