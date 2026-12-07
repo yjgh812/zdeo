@@ -73,6 +73,11 @@ def main():
     v20 = av.rolling(20, min_periods=20).mean()
     vr20 = av / v20.replace(0, np.nan)
     vrq = vr20.rolling(120, min_periods=100).rank(pct=True)
+    # 周线量能状态标注(W11: 周线节奏=近5日均额/前20日均额; 周线缩量<0.8组触+20%=38.1%优于活跃组32.0%,
+    # 方向成立但差距中等单标尺→只标注不设闸, 判死档案WEEKLY-RESONANCE-SHRINK-CONFIRMED)
+    w5 = av.rolling(5, min_periods=5).mean().shift(1)
+    w20b = av.rolling(20, min_periods=20).mean().shift(1)
+    wkr = (w5 / w20b.replace(0, np.nan))
 
     # 候选池: 成熟底+缩量+深跌+离底+价≤30
     pool = ((pos250 <= 0.7) & low250.shift(40).notna() & (low250 >= low250.shift(40))
@@ -125,6 +130,10 @@ def main():
                        量能分位=round(float(r.vr) * 100, 0),
                        近20日涨跌=round(float(chg20.iloc[T, j]) * 100, 1))
             rec["换手%"] = round(to, 2)
+            wkv = float(wkr.iloc[T, j]) if np.isfinite(wkr.iloc[T, j]) else None
+            rec["周线量能"] = ("缩量<0.8" if wkv is not None and wkv < 0.8
+                              else "活跃≥1.2" if wkv is not None and wkv >= 1.2
+                              else "平量") if wkv is not None else "N/A"
             out.append(rec)
     out.sort(key=lambda x: -(x["RS60"] + x.get("换手%", 0) * 0.1))  # W10d: 换手率作排序加分(小盘高换手右尾放大器,不设硬门槛)
     status = dict(updated=time.strftime("%Y-%m-%d %H:%M"), price_date=pdate,
