@@ -2353,6 +2353,29 @@
     "自算中位": 2.01
    },
    "source": "daily_basic列质量巡检"
+  },
+  "PULLBACK-SHRINK-CONFIRM-REFUTED": {
+   "status": "FALSIFIED",
+   "verified_date": "2026-12-08",
+   "reason": "突破后『缩量回踩不破=有效确认』证伪(12883缩量/7356中量/3351放量回踩, 回踩日收盘入场60日): 缩量+0.06pp t-0.45 vs 放量-0.01pp t-0.65, 触+20% 30.0 vs 29.7——缩量与放量回踩无区分度。配合DIVERGENCE-TOP-WARNING, 量能序列类确认/预警信号全部证伪。",
+   "evidence": {
+    "缩量ex60": 0.06,
+    "放量ex60": -0.01,
+    "n缩量": 12883
+   },
+   "source": "analysis/w10c_two_claims.py"
+  },
+  "PANIC-SELLING-LAST-DIP-REFUTED": {
+   "status": "FALSIFIED",
+   "verified_date": "2026-12-08",
+   "reason": "『下跌末期恐慌放量=最后一跌, 其后反弹』证伪(56532缩量新低 vs 22341放量≥1.5x新低, 次日收盘入场60日): 缩量+0.26pp t-1.54 vs 恐慌+0.24pp t-1.07, 触+10% 56.2 vs 56.9——完全打平, 恐慌赶底无择时价值。",
+   "evidence": {
+    "缩量ex60": 0.26,
+    "恐慌ex60": 0.24,
+    "n缩量": 56532,
+    "n恐慌": 22341
+   },
+   "source": "analysis/w10c_two_claims.py"
   }
  },
  "retired_strategies": [
