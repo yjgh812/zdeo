@@ -433,9 +433,9 @@ def conch_v21_line() -> str:
         nfail = s.get("校验_A底部V21失败数", "?")
         nfcA = sum(1 for x in A if x.get("业绩预告"))
         nfcB = sum(1 for x in B if x.get("业绩预告"))
-        return (f"🔵 海螺双法V2.1：底部突破 {len(A)} 只(业绩预告{nfcA})（{ahead}{more}）｜ 箱体 {len(BX)} 只(已判死仅列示)"
+        return (f"🔵 海螺双法V2.2：底部突破 {len(A)} 只(业绩预告{nfcA})（{ahead}{more}）｜ 箱体 {len(BX)} 只(已判死仅列示)"
                 f" ｜ 底部埋伏全池 {len(B)} 只(业绩预告{nfcB}) ｜ 校验失败{nfail} ｜ 数据日 {s.get('price_date')}"
-                f" ｜ 阶段标注非买入,介入=宽度≥40%+主人裁决")
+                f" ｜ V2.2加距20日高≥-2%门槛 ｜ 阶段标注非买入,介入=宽度≥40%+主人裁决")
     except Exception as e:
         return f"⚪ 海螺V2.1：N/A({type(e).__name__}) ｜ 夜链 4n 产出后自动出现"
 

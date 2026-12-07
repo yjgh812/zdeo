@@ -103,8 +103,21 @@ def main():
     valid_counts = pv.notna().sum()
     cbA = firstN.fillna(False).values
     M = ma250.values
-    A_bottom, A_box, drops = [], [], {"守线": 0, "回吐": 0, "转弱": 0, "银行": 0, "血统不符非箱": 0}
+    A_bottom, A_box, drops = [], [], {"守线": 0, "回吐": 0, "转弱": 0, "银行": 0, "血统不符非箱": 0, "距20日高>-2%": 0}
     n_fx_waived = 0
+    # 业绩预告(PD-057): yjyg_forecast.db forecast_v2, 归母行, 价格日前180天内
+    import sqlite3 as _sq
+    try:
+        fc = _sq.connect(r"file:%s?mode=ro" % r"D:/zcodesj/data/yjyg_forecast.db", uri=True)
+        frows = pd.read_sql("SELECT code,ann_date,type,p_change_max,p_change_min FROM forecast_v2", fc)
+        fc.close()
+        frows["code"] = frows.code.astype(str).str.zfill(6)
+        fmap = {}
+        for _, r in frows.iterrows():
+            if str(r.type) in ("预增", "略增", "扭亏", "续盈", "减亏"):
+                fmap[r.code] = "%s(%+g%%)" % (r.type, r.p_change_max if pd.notna(r.p_change_max) else 0)
+    except Exception:
+        fmap = {}
     for j, c in enumerate(pv.columns):
         nm = nmap.get(c, "")
         if "ST" in str(nm).upper() or (c, dates[T]) in stset:
@@ -149,7 +162,26 @@ def main():
                    线下占比=round(br, 2), 箱宽=round(rng * 100, 0),
                    当日涨跌=round(float(chg1.iloc[T, j]) * 100, 2),
                    近20日涨跌=round(float(chg20.iloc[T, j]) * 100, 1),
-                   高点回撤=round((px / float(seg.max()) - 1) * 100, 1))
+                   高点回撤=round((px / float(seg.max()) - 1) * 100, 1),
+                   业绩预告=fmap.get(c, ""))
+        # V2.2 门槛: 距20日高≥-2%(刚突破,非已大幅回撤;主人2026-12-07令加)
+        hi20 = float(pv[c].iloc[T-19:T+1].max()) if T >= 19 else np.nan
+        if np.isfinite(hi20) and hi20 > 0 and px < hi20 * 0.98:
+            drops["距20日高>-2%"] += 1; continue
+        # V2.2 标注列（不筛选，只标注，供人工+模拟盘二次筛）
+        ma_now = float(ma250.iloc[T, j]) if np.isfinite(float(ma250.iloc[T, j])) else np.nan
+        # 二次确认状态=现价是否仍在年线上方（站上去没掉下来）
+        if np.isfinite(ma_now) and ma_now > 0:
+            confirm2 = "站上年线" if px > ma_now else "已跌回年线下"
+        else:
+            confirm2 = "年线数据缺失"
+        # 上穿事件距今
+        up_age = int(T - ui)
+        # 箱体/突破备注（血统不符的也要标注）
+        note = "上穿距今%dd | 现价%sMA250(%.2f) | 距年线%.1f%% | 距低点%+.0f%%" % (
+            int(up_age), ">" if (np.isfinite(ma_now) and px > ma_now) else "<=",
+            float(ma_now), float(dist), float(rl * 100))
+        rec.update({"二次确认": confirm2, "上穿距今": int(up_age), "标注": note})
         # V2.1 血统=长期承压∧刚离底（去深跌, PD-063）
         bottom = (br >= BELOW_R) and (rl <= NEAR_LO)
         boxlike = (rng <= BOX_RNG) and (0.15 <= br <= 0.75) and (rl <= BOX_RISE)
