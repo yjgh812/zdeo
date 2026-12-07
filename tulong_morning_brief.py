@@ -349,6 +349,34 @@ def holdings_line() -> str:
         return f"⚪ 持仓体检：N/A({type(e).__name__}) ｜ 23:30 链产出后自动出现"
 
 
+def holdings_volscale_line() -> str:
+    """持仓量能标尺行（2026-12-08 接入）：读 data/holdings_volume_scale_latest.json。
+
+    计算唯一 owner = holdings_volume_scale.py（夜链 4h2 步）；本行只展示，失败 → N/A 不阻断。
+    旗标口径（W9/W10 实证）：🔵扳机=量分位85-95%显著放量带；⚠️天量>95%=见顶风险；🔇缩量<30%。
+    零交易权。
+    """
+    p = r"D:\zcodesj\data\holdings_volume_scale_latest.json"
+    try:
+        with open(p, encoding="utf-8") as f:
+            s = json.load(f)
+        rows = s.get("rows") or []
+        if not rows:
+            return "⚪ 持仓量能标尺：空 ｜ 夜链 4h2 产出后自动出现"
+        trig = [r for r in rows if "扳机" in str(r.get("旗标", ""))]
+        sky = [r for r in rows if "天量" in str(r.get("旗标", ""))]
+        quiet = [r for r in rows if "缩量" in str(r.get("旗标", ""))]
+        parts = [f"📊 持仓量能标尺：{len(rows)} 只 ｜ 🔵扳机 {len(trig)} ｜ ⚠️天量 {len(sky)} ｜ 🔇缩量 {len(quiet)}"]
+        if trig:
+            parts.append("🔵 " + "、".join(r.get("name", "") for r in trig[:6]) + ("…" if len(trig) > 6 else ""))
+        if sky:
+            parts.append("⚠️ " + "、".join(r.get("name", "") for r in sky[:5]))
+        parts.append(f"数据日 {s.get('updated', '')[:10]}")
+        return " ｜ ".join(parts)
+    except Exception as e:
+        return f"⚪ 持仓量能标尺：N/A({type(e).__name__}) ｜ 夜链 4h2 产出后自动出现"
+
+
 def conch_gate_line() -> str:
     """海螺双闸状态行（2026-12-06 接入）：读 data/conch_gate_status_latest.json。
 
@@ -508,9 +536,10 @@ def main() -> int:
     md = build_md(date_str, last, cls_items, sig, rev, macro,
                   source=a.source, xiaoshi_brief=xiaoshi_brief, xiaoshi_items=xiaoshi_items)
     # 顶部状态行（纯呈现，取数失败 N/A 不阻断）：
-    # 1=海螺双闸（4g）；2=持仓体检（4h）；3=科技观察名单（4i）；4=候选榜单（4k）；
-    # 5=海螺双法V2.1三区（4n,2026-12-07接入）；6=A1 仓位闸门（20261021 开工令原有）
-    md = (conch_gate_line() + "\n" + holdings_line() + "\n" + watchlist_line() + "\n"
+    # 1=海螺双闸（4g）；2=持仓体检（4h）；3=持仓量能标尺（4h2,2026-12-08接入）；4=科技观察名单（4i）；
+    # 5=候选榜单（4k）；6=海螺双法V2.1三区（4n,2026-12-07接入）；7=A1 仓位闸门（20261021 开工令原有）
+    md = (conch_gate_line() + "\n" + holdings_line() + "\n" + holdings_volscale_line() + "\n"
+          + watchlist_line() + "\n"
           + candidate_line() + "\n" + conch_v21_line() + "\n" + position_gate_line() + "\n\n" + md)
     os.makedirs(REPORT_DIR, exist_ok=True)
     draft = os.path.join(REPORT_DIR, f"morning_brief_{date_str}_draft.md")
