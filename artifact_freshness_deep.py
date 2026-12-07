@@ -34,6 +34,9 @@ CHECKS = [
     ("FwdShadow_chain", r"D:\zcodesj\data\main_combo_fwd_shadow_state_latest.json", 3),
     # 2026-12-05 接入(分钟库宇宙刷新月度任务哑火探针, 三百六十四补记二): 月度容40天口径
     ("MinuteUniverseRefresh_Monthly", r"D:\zcodesj\reports\minute_universe_monthly.log", 40),
+    # 2026-12-08 接入(六阶段每日快照挂22:35归因链尾, 补记二十六/二十七): 呈现层快照新鲜度探针
+    ("SixStage_Daily_Snapshot", r"D:\zcodesj\reports\six_stage_daily_latest.md", 3),
+    ("SixStage_Snapshot_Ledger", r"D:\zcodesj\data\six_stage_snapshot_ledger.jsonl", 3),
 ]
 
 
