@@ -2286,6 +2286,41 @@
     "无锚x60": 0.22
    },
    "source": "analysis/anchor_arms_20261207.py"
+  },
+  "BOTTOM_HITRATE_CEILING": {
+   "status": "STRUCTURAL_CEILING",
+   "verified_date": "2026-12-07",
+   "reason": "底部/反转策略胜率(正超额占比)结构性天花板~42-45%,选股因子无法突破。W3年线门槛去留四臂胜率全42-43%;W2 RS60从全体到≥90分位胜率42-43%(但均值+1.33→+1.93pp/t1.37→1.84=RS提幅度不提命中率);W1宽度(埋伏反而是弱市<40%超额更高+1.73 vs强市+0.97)、年线斜率(拐头向上反而更差)均不提胜率;期限扫描T+5=44.5%/T+120=41.3%单调下滑。结论=edge来自正偏态(赢得少但赢得多),非命中率。提高胜率的杠杆在出场/仓位(W7)不在选股,选股维度已榨干。",
+   "evidence": {
+    "W3胜率": "42-43%",
+    "W2_RS90胜率": "42%",
+    "弱市h120": "+3.57pp",
+    "T5胜率": "44.5%",
+    "T120胜率": "41.3%"
+   },
+   "source": "analysis/w3_b_area_ma_gate.py,w2_relative_strength.py,w1b_regime_and_slope.py"
+  },
+  "MARKET-VR-CALIBRATION-FALSIFIED": {
+   "status": "FALSIFIED",
+   "verified_date": "2026-12-08",
+   "reason": "外部量能标尺框架主张「个股量比/大盘量比>1才是主动放量信号有效, <1被动跟随无效」——冠军组(深跌40%+RS90)3107事件实测方向相反: 个股量能弱于大盘<0.8组右尾最好(触+20%=39.8%/MFE24.5), 强于大盘>1.5组反而差(MFE19.5)。深跌反转语境: 缩量蓄势是常态, 独立放量并无优势。",
+   "evidence": {
+    "弱于大盘MFE": 24.5,
+    "远强大盘MFE": 19.5,
+    "n": 3107
+   },
+   "source": "analysis/w9_volume_scale.py"
+  },
+  "VOLUME-SCALE-QUANTILE-ADOPTED": {
+   "status": "ADOPTED",
+   "verified_date": "2026-12-08",
+   "reason": "120日分位量能标尺(当日量/20日均量的120日分位)实证优于固定比值: 85-95%分位带(显著放量)触+20%=42.7%/触+50%=13.7%/MFE27.3, 优于固定比值最优档1.8-3.0x(38.3/24.8/13.4)。天量>95%档右尾最差(MFE15.6~19.3)=天量见顶实锤。已采纳为V3.2量能扳机(85-95%分位)。",
+   "evidence": {
+    "85-95带触20": 42.7,
+    "MFE": 27.3,
+    "n": 3107
+   },
+   "source": "analysis/w9_volume_scale.py"
   }
  },
  "retired_strategies": [
