@@ -1,0 +1,10 @@
+{
+ "status": "FROZEN",
+ "frozen": "2026-12-08",
+ "prereg_file": "reports/PREREG_STAGEAGE_SQUEEZE_20261208.md",
+ "sha256": "65209df46b628c761d7377db50e17bc094f69575e6734f5205fe14dd364e97ea",
+ "criteria": {
+  "testA": "任一桶ex60聚日中位差>=+1.0pp且NW lag6 t>=2",
+  "testB": "末段ex60-对照>=+1.0pp且NW lag6 t>=2"
+ }
+}

@@ -37,6 +37,10 @@ CHECKS = [
     # 2026-12-08 接入(六阶段每日快照挂22:35归因链尾, 补记二十六/二十七): 呈现层快照新鲜度探针
     ("SixStage_Daily_Snapshot", r"D:\zcodesj\reports\six_stage_daily_latest.md", 3),
     ("SixStage_Snapshot_Ledger", r"D:\zcodesj\data\six_stage_snapshot_ledger.jsonl", 3),
+    # 2026-12-08 接入(海螺系产物纳入探针面): 4n定时段首跑前 JSON 停更 3 天无告警的缺口收口
+    ("Conch_Annotated_Latest", r"D:\zcodesj\data\conch_v21_annotated_latest.json", 3),
+    ("Conch_Champion_Latest", r"D:\zcodesj\data\conch_v3_champion_latest.json", 3),
+    ("Conch_Daily_Tables", r"D:\zcodesj\reports\conch_daily_tables_latest.md", 3),
 ]
 
 

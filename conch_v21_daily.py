@@ -17,6 +17,7 @@ ANNOT_PY = os.path.join(ROOT, "analysis", "conch_v21_annotate_20261207.py")
 SETTLE_PY = os.path.join(ROOT, "conch_v21_settle.py")
 DOC_CHECK_PY = os.path.join(ROOT, "analysis", "conch_v21_doc_check_20261207.py")
 CHAMP_PY = os.path.join(ROOT, "analysis", "conch_v3_champion_20261207.py")
+TABLES_PY = os.path.join(ROOT, "conch_daily_tables.py")
 SCAN_OUT = os.path.join(ROOT, "data", "conch_v21_scan_latest.json")
 ANNOT_OUT = os.path.join(ROOT, "data", "conch_v21_annotated_latest.json")
 
@@ -65,6 +66,9 @@ def main():
     # 第5步：V3.2 抓大涨冠军扫描（深跌40%+RS前10%+量能分位85-95%扳机；自带前向台账幂等；失败不阻断）
     if not run("V3.2冠军扫描", CHAMP_PY):
         log("⚠ V3.2冠军扫描失败（不阻断）")
+    # 第6步：每日全表报告（JSON→markdown 可读表格；纯呈现零交易权；失败不阻断）
+    if not run("每日全表报告", TABLES_PY):
+        log("⚠ 每日全表报告失败（不阻断，JSON 产物不受影响）")
     log("=== 海螺双法V2.1每日刷新完成（纯观察，零交易权）===")
     return 0
 

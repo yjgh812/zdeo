@@ -159,3 +159,165 @@
   . FwdShadow_chain            main_combo_fwd_shadow_state_latest.json 0.9天前
 异常 2 项: RegimeGateShadow_2110(regime_gate_shadow.jsonl 停更4.0天); NewsSentiment_1535(news_sentiment_shadow_ledger.jsonl 停更4.2天)
 
+=== 产物新鲜度深检 2026-11-01 20:30 ===
+  . PortraitAgent_2250         portrait_20261030.json 1.9天前
+  . PortraitAgent_shadow       shadow_state.json 1.9天前
+  . PortraitFeed_2250          portrait_feed.json 1.9天前
+  . BreakoutScout_2250         breakout_scout_track.jsonl 0.9天前
+  . LeaderWatch_2245           leader_watchlist.json 0.9天前
+  . PreregWatch_0845           prereg_watch_20261101.json 0.3天前
+  . GarchShadow_0850           garch_shadow.csv 0.3天前
+  . NewsPit_2130               news_20261031.jsonl 1.0天前
+  . WestockReconcile_1640      westock_reconcile.log 2.2天前
+  . GateWeeklyWinrate          weekly_winrate_cron.log 1.9天前
+  . RegimeGateShadow_2110      regime_gate_shadow.jsonl 3.0天前
+  . StopLoss_Morning_0935      stop_loss_scan_20261031.md 1.8天前
+  . StopLoss_Schtask_1430      stop_loss_1430_schtask.log 2.2天前
+  . SealSnapshot_1515          seal_snapshot_schtask.log 2.2天前
+  . NewsSentiment_1535         news_sentiment_shadow_ledger.jsonl 2.2天前
+  . FwdShadow_chain            main_combo_fwd_shadow_state_latest.json 0.9天前
+异常 0 项 — 全部新鲜
+
+=== 产物新鲜度深检 2026-11-08 20:30 ===
+  . PortraitAgent_2250         portrait_20261106.json 1.9天前
+  . PortraitAgent_shadow       shadow_state.json 1.9天前
+  . PortraitFeed_2250          portrait_feed.json 1.9天前
+  . BreakoutScout_2250         breakout_scout_track.jsonl 0.5天前
+  . LeaderWatch_2245           leader_watchlist.json 0.5天前
+  . PreregWatch_0845           prereg_watch_20261108.json 0.5天前
+  . GarchShadow_0850           garch_shadow.csv 0.5天前
+  . NewsPit_2130               news_20261107.jsonl 1.0天前
+  . WestockReconcile_1640      westock_reconcile.log 2.2天前
+  . GateWeeklyWinrate          weekly_winrate_cron.log 1.9天前
+  . RegimeGateShadow_2110      regime_gate_shadow.jsonl 2.0天前
+  . StopLoss_Morning_0935      stop_loss_scan_20261107.md 1.8天前
+  . StopLoss_Schtask_1430      stop_loss_1430_schtask.log 2.2天前
+  . SealSnapshot_1515          seal_snapshot_schtask.log 2.2天前
+  . NewsSentiment_1535         news_sentiment_shadow_ledger.jsonl 2.2天前
+  . FwdShadow_chain            main_combo_fwd_shadow_state_latest.json 0.5天前
+异常 0 项 — 全部新鲜
+
+=== 产物新鲜度深检 2026-11-15 20:30 ===
+  . PortraitAgent_2250         portrait_20261112.json 1.9天前
+  . PortraitAgent_shadow       shadow_state.json 1.9天前
+  . PortraitFeed_2250          portrait_feed.json 1.9天前
+  . BreakoutScout_2250         breakout_scout_track.jsonl 0.9天前
+  . LeaderWatch_2245           leader_watchlist.json 0.9天前
+  . PreregWatch_0845           prereg_watch_20261115.json 0.5天前
+  . GarchShadow_0850           garch_shadow.csv 0.5天前
+  . NewsPit_2130               news_20261114.jsonl 1.0天前
+  . WestockReconcile_1640      westock_reconcile.log 2.0天前
+  . GateWeeklyWinrate          weekly_winrate_cron.log 1.9天前
+  . RegimeGateShadow_2110      regime_gate_shadow.jsonl 2.0天前
+  . StopLoss_Morning_0935      stop_loss_scan_20261113_2054.md 2.0天前
+  . StopLoss_Schtask_1430      stop_loss_1430_schtask.log 2.0天前
+  . SealSnapshot_1515          seal_snapshot_schtask.log 2.0天前
+  ! NewsSentiment_1535         news_sentiment_shadow_ledger.jsonl 停更 5.2 天 (容3天)
+  . FwdShadow_chain            main_combo_fwd_shadow_state_latest.json 0.9天前
+异常 1 项: NewsSentiment_1535(news_sentiment_shadow_ledger.jsonl 停更5.2天)
+
+=== 产物新鲜度深检 2026-11-22 21:06 ===
+  . PortraitAgent_2250         portrait_20261120.json 1.9天前
+  . PortraitAgent_shadow       shadow_state.json 1.9天前
+  . PortraitFeed_2250          portrait_feed.json 1.9天前
+  . BreakoutScout_2250         breakout_scout_track.jsonl 0.7天前
+  . LeaderWatch_2245           leader_watchlist.json 0.7天前
+  . PreregWatch_0845           prereg_watch_20261122.json 0.5天前
+  . GarchShadow_0850           garch_shadow.csv 0.5天前
+  . NewsPit_2130               news_20261121.jsonl 1.0天前
+  . WestockReconcile_1640      westock_reconcile.log 2.2天前
+  . GateWeeklyWinrate          weekly_winrate_cron.log 1.9天前
+  . RegimeGateShadow_2110      regime_gate_shadow.jsonl 2.0天前
+  . StopLoss_Morning_0935      stop_loss_scan_20261122.md 0.8天前
+  . StopLoss_Schtask_1430      stop_loss_1430_schtask.log 2.3天前
+  . SealSnapshot_1515          seal_snapshot_schtask.log 2.2天前
+  ! NewsSentiment_1535         news_sentiment_shadow_ledger.jsonl 停更 5.2 天 (容3天)
+  . FwdShadow_chain            main_combo_fwd_shadow_state_latest.json 0.7天前
+异常 1 项: NewsSentiment_1535(news_sentiment_shadow_ledger.jsonl 停更5.2天)
+
+=== 产物新鲜度深检 2026-11-30 09:26 ===
+  . PortraitAgent_2250         portrait_20261127.json 2.4天前
+  . PortraitAgent_shadow       shadow_state.json 2.4天前
+  . PortraitFeed_2250          portrait_feed.json 2.4天前
+  . BreakoutScout_2250         breakout_scout_track.jsonl 1.4天前
+  . LeaderWatch_2245           leader_watchlist.json 1.4天前
+  . PreregWatch_0845           prereg_watch_20261129.json 1.0天前
+  . GarchShadow_0850           garch_shadow.csv 1.0天前
+  . NewsPit_2130               news_20261128.jsonl 1.5天前
+  . WestockReconcile_1640      westock_reconcile.log 2.6天前
+  . GateWeeklyWinrate          weekly_winrate_cron.log 2.4天前
+  . RegimeGateShadow_2110      regime_gate_shadow.jsonl 2.5天前
+  . StopLoss_Morning_0935      stop_loss_scan_20261127_1909.md 2.6天前
+  . StopLoss_Schtask_1430      stop_loss_1430_schtask.log 2.6天前
+  . SealSnapshot_1515          seal_snapshot_schtask.log 2.6天前
+  ! NewsSentiment_1535         news_sentiment_shadow_ledger.jsonl 停更 5.7 天 (容3天)
+  . FwdShadow_chain            main_combo_fwd_shadow_state_latest.json 2.4天前
+异常 1 项: NewsSentiment_1535(news_sentiment_shadow_ledger.jsonl 停更5.7天)
+
+=== 产物新鲜度深检 2026-12-06 20:30 ===
+  . PortraitAgent_2250         portrait_20261204.json 1.9天前
+  . PortraitAgent_shadow       shadow_state.json 1.9天前
+  . PortraitFeed_2250          portrait_feed.json 1.9天前
+  . BreakoutScout_2250         breakout_scout_track.jsonl 0.9天前
+  . LeaderWatch_2245           leader_watchlist.json 0.9天前
+  . PreregWatch_0845           prereg_watch_20261206.json 0.5天前
+  . GarchShadow_0850           garch_shadow.csv 0.5天前
+  . NewsPit_2130               news_20261205.jsonl 1.0天前
+  . WestockReconcile_1640      westock_reconcile.log 2.2天前
+  . GateWeeklyWinrate          weekly_winrate_cron.log 1.9天前
+  . RegimeGateShadow_2110      regime_gate_shadow.jsonl 3.0天前
+  . StopLoss_Morning_0935      stop_loss_scan_20261204.md 2.2天前
+  . StopLoss_Schtask_1430      stop_loss_1430_schtask.log 2.2天前
+  . SealSnapshot_1515          seal_snapshot_schtask.log 2.2天前
+  ! NewsSentiment_1535         news_sentiment_shadow_ledger.jsonl 停更 12.2 天 (容3天)
+  . FwdShadow_chain            main_combo_fwd_shadow_state_latest.json 0.9天前
+  . MinuteUniverseRefresh_Monthly minute_universe_monthly.log 1.8天前
+异常 1 项: NewsSentiment_1535(news_sentiment_shadow_ledger.jsonl 停更12.2天)
+
+=== 产物新鲜度深检 2026-12-08 02:07 ===
+  . PortraitAgent_2250         portrait_20261207.json 0.2天前
+  . PortraitAgent_shadow       shadow_state.json 0.2天前
+  . PortraitFeed_2250          portrait_feed.json 0.1天前
+  . BreakoutScout_2250         breakout_scout_track.jsonl 0.1天前
+  . LeaderWatch_2245           leader_watchlist.json 0.1天前
+  . PreregWatch_0845           prereg_watch_20261207.json 0.7天前
+  . GarchShadow_0850           garch_shadow.csv 0.7天前
+  . NewsPit_2130               news_20261207.jsonl 0.2天前
+  . WestockReconcile_1640      westock_reconcile.log 0.4天前
+  . GateWeeklyWinrate          weekly_winrate_cron.log 3.1天前
+  . RegimeGateShadow_2110      regime_gate_shadow.jsonl 0.2天前
+  . StopLoss_Morning_0935      stop_loss_scan_20261207.md 0.5天前
+  . StopLoss_Schtask_1430      stop_loss_1430_schtask.log 0.5天前
+  . SealSnapshot_1515          seal_snapshot_schtask.log 0.5天前
+  ! NewsSentiment_1535         news_sentiment_shadow_ledger.jsonl 停更 13.4 天 (容3天)
+  . FwdShadow_chain            main_combo_fwd_shadow_state_latest.json 0.1天前
+  . MinuteUniverseRefresh_Monthly minute_universe_monthly.log 3.1天前
+  . SixStage_Daily_Snapshot    six_stage_daily_latest.md 0.0天前
+  . SixStage_Snapshot_Ledger   six_stage_snapshot_ledger.jsonl 0.0天前
+异常 1 项: NewsSentiment_1535(news_sentiment_shadow_ledger.jsonl 停更13.4天)
+
+=== 产物新鲜度深检 2026-12-08 02:54 ===
+  . PortraitAgent_2250         portrait_20261207.json 0.2天前
+  . PortraitAgent_shadow       shadow_state.json 0.2天前
+  . PortraitFeed_2250          portrait_feed.json 0.2天前
+  . BreakoutScout_2250         breakout_scout_track.jsonl 0.1天前
+  . LeaderWatch_2245           leader_watchlist.json 0.1天前
+  . PreregWatch_0845           prereg_watch_20261207.json 0.7天前
+  . GarchShadow_0850           garch_shadow.csv 0.7天前
+  . NewsPit_2130               news_20261207.jsonl 0.2天前
+  . WestockReconcile_1640      westock_reconcile.log 0.5天前
+  . GateWeeklyWinrate          weekly_winrate_cron.log 3.2天前
+  . RegimeGateShadow_2110      regime_gate_shadow.jsonl 0.2天前
+  . StopLoss_Morning_0935      stop_loss_scan_20261207.md 0.5天前
+  . StopLoss_Schtask_1430      stop_loss_1430_schtask.log 0.5天前
+  . SealSnapshot_1515          seal_snapshot_schtask.log 0.5天前
+  ! NewsSentiment_1535         news_sentiment_shadow_ledger.jsonl 停更 13.5 天 (容3天)
+  . FwdShadow_chain            main_combo_fwd_shadow_state_latest.json 0.1天前
+  . MinuteUniverseRefresh_Monthly minute_universe_monthly.log 3.1天前
+  . SixStage_Daily_Snapshot    six_stage_daily_latest.md 0.0天前
+  . SixStage_Snapshot_Ledger   six_stage_snapshot_ledger.jsonl 0.0天前
+  . Conch_Annotated_Latest     conch_v21_annotated_latest.json 0.0天前
+  . Conch_Champion_Latest      conch_v3_champion_latest.json 0.0天前
+  . Conch_Daily_Tables         conch_daily_tables_latest.md 0.0天前
+异常 1 项: NewsSentiment_1535(news_sentiment_shadow_ledger.jsonl 停更13.5天)
+
