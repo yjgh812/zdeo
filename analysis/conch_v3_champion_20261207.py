@@ -121,10 +121,26 @@ def main():
                   回测="W9分位标尺85-95%带触+20%=42.7%/+50%=13.7%/MFE27.3(优于固定比值与天量/缩量);大盘量比校准被证伪;止损-15%待裁",
                   候选池=int(len(cands)), 池内有效=int(len(pr)), n=len(out), 名单=out)
     json.dump(status, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 前向台账（防过拟合证据链，与 conch_v21_daily_ledger 同构，按数据日幂等）
+    LEDGER = r"D:/zcodesj/data/conch_v3_champion_ledger.jsonl"
+    prev_d = None
+    if os.path.exists(LEDGER):
+        try:
+            _lines = [x for x in open(LEDGER, encoding="utf-8") if x.strip()]
+            if _lines:
+                prev_d = json.loads(_lines[-1]).get("date")
+        except Exception:
+            pass
+    if prev_d != pdate:
+        with open(LEDGER, "a", encoding="utf-8") as f:
+            f.write(json.dumps(dict(date=pdate, updated=status["updated"], n=len(out),
+                                    picks=[dict(code=x["code"], name=x["name"], price=x["现价"]) for x in out]),
+                               ensure_ascii=False) + "\n")
+        log("前向台账追加 %s（%d 只上榜价）" % (pdate, len(out)))
     log("V3冠军组 %d 只 → %s" % (len(out), OUT))
     for x in out:
-        print("  %s %-6s %s 现价%.2f 距前高%.0f%% RS%.0f%% 20日%+.1f%%" % (
-            x["code"], x["name"], x["行业"], x["现价"], x["距前高"], x["RS60"], x["近20日涨跌"]))
+        print("  %s %-6s %s 现价%.2f 距前高%.0f%% 量能分位%.0f%% 20日%+.1f%%" % (
+            x["code"], x["name"], x["行业"], x["现价"], x["距前高"], x.get("量能分位", 0), x["近20日涨跌"]))
 
 
 if __name__ == "__main__":
